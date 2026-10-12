@@ -37,10 +37,10 @@ class LeagueUi final {
   void generate_schedule();
   void record_result();
   void refresh_views();
+  void refresh_rounds(const std::vector<Player>& players,
+                      const std::vector<Match>& matches);
   void set_status(const std::string& message);
   void set_storage_error(const std::string& detail);
-  std::string schedule_text(const std::vector<Player>& players,
-                            const std::vector<Match>& matches) const;
 
   static void on_save_league(void* data, plainroot_ui_widget* button);
   static void on_setup_changed(void* data, plainroot_ui_widget* widget);
@@ -53,7 +53,8 @@ class LeagueUi final {
   plainroot_ui_widget* tabs_ = nullptr;
   plainroot_ui_widget* roster_ = nullptr;
   plainroot_ui_widget* racks_per_match_selector_ = nullptr;
-  plainroot_ui_widget* schedule_ = nullptr;
+  plainroot_ui_widget* rounds_status_ = nullptr;
+  plainroot_ui_widget* rounds_table_ = nullptr;
   plainroot_ui_widget* match_format_ = nullptr;
   plainroot_ui_widget* standings_table_ = nullptr;
   plainroot_ui_widget* match_number_ = nullptr;

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-billiards\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-12 22:40+0300\n"
+"POT-Creation-Date: 2026-10-13 00:04+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -66,7 +66,7 @@ msgstr ""
 msgid "Matches"
 msgstr ""
 
-#: src/league_ui.cpp:149 src/league_ui.cpp:150 src/league_ui_pages.cpp:100
+#: src/league_ui.cpp:149 src/league_ui.cpp:150 src/league_ui_pages.cpp:116
 msgid "Standings"
 msgstr ""
 
@@ -125,64 +125,89 @@ msgid "Generate round-robin schedule"
 msgstr ""
 
 #: src/league_ui_pages.cpp:62 src/league_ui_pages.cpp:63
-msgid "The schedule will appear here"
+#: src/league_ui_views.cpp:114
+msgid "Save at least two players to begin."
 msgstr ""
 
 #: src/league_ui_pages.cpp:65
+msgid "Round / match"
+msgstr ""
+
+#: src/league_ui_pages.cpp:65
+msgid "Player A"
+msgstr ""
+
+#: src/league_ui_pages.cpp:65 src/league_ui_pages.cpp:66
+msgid "Racks"
+msgstr ""
+
+#: src/league_ui_pages.cpp:66 src/league_ui_views.cpp:148
+msgid "vs"
+msgstr ""
+
+#: src/league_ui_pages.cpp:66
+msgid "Player B"
+msgstr ""
+
+#: src/league_ui_pages.cpp:77
+msgid "Round schedule"
+msgstr ""
+
+#: src/league_ui_pages.cpp:81
 msgid "Record a result"
 msgstr ""
 
-#: src/league_ui_pages.cpp:70 src/league_ui_pages.cpp:71
+#: src/league_ui_pages.cpp:86 src/league_ui_pages.cpp:87
 msgid "Save league setup to configure match length."
 msgstr ""
 
-#: src/league_ui_pages.cpp:79
+#: src/league_ui_pages.cpp:95
 msgid "Match number"
 msgstr ""
 
-#: src/league_ui_pages.cpp:82
+#: src/league_ui_pages.cpp:98
 msgid "Player A racks"
 msgstr ""
 
-#: src/league_ui_pages.cpp:85
+#: src/league_ui_pages.cpp:101
 msgid "Player B racks"
 msgstr ""
 
-#: src/league_ui_pages.cpp:92 src/league_ui_pages.cpp:93
+#: src/league_ui_pages.cpp:108 src/league_ui_pages.cpp:109
 msgid "Save match score"
 msgstr ""
 
-#: src/league_ui_pages.cpp:103
+#: src/league_ui_pages.cpp:119
 msgid ""
 "Wins earn 3 points. Rankings use points, rack difference, racks won, and "
 "player name."
 msgstr ""
 
-#: src/league_ui_pages.cpp:108
+#: src/league_ui_pages.cpp:124
 msgid "Rank"
 msgstr ""
 
-#: src/league_ui_pages.cpp:108
+#: src/league_ui_pages.cpp:124
 msgid "Player"
 msgstr ""
 
-#: src/league_ui_pages.cpp:108
+#: src/league_ui_pages.cpp:124
 msgid "Points"
 msgstr ""
 
-#: src/league_ui_pages.cpp:108
+#: src/league_ui_pages.cpp:124
 msgid "Wins"
 msgstr ""
 
-#: src/league_ui_pages.cpp:108
+#: src/league_ui_pages.cpp:124
 msgid "Losses"
 msgstr ""
 
-#: src/league_ui_pages.cpp:109
+#: src/league_ui_pages.cpp:125
 msgid "Rack difference"
 msgstr ""
 
-#: src/league_ui_pages.cpp:121
+#: src/league_ui_pages.cpp:137
 msgid "League standings"
 msgstr ""
 
@@ -243,39 +268,35 @@ msgstr ""
 msgid "Storage error: %s"
 msgstr ""
 
-#: src/league_ui_views.cpp:76
+#: src/league_ui_views.cpp:72
 #, c-format
 msgid "Maximum racks: %u; racks needed to win: %u."
 msgstr ""
 
-#: src/league_ui_views.cpp:109
+#: src/league_ui_views.cpp:78 src/league_ui_views.cpp:108
 msgid "Unable to refresh league standings."
 msgstr ""
 
-#: src/league_ui_views.cpp:114
-msgid "Save at least two players to begin."
-msgstr ""
-
-#: src/league_ui_views.cpp:115
+#: src/league_ui_views.cpp:118
 msgid "Generate a schedule to see the match list."
 msgstr ""
 
-#: src/league_ui_views.cpp:121
+#: src/league_ui_views.cpp:126 src/league_ui_views.cpp:184
+msgid "Unable to refresh match rounds."
+msgstr ""
+
+#: src/league_ui_views.cpp:142
+#, c-format
+msgid "Round %zu · #%zu"
+msgstr ""
+
+#: src/league_ui_views.cpp:160
 #, c-format
 msgid "Round %zu"
 msgstr ""
 
-#: src/league_ui_views.cpp:134
-msgid "Pending"
-msgstr ""
-
-#: src/league_ui_views.cpp:136
-#, c-format
-msgid "%zu. %s vs %s — %s"
-msgstr ""
-
-#: src/league_ui_views.cpp:145
-msgid "Bye: "
+#: src/league_ui_views.cpp:163
+msgid "Bye"
 msgstr ""
 
 #: src/store.cpp:35

@@ -58,10 +58,26 @@ bool LeagueUi::build_matches_page(plainroot_ui_widget* parent,
       context_, _("Generate round-robin schedule"),
       length(_("Generate round-robin schedule")), 0.0F, on_generate_schedule,
       this);
-  schedule_ = plainroot_ui_text_area_create_v1(
-      context_, "", 0, _("The schedule will appear here"),
-      length(_("The schedule will appear here")), 0, 9, 0.0F, nullptr, nullptr);
-  if (!append(parent, generate, error) || !append(parent, schedule_, error) ||
+  rounds_status_ = plainroot_ui_label_create_v1(
+      context_, _("Save at least two players to begin."),
+      length(_("Save at least two players to begin.")),
+      PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, 0.0F);
+  const char* headers[] = {_("Round / match"), _("Player A"), _("Racks"),
+                           _("vs"),            _("Racks"),    _("Player B")};
+  const float weights[] = {1.45F, 2.2F, 0.65F, 0.5F, 0.65F, 2.2F};
+  plainroot_ui_table_column_v1 columns[std::size(headers)]{};
+  for (std::size_t index = 0; index < std::size(headers); ++index) {
+    columns[index].struct_size = sizeof(columns[index]);
+    columns[index].header_utf8 = headers[index];
+    columns[index].header_length = length(headers[index]);
+    columns[index].width_weight = weights[index];
+  }
+  rounds_table_ = plainroot_ui_table_create_v1(
+      context_, columns, static_cast<std::uint32_t>(std::size(columns)),
+      _("Round schedule"), length(_("Round schedule")), 0.0F);
+  if (!append(parent, generate, error) ||
+      !append(parent, rounds_status_, error) ||
+      !append(parent, rounds_table_, error) ||
       !add_label(parent, _("Record a result"), PLAINROOT_UI_COLOR_ON_SURFACE_V3,
                  error))
     return false;
