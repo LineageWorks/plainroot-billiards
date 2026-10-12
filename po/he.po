@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-billiards 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-12 22:07+0300\n"
+"POT-Creation-Date: 2026-10-12 22:40+0300\n"
 "PO-Revision-Date: 2026-10-12 22:07+0300\n"
 "Last-Translator: PlainrootDE contributors\n"
 "Language-Team: Hebrew\n"
@@ -24,7 +24,7 @@ msgstr "לא נמצאה תיקיית בית לשמירת נתוני הליגה."
 msgid "No supported system font found; pass --font FONT_PATH."
 msgstr "לא נמצא גופן מערכת נתמך; יש לציין --font נתיב_גופן."
 
-#: src/main.cpp:153 src/league_ui.cpp:134
+#: src/main.cpp:153 src/league_ui.cpp:136
 msgid "Billiards League"
 msgstr "ליגת ביליארד"
 
@@ -49,35 +49,35 @@ msgstr "לא ניתן ליצור את ממשק ליגת הביליארד."
 msgid "Unable to assemble the league view."
 msgstr "לא ניתן להרכיב את תצוגת הליגה."
 
-#: src/league_ui.cpp:136
+#: src/league_ui.cpp:140
 msgid "Manage players, schedule matches, and track league standings."
 msgstr "נהלו שחקנים, צרו לוח משחקים ועקבו אחר טבלת הליגה."
 
-#: src/league_ui.cpp:141
+#: src/league_ui.cpp:146
 msgid "League"
 msgstr "ליגה"
 
-#: src/league_ui.cpp:142
+#: src/league_ui.cpp:148
 msgid "Matches"
 msgstr "משחקים"
 
-#: src/league_ui.cpp:143 src/league_ui_pages.cpp:101
+#: src/league_ui.cpp:149 src/league_ui.cpp:150 src/league_ui_pages.cpp:100
 msgid "Standings"
 msgstr "דירוג"
 
-#: src/league_ui.cpp:158
+#: src/league_ui.cpp:166
 msgid "Ready"
 msgstr "מוכן"
 
-#: src/league_ui.cpp:163
+#: src/league_ui.cpp:171
 msgid "Unable to set the league view as window content."
 msgstr "לא ניתן להגדיר את תצוגת הליגה כתוכן החלון."
 
-#: src/league_ui.cpp:181
+#: src/league_ui.cpp:189
 msgid "Unable to load the saved league settings."
 msgstr "לא ניתן לטעון את הגדרות הליגה השמורות."
 
-#: src/league_ui.cpp:193
+#: src/league_ui.cpp:201
 msgid "Unable to load the saved player list."
 msgstr "לא ניתן לטעון את רשימת השחקנים השמורה."
 
@@ -97,7 +97,7 @@ msgstr ""
 msgid "Players"
 msgstr "שחקנים"
 
-#: src/league_ui_pages.cpp:33
+#: src/league_ui_pages.cpp:32 src/league_ui_pages.cpp:33
 msgid "One player per line"
 msgstr "שחקן אחד בכל שורה"
 
@@ -109,7 +109,7 @@ msgstr "משחקונים למשחק (הטוב מ־). יש לבחור מספר א
 msgid "Racks per match"
 msgstr "משחקונים למשחק"
 
-#: src/league_ui_pages.cpp:47
+#: src/league_ui_pages.cpp:46 src/league_ui_pages.cpp:47
 msgid "Save league setup"
 msgstr "שמירת הגדרות הליגה"
 
@@ -125,31 +125,31 @@ msgstr "יצירת לוח משחקים בשיטת סיבוב יחיד"
 msgid "The schedule will appear here"
 msgstr "לוח המשחקים יופיע כאן"
 
-#: src/league_ui_pages.cpp:66
+#: src/league_ui_pages.cpp:65
 msgid "Record a result"
 msgstr "רישום תוצאה"
 
-#: src/league_ui_pages.cpp:71 src/league_ui_pages.cpp:72
+#: src/league_ui_pages.cpp:70 src/league_ui_pages.cpp:71
 msgid "Save league setup to configure match length."
 msgstr "שמרו את הגדרות הליגה כדי לקבוע את אורך המשחק."
 
-#: src/league_ui_pages.cpp:80
+#: src/league_ui_pages.cpp:79
 msgid "Match number"
 msgstr "מספר משחק"
 
-#: src/league_ui_pages.cpp:83
+#: src/league_ui_pages.cpp:82
 msgid "Player A racks"
 msgstr "משחקונים לשחקן א׳"
 
-#: src/league_ui_pages.cpp:86
+#: src/league_ui_pages.cpp:85
 msgid "Player B racks"
 msgstr "משחקונים לשחקן ב׳"
 
-#: src/league_ui_pages.cpp:94
+#: src/league_ui_pages.cpp:92 src/league_ui_pages.cpp:93
 msgid "Save match score"
 msgstr "שמירת תוצאת המשחק"
 
-#: src/league_ui_pages.cpp:104
+#: src/league_ui_pages.cpp:103
 msgid ""
 "Wins earn 3 points. Rankings use points, rack difference, racks won, and "
 "player name."
@@ -157,163 +157,193 @@ msgstr ""
 "ניצחון מזכה ב־3 נקודות. הדירוג נקבע לפי נקודות, הפרש משחקונים, מספר "
 "המשחקונים שנוצחו ושם השחקן."
 
-#: src/league_ui_pages.cpp:109 src/league_ui_pages.cpp:110
-msgid "Standings will appear here"
-msgstr "הדירוג יופיע כאן"
+#: src/league_ui_pages.cpp:108
+msgid "Rank"
+msgstr "דירוג"
 
-#: src/league_ui_actions.cpp:59
+#: src/league_ui_pages.cpp:108
+msgid "Player"
+msgstr "שחקן"
+
+#: src/league_ui_pages.cpp:108
+msgid "Points"
+msgstr "נקודות"
+
+#: src/league_ui_pages.cpp:108
+msgid "Wins"
+msgstr "ניצחונות"
+
+#: src/league_ui_pages.cpp:108
+msgid "Losses"
+msgstr "הפסדים"
+
+#: src/league_ui_pages.cpp:109
+msgid "Rack difference"
+msgstr "הפרש משחקונים"
+
+#: src/league_ui_pages.cpp:121
+msgid "League standings"
+msgstr "טבלת הליגה"
+
+#: src/league_ui_actions.cpp:60
 msgid "Could not read the player list."
 msgstr "לא ניתן לקרוא את רשימת השחקנים."
 
-#: src/league_ui_actions.cpp:70
+#: src/league_ui_actions.cpp:71
 msgid "Player names must be 128 UTF-8 bytes or shorter."
 msgstr "שמות השחקנים צריכים להיות באורך של עד 128 בתים בקידוד UTF-8."
 
-#: src/league_ui_actions.cpp:74
+#: src/league_ui_actions.cpp:75
 msgid "Player names must be unique."
 msgstr "שמות השחקנים חייבים להיות ייחודיים."
 
-#: src/league_ui_actions.cpp:80
+#: src/league_ui_actions.cpp:81
 msgid "Add at least two players before saving the roster."
 msgstr "יש להוסיף לפחות שני שחקנים לפני שמירת הסגל."
 
-#: src/league_ui_actions.cpp:89 src/league_ui_actions.cpp:96
+#: src/league_ui_actions.cpp:90 src/league_ui_actions.cpp:97
 msgid "Choose an odd rack count from 1 to 99."
 msgstr "יש לבחור מספר אי־זוגי של משחקונים בין 1 ל־99."
 
-#: src/league_ui_actions.cpp:104
+#: src/league_ui_actions.cpp:106
 msgid "League saved. The previous schedule and results were cleared."
 msgstr "הגדרות הליגה נשמרו. לוח המשחקים והתוצאות הקודמים נמחקו."
 
-#: src/league_ui_actions.cpp:109
+#: src/league_ui_actions.cpp:111
 msgid "Save the league setup before generating a schedule."
 msgstr "יש לשמור את הגדרות הליגה לפני יצירת לוח משחקים."
 
-#: src/league_ui_actions.cpp:115
+#: src/league_ui_actions.cpp:117
 msgid "Save at least two players first."
 msgstr "יש לשמור תחילה לפחות שני שחקנים."
 
-#: src/league_ui_actions.cpp:121
+#: src/league_ui_actions.cpp:123
 msgid "Round-robin schedule generated."
 msgstr "לוח המשחקים בשיטת סיבוב יחיד נוצר."
 
-#: src/league_ui_actions.cpp:134
+#: src/league_ui_actions.cpp:136
 msgid "Could not read the score fields."
 msgstr "לא ניתן לקרוא את שדות התוצאה."
 
-#: src/league_ui_actions.cpp:142
+#: src/league_ui_actions.cpp:144
 msgid "No scheduled match has that number."
 msgstr "לא נמצא משחק מתוכנן במספר זה."
 
-#: src/league_ui_actions.cpp:145
+#: src/league_ui_actions.cpp:147
 msgid "This score does not complete the saved best-of format."
 msgstr "תוצאה זו אינה מכריעה את המשחק לפי שיטת הטוב מ־שנשמרה."
 
-#: src/league_ui_actions.cpp:151
+#: src/league_ui_actions.cpp:153
 msgid "Match score saved."
 msgstr "תוצאת המשחק נשמרה."
 
-#: src/league_ui_actions.cpp:160
+#: src/league_ui_actions.cpp:162
 #, c-format
 msgid "Storage error: %s"
 msgstr "שגיאת אחסון: %s"
 
-#: src/league_ui_views.cpp:89
+#: src/league_ui_views.cpp:76
 #, c-format
 msgid "Maximum racks: %u; racks needed to win: %u."
 msgstr "מספר המשחקונים המרבי: %u; לניצחון נדרשים %u."
 
-#: src/league_ui_views.cpp:100
+#: src/league_ui_views.cpp:109
+msgid "Unable to refresh league standings."
+msgstr "לא ניתן לעדכן את טבלת הליגה."
+
+#: src/league_ui_views.cpp:114
 msgid "Save at least two players to begin."
 msgstr "יש לשמור לפחות שני שחקנים כדי להתחיל."
 
-#: src/league_ui_views.cpp:101
+#: src/league_ui_views.cpp:115
 msgid "Generate a schedule to see the match list."
 msgstr "יש ליצור לוח משחקים כדי לראות את רשימת המשחקים."
 
-#: src/league_ui_views.cpp:107
+#: src/league_ui_views.cpp:121
 #, c-format
 msgid "Round %zu"
 msgstr "סיבוב %zu"
 
-#: src/league_ui_views.cpp:120
+#: src/league_ui_views.cpp:134
 msgid "Pending"
 msgstr "ממתין"
 
-#: src/league_ui_views.cpp:122
+#: src/league_ui_views.cpp:136
 #, c-format
 msgid "%zu. %s vs %s — %s"
 msgstr "%zu. %s נגד %s — %s"
 
-#: src/league_ui_views.cpp:133
+#: src/league_ui_views.cpp:145
 msgid "Bye: "
 msgstr "פנוי: "
-
-#: src/league_ui_views.cpp:143
-msgid "Save players to see standings."
-msgstr "יש לשמור שחקנים כדי לראות את הדירוג."
-
-#: src/league_ui_views.cpp:150
-#, c-format
-msgid "%zu. %s — %zu points | %zu wins, %zu losses | %+lld rack difference"
-msgstr "%zu. %s — %zu נקודות | %zu ניצחונות, %zu הפסדים | הפרש משחקונים %+lld"
 
 #: src/store.cpp:35
 msgid "open database"
 msgstr "פתיחת מסד הנתונים"
 
-#: src/store.cpp:76
+#: src/store.cpp:77
 msgid "prepare league settings"
 msgstr "הכנת הגדרות הליגה"
 
-#: src/store.cpp:80 src/store.cpp:85
+#: src/store.cpp:81 src/store.cpp:86
 msgid "read league settings"
 msgstr "קריאת הגדרות הליגה"
 
-#: src/store.cpp:104
+#: src/store.cpp:107
 msgid "prepare player list"
 msgstr "הכנת רשימת השחקנים"
 
-#: src/store.cpp:116
+#: src/store.cpp:119
 msgid "read player list"
 msgstr "קריאת רשימת השחקנים"
 
-#: src/store.cpp:133
+#: src/store.cpp:137
 msgid "prepare match list"
 msgstr "הכנת רשימת המשחקים"
 
-#: src/store.cpp:158
+#: src/store.cpp:163
 msgid "read match list"
 msgstr "קריאת רשימת המשחקים"
 
-#: src/store.cpp:180
+#: src/store.cpp:184
 msgid "prepare league settings update"
 msgstr "הכנת עדכון הגדרות הליגה"
 
-#: src/store.cpp:187
+#: src/store.cpp:191
 msgid "save league settings"
 msgstr "שמירת הגדרות הליגה"
 
-#: src/store.cpp:194
+#: src/store.cpp:198
 msgid "prepare player save"
 msgstr "הכנת שמירת השחקנים"
 
-#: src/store.cpp:203
+#: src/store.cpp:207
 msgid "save player"
 msgstr "שמירת השחקן"
 
-#: src/store.cpp:231
+#: src/store.cpp:235
 msgid "prepare schedule generation"
 msgstr "הכנת יצירת לוח המשחקים"
 
-#: src/store.cpp:242
+#: src/store.cpp:246
 msgid "write schedule"
 msgstr "שמירת לוח המשחקים"
 
-#: src/store.cpp:276
+#: src/store.cpp:282
 msgid "prepare result update"
 msgstr "הכנת עדכון התוצאה"
 
-#: src/store.cpp:284
+#: src/store.cpp:290
 msgid "save result"
 msgstr "שמירת התוצאה"
+
+#~ msgid "Standings will appear here"
+#~ msgstr "הדירוג יופיע כאן"
+
+#~ msgid "Save players to see standings."
+#~ msgstr "יש לשמור שחקנים כדי לראות את הדירוג."
+
+#, c-format
+#~ msgid "%zu. %s — %zu points | %zu wins, %zu losses | %+lld rack difference"
+#~ msgstr ""
+#~ "%zu. %s — %zu נקודות | %zu ניצחונות, %zu הפסדים | הפרש משחקונים %+lld"

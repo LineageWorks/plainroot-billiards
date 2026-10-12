@@ -11,6 +11,8 @@ round-robin league with any roster size.
 - Generate a single round-robin schedule. Odd-sized leagues include one bye
   per round.
 - Switch between the League, Matches, and Standings views.
+- Review ranked results in a scrollable table with points, wins, losses, and
+  rack difference.
 - Record rack scores and revisit results later. Scores must complete the
   configured best-of match; incomplete and legacy scores remain pending and do
   not affect standings.

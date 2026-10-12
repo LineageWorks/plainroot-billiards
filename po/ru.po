@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-billiards 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-12 22:07+0300\n"
+"POT-Creation-Date: 2026-10-12 22:40+0300\n"
 "PO-Revision-Date: 2026-10-12 22:07+0300\n"
 "Last-Translator: PlainrootDE contributors\n"
 "Language-Team: Russian\n"
@@ -26,7 +26,7 @@ msgstr "Не удалось определить домашний каталог
 msgid "No supported system font found; pass --font FONT_PATH."
 msgstr "Не найден подходящий системный шрифт; укажите --font ПУТЬ_К_ШРИФТУ."
 
-#: src/main.cpp:153 src/league_ui.cpp:134
+#: src/main.cpp:153 src/league_ui.cpp:136
 msgid "Billiards League"
 msgstr "Бильярдная лига"
 
@@ -51,37 +51,37 @@ msgstr "Не удалось создать интерфейс бильярдно
 msgid "Unable to assemble the league view."
 msgstr "Не удалось собрать представление лиги."
 
-#: src/league_ui.cpp:136
+#: src/league_ui.cpp:140
 msgid "Manage players, schedule matches, and track league standings."
 msgstr ""
 "Управляйте игроками, составляйте расписание матчей и следите за турнирной "
 "таблицей."
 
-#: src/league_ui.cpp:141
+#: src/league_ui.cpp:146
 msgid "League"
 msgstr "Лига"
 
-#: src/league_ui.cpp:142
+#: src/league_ui.cpp:148
 msgid "Matches"
 msgstr "Матчи"
 
-#: src/league_ui.cpp:143 src/league_ui_pages.cpp:101
+#: src/league_ui.cpp:149 src/league_ui.cpp:150 src/league_ui_pages.cpp:100
 msgid "Standings"
 msgstr "Турнирная таблица"
 
-#: src/league_ui.cpp:158
+#: src/league_ui.cpp:166
 msgid "Ready"
 msgstr "Готово"
 
-#: src/league_ui.cpp:163
+#: src/league_ui.cpp:171
 msgid "Unable to set the league view as window content."
 msgstr "Не удалось установить представление лиги как содержимое окна."
 
-#: src/league_ui.cpp:181
+#: src/league_ui.cpp:189
 msgid "Unable to load the saved league settings."
 msgstr "Не удалось загрузить сохранённые настройки лиги."
 
-#: src/league_ui.cpp:193
+#: src/league_ui.cpp:201
 msgid "Unable to load the saved player list."
 msgstr "Не удалось загрузить сохранённый список игроков."
 
@@ -101,7 +101,7 @@ msgstr ""
 msgid "Players"
 msgstr "Игроки"
 
-#: src/league_ui_pages.cpp:33
+#: src/league_ui_pages.cpp:32 src/league_ui_pages.cpp:33
 msgid "One player per line"
 msgstr "Один игрок на строку"
 
@@ -113,7 +113,7 @@ msgstr "Партий в матче (best-of). Выберите нечётное 
 msgid "Racks per match"
 msgstr "Партий в матче"
 
-#: src/league_ui_pages.cpp:47
+#: src/league_ui_pages.cpp:46 src/league_ui_pages.cpp:47
 msgid "Save league setup"
 msgstr "Сохранить настройки лиги"
 
@@ -129,31 +129,31 @@ msgstr "Составить расписание по круговой систе
 msgid "The schedule will appear here"
 msgstr "Здесь появится расписание"
 
-#: src/league_ui_pages.cpp:66
+#: src/league_ui_pages.cpp:65
 msgid "Record a result"
 msgstr "Записать результат"
 
-#: src/league_ui_pages.cpp:71 src/league_ui_pages.cpp:72
+#: src/league_ui_pages.cpp:70 src/league_ui_pages.cpp:71
 msgid "Save league setup to configure match length."
 msgstr "Сохраните настройки лиги, чтобы задать продолжительность матча."
 
-#: src/league_ui_pages.cpp:80
+#: src/league_ui_pages.cpp:79
 msgid "Match number"
 msgstr "Номер матча"
 
-#: src/league_ui_pages.cpp:83
+#: src/league_ui_pages.cpp:82
 msgid "Player A racks"
 msgstr "Партии игрока А"
 
-#: src/league_ui_pages.cpp:86
+#: src/league_ui_pages.cpp:85
 msgid "Player B racks"
 msgstr "Партии игрока Б"
 
-#: src/league_ui_pages.cpp:94
+#: src/league_ui_pages.cpp:92 src/league_ui_pages.cpp:93
 msgid "Save match score"
 msgstr "Сохранить счёт матча"
 
-#: src/league_ui_pages.cpp:104
+#: src/league_ui_pages.cpp:103
 msgid ""
 "Wins earn 3 points. Rankings use points, rack difference, racks won, and "
 "player name."
@@ -161,164 +161,193 @@ msgstr ""
 "За победу начисляется 3 очка. Рейтинг учитывает очки, разницу партий, число "
 "выигранных партий и имя игрока."
 
-#: src/league_ui_pages.cpp:109 src/league_ui_pages.cpp:110
-msgid "Standings will appear here"
-msgstr "Здесь появится турнирная таблица"
+#: src/league_ui_pages.cpp:108
+msgid "Rank"
+msgstr "Место"
 
-#: src/league_ui_actions.cpp:59
+#: src/league_ui_pages.cpp:108
+msgid "Player"
+msgstr "Игрок"
+
+#: src/league_ui_pages.cpp:108
+msgid "Points"
+msgstr "Очки"
+
+#: src/league_ui_pages.cpp:108
+msgid "Wins"
+msgstr "Победы"
+
+#: src/league_ui_pages.cpp:108
+msgid "Losses"
+msgstr "Поражения"
+
+#: src/league_ui_pages.cpp:109
+msgid "Rack difference"
+msgstr "Разница партий"
+
+#: src/league_ui_pages.cpp:121
+msgid "League standings"
+msgstr "Турнирная таблица"
+
+#: src/league_ui_actions.cpp:60
 msgid "Could not read the player list."
 msgstr "Не удалось прочитать список игроков."
 
-#: src/league_ui_actions.cpp:70
+#: src/league_ui_actions.cpp:71
 msgid "Player names must be 128 UTF-8 bytes or shorter."
 msgstr "Имя игрока должно занимать не более 128 байт в UTF-8."
 
-#: src/league_ui_actions.cpp:74
+#: src/league_ui_actions.cpp:75
 msgid "Player names must be unique."
 msgstr "Имена игроков должны быть уникальными."
 
-#: src/league_ui_actions.cpp:80
+#: src/league_ui_actions.cpp:81
 msgid "Add at least two players before saving the roster."
 msgstr "Добавьте не менее двух игроков, прежде чем сохранять список."
 
-#: src/league_ui_actions.cpp:89 src/league_ui_actions.cpp:96
+#: src/league_ui_actions.cpp:90 src/league_ui_actions.cpp:97
 msgid "Choose an odd rack count from 1 to 99."
 msgstr "Выберите нечётное число партий от 1 до 99."
 
-#: src/league_ui_actions.cpp:104
+#: src/league_ui_actions.cpp:106
 msgid "League saved. The previous schedule and results were cleared."
 msgstr "Лига сохранена. Предыдущее расписание и результаты удалены."
 
-#: src/league_ui_actions.cpp:109
+#: src/league_ui_actions.cpp:111
 msgid "Save the league setup before generating a schedule."
 msgstr "Сохраните настройки лиги перед созданием расписания."
 
-#: src/league_ui_actions.cpp:115
+#: src/league_ui_actions.cpp:117
 msgid "Save at least two players first."
 msgstr "Сначала сохраните не менее двух игроков."
 
-#: src/league_ui_actions.cpp:121
+#: src/league_ui_actions.cpp:123
 msgid "Round-robin schedule generated."
 msgstr "Расписание по круговой системе составлено."
 
-#: src/league_ui_actions.cpp:134
+#: src/league_ui_actions.cpp:136
 msgid "Could not read the score fields."
 msgstr "Не удалось прочитать поля счёта."
 
-#: src/league_ui_actions.cpp:142
+#: src/league_ui_actions.cpp:144
 msgid "No scheduled match has that number."
 msgstr "В расписании нет матча с таким номером."
 
-#: src/league_ui_actions.cpp:145
+#: src/league_ui_actions.cpp:147
 msgid "This score does not complete the saved best-of format."
 msgstr "Этот счёт не определяет победителя в сохранённом формате best-of."
 
-#: src/league_ui_actions.cpp:151
+#: src/league_ui_actions.cpp:153
 msgid "Match score saved."
 msgstr "Счёт матча сохранён."
 
-#: src/league_ui_actions.cpp:160
+#: src/league_ui_actions.cpp:162
 #, c-format
 msgid "Storage error: %s"
 msgstr "Ошибка хранилища: %s"
 
-#: src/league_ui_views.cpp:89
+#: src/league_ui_views.cpp:76
 #, c-format
 msgid "Maximum racks: %u; racks needed to win: %u."
 msgstr "Максимум партий: %u; для победы нужно выиграть %u."
 
-#: src/league_ui_views.cpp:100
+#: src/league_ui_views.cpp:109
+msgid "Unable to refresh league standings."
+msgstr "Не удалось обновить турнирную таблицу."
+
+#: src/league_ui_views.cpp:114
 msgid "Save at least two players to begin."
 msgstr "Чтобы начать, сохраните не менее двух игроков."
 
-#: src/league_ui_views.cpp:101
+#: src/league_ui_views.cpp:115
 msgid "Generate a schedule to see the match list."
 msgstr "Составьте расписание, чтобы увидеть список матчей."
 
-#: src/league_ui_views.cpp:107
+#: src/league_ui_views.cpp:121
 #, c-format
 msgid "Round %zu"
 msgstr "Тур %zu"
 
-#: src/league_ui_views.cpp:120
+#: src/league_ui_views.cpp:134
 msgid "Pending"
 msgstr "Ожидается"
 
-#: src/league_ui_views.cpp:122
+#: src/league_ui_views.cpp:136
 #, c-format
 msgid "%zu. %s vs %s — %s"
 msgstr "%zu. %s — %s: %s"
 
-#: src/league_ui_views.cpp:133
+#: src/league_ui_views.cpp:145
 msgid "Bye: "
 msgstr "Пропуск тура: "
-
-#: src/league_ui_views.cpp:143
-msgid "Save players to see standings."
-msgstr "Сохраните игроков, чтобы увидеть таблицу."
-
-#: src/league_ui_views.cpp:150
-#, c-format
-msgid "%zu. %s — %zu points | %zu wins, %zu losses | %+lld rack difference"
-msgstr ""
-"%zu. %s — %zu очков | побед: %zu, поражений: %zu | разница партий: %+lld"
 
 #: src/store.cpp:35
 msgid "open database"
 msgstr "Открыть базу данных"
 
-#: src/store.cpp:76
+#: src/store.cpp:77
 msgid "prepare league settings"
 msgstr "Подготовить настройки лиги"
 
-#: src/store.cpp:80 src/store.cpp:85
+#: src/store.cpp:81 src/store.cpp:86
 msgid "read league settings"
 msgstr "Прочитать настройки лиги"
 
-#: src/store.cpp:104
+#: src/store.cpp:107
 msgid "prepare player list"
 msgstr "Подготовить список игроков"
 
-#: src/store.cpp:116
+#: src/store.cpp:119
 msgid "read player list"
 msgstr "Прочитать список игроков"
 
-#: src/store.cpp:133
+#: src/store.cpp:137
 msgid "prepare match list"
 msgstr "Подготовить список матчей"
 
-#: src/store.cpp:158
+#: src/store.cpp:163
 msgid "read match list"
 msgstr "Прочитать список матчей"
 
-#: src/store.cpp:180
+#: src/store.cpp:184
 msgid "prepare league settings update"
 msgstr "Подготовить обновление настроек лиги"
 
-#: src/store.cpp:187
+#: src/store.cpp:191
 msgid "save league settings"
 msgstr "Сохранить настройки лиги"
 
-#: src/store.cpp:194
+#: src/store.cpp:198
 msgid "prepare player save"
 msgstr "Подготовить сохранение игроков"
 
-#: src/store.cpp:203
+#: src/store.cpp:207
 msgid "save player"
 msgstr "Сохранить игрока"
 
-#: src/store.cpp:231
+#: src/store.cpp:235
 msgid "prepare schedule generation"
 msgstr "Подготовить создание расписания"
 
-#: src/store.cpp:242
+#: src/store.cpp:246
 msgid "write schedule"
 msgstr "Сохранить расписание"
 
-#: src/store.cpp:276
+#: src/store.cpp:282
 msgid "prepare result update"
 msgstr "Подготовить обновление результата"
 
-#: src/store.cpp:284
+#: src/store.cpp:290
 msgid "save result"
 msgstr "Сохранить результат"
+
+#~ msgid "Standings will appear here"
+#~ msgstr "Здесь появится турнирная таблица"
+
+#~ msgid "Save players to see standings."
+#~ msgstr "Сохраните игроков, чтобы увидеть таблицу."
+
+#, c-format
+#~ msgid "%zu. %s — %zu points | %zu wins, %zu losses | %+lld rack difference"
+#~ msgstr ""
+#~ "%zu. %s — %zu очков | побед: %zu, поражений: %zu | разница партий: %+lld"

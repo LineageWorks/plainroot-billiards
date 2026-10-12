@@ -2,6 +2,7 @@
 
 #include <plainroot/i18n/i18n.h>
 
+#include <iterator>
 #include <string>
 #include <string_view>
 
@@ -103,10 +104,22 @@ bool LeagueUi::build_standings_page(plainroot_ui_widget* parent,
                    "racks won, and player name."),
                  PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, error))
     return false;
-  standings_ = plainroot_ui_text_area_create_v1(
-      context_, "", 0, _("Standings will appear here"),
-      length(_("Standings will appear here")), 0, 12, 0.0F, nullptr, nullptr);
-  return append(parent, standings_, error);
+  const char* headers[] = {
+      _("Rank"), _("Player"), _("Points"), _("Wins"), _("Losses"),
+      _("Rack difference"),
+  };
+  const float weights[] = {0.65F, 2.2F, 0.8F, 0.7F, 0.8F, 1.25F};
+  plainroot_ui_table_column_v1 columns[std::size(headers)]{};
+  for (std::size_t index = 0; index < std::size(headers); ++index) {
+    columns[index].struct_size = sizeof(columns[index]);
+    columns[index].header_utf8 = headers[index];
+    columns[index].header_length = length(headers[index]);
+    columns[index].width_weight = weights[index];
+  }
+  standings_table_ = plainroot_ui_table_create_v1(
+      context_, columns, static_cast<std::uint32_t>(std::size(columns)),
+      _("League standings"), length(_("League standings")), 0.0F);
+  return append(parent, standings_table_, error);
 }
 
 }  // namespace plainroot::billiards

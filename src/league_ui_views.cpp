@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cstdio>
+#include <limits>
 #include <sstream>
 #include <string>
 #include <unordered_set>
@@ -34,20 +35,6 @@ std::string format_match(const char* translated_format, std::size_t number,
   std::vector<char> buffer(static_cast<std::size_t>(size) + 1);
   std::snprintf(buffer.data(), buffer.size(), translated_format, number,
                 player_a.c_str(), player_b.c_str(), result.c_str());
-  return {buffer.data(), static_cast<std::size_t>(size)};
-}
-
-std::string format_standing(const char* translated_format, std::size_t rank,
-                            const Standing& value) {
-  const auto difference = value.racks_for - value.racks_against;
-  const int size = std::snprintf(
-      nullptr, 0, translated_format, rank, value.name.c_str(), value.points,
-      value.wins, value.losses, static_cast<long long>(difference));
-  if (size < 0) return value.name;
-  std::vector<char> buffer(static_cast<std::size_t>(size) + 1);
-  std::snprintf(buffer.data(), buffer.size(), translated_format, rank,
-                value.name.c_str(), value.points, value.wins, value.losses,
-                static_cast<long long>(difference));
   return {buffer.data(), static_cast<std::size_t>(size)};
 }
 
@@ -89,9 +76,40 @@ void LeagueUi::refresh_views() {
       _F("Maximum racks: %u; racks needed to win: %u."), racks_per_match_);
   (void)plainroot_ui_widget_set_text_v1(
       match_format_, rules.c_str(), static_cast<std::uint32_t>(rules.size()));
-  const auto table = standings_text(players, matches);
-  (void)plainroot_ui_widget_set_text_v1(
-      standings_, table.c_str(), static_cast<std::uint32_t>(table.size()));
+  const auto standings =
+      calculate_standings(players, matches, racks_per_match_);
+  if (standings.size() > std::numeric_limits<std::uint32_t>::max()) {
+    set_status(_("Unable to refresh league standings."));
+    return;
+  }
+  constexpr std::uint32_t column_count = 6;
+  std::vector<std::string> values;
+  values.reserve(standings.size() * column_count);
+  for (std::size_t index = 0; index < standings.size(); ++index) {
+    const auto& standing = standings[index];
+    const auto difference = standing.racks_for - standing.racks_against;
+    values.push_back(std::to_string(index + 1));
+    values.push_back(standing.name);
+    values.push_back(std::to_string(standing.points));
+    values.push_back(std::to_string(standing.wins));
+    values.push_back(std::to_string(standing.losses));
+    values.push_back((difference > 0 ? "+" : "") +
+                     std::to_string(difference));
+  }
+  std::vector<plainroot_ui_table_cell_v1> cells;
+  cells.reserve(values.size());
+  for (const auto& value : values) {
+    plainroot_ui_table_cell_v1 cell{};
+    cell.struct_size = sizeof(cell);
+    cell.utf8 = value.data();
+    cell.utf8_length = static_cast<std::uint32_t>(value.size());
+    cells.push_back(cell);
+  }
+  if (plainroot_ui_table_set_rows_v1(
+          standings_table_, cells.data(),
+          static_cast<std::uint32_t>(standings.size()), column_count) !=
+          PLAINROOT_UI_RESULT_OK)
+    set_status(_("Unable to refresh league standings."));
 }
 
 std::string LeagueUi::schedule_text(const std::vector<Player>& players,
@@ -131,22 +149,6 @@ std::string LeagueUi::schedule_text(const std::vector<Player>& players,
     }
     output << '\n';
     first = end;
-  }
-  return output.str();
-}
-
-std::string LeagueUi::standings_text(const std::vector<Player>& players,
-                                     const std::vector<Match>& matches) const {
-  if (players.empty()) return _("Save players to see standings.");
-  const auto standings =
-      calculate_standings(players, matches, racks_per_match_);
-  std::ostringstream output;
-  for (std::size_t i = 0; i < standings.size(); ++i) {
-    if (i != 0) output << '\n';
-    output << format_standing(
-        _F("%zu. %s — %zu points | %zu wins, %zu losses | "
-           "%+lld rack difference"),
-        i + 1, standings[i]);
   }
   return output.str();
 }

@@ -1,16 +1,18 @@
-# English source strings for plainroot-billiards.
-# Copyright (C) 2026 PlainrootDE contributors
-# This file is distributed under the same license as plainroot-billiards.
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the plainroot-billiards package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
+#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: plainroot-billiards 0.1.0\n"
+"Project-Id-Version: plainroot-billiards\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-12 22:07+0300\n"
+"POT-Creation-Date: 2026-10-12 22:40+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: PlainrootDE contributors\n"
-"Language-Team: English\n"
-"Language: en\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -27,7 +29,7 @@ msgstr ""
 msgid "No supported system font found; pass --font FONT_PATH."
 msgstr ""
 
-#: src/main.cpp:153 src/league_ui.cpp:134
+#: src/main.cpp:153 src/league_ui.cpp:136
 msgid "Billiards League"
 msgstr ""
 
@@ -52,35 +54,35 @@ msgstr ""
 msgid "Unable to assemble the league view."
 msgstr ""
 
-#: src/league_ui.cpp:136
+#: src/league_ui.cpp:140
 msgid "Manage players, schedule matches, and track league standings."
 msgstr ""
 
-#: src/league_ui.cpp:141
+#: src/league_ui.cpp:146
 msgid "League"
 msgstr ""
 
-#: src/league_ui.cpp:142
+#: src/league_ui.cpp:148
 msgid "Matches"
 msgstr ""
 
-#: src/league_ui.cpp:143 src/league_ui_pages.cpp:101
+#: src/league_ui.cpp:149 src/league_ui.cpp:150 src/league_ui_pages.cpp:100
 msgid "Standings"
 msgstr ""
 
-#: src/league_ui.cpp:158
+#: src/league_ui.cpp:166
 msgid "Ready"
 msgstr ""
 
-#: src/league_ui.cpp:163
+#: src/league_ui.cpp:171
 msgid "Unable to set the league view as window content."
 msgstr ""
 
-#: src/league_ui.cpp:181
+#: src/league_ui.cpp:189
 msgid "Unable to load the saved league settings."
 msgstr ""
 
-#: src/league_ui.cpp:193
+#: src/league_ui.cpp:201
 msgid "Unable to load the saved player list."
 msgstr ""
 
@@ -98,7 +100,7 @@ msgstr ""
 msgid "Players"
 msgstr ""
 
-#: src/league_ui_pages.cpp:33
+#: src/league_ui_pages.cpp:32 src/league_ui_pages.cpp:33
 msgid "One player per line"
 msgstr ""
 
@@ -110,7 +112,7 @@ msgstr ""
 msgid "Racks per match"
 msgstr ""
 
-#: src/league_ui_pages.cpp:47
+#: src/league_ui_pages.cpp:46 src/league_ui_pages.cpp:47
 msgid "Save league setup"
 msgstr ""
 
@@ -126,193 +128,212 @@ msgstr ""
 msgid "The schedule will appear here"
 msgstr ""
 
-#: src/league_ui_pages.cpp:66
+#: src/league_ui_pages.cpp:65
 msgid "Record a result"
 msgstr ""
 
-#: src/league_ui_pages.cpp:71 src/league_ui_pages.cpp:72
+#: src/league_ui_pages.cpp:70 src/league_ui_pages.cpp:71
 msgid "Save league setup to configure match length."
 msgstr ""
 
-#: src/league_ui_pages.cpp:80
+#: src/league_ui_pages.cpp:79
 msgid "Match number"
 msgstr ""
 
-#: src/league_ui_pages.cpp:83
+#: src/league_ui_pages.cpp:82
 msgid "Player A racks"
 msgstr ""
 
-#: src/league_ui_pages.cpp:86
+#: src/league_ui_pages.cpp:85
 msgid "Player B racks"
 msgstr ""
 
-#: src/league_ui_pages.cpp:94
+#: src/league_ui_pages.cpp:92 src/league_ui_pages.cpp:93
 msgid "Save match score"
 msgstr ""
 
-#: src/league_ui_pages.cpp:104
+#: src/league_ui_pages.cpp:103
 msgid ""
 "Wins earn 3 points. Rankings use points, rack difference, racks won, and "
 "player name."
 msgstr ""
 
-#: src/league_ui_pages.cpp:109 src/league_ui_pages.cpp:110
-msgid "Standings will appear here"
+#: src/league_ui_pages.cpp:108
+msgid "Rank"
 msgstr ""
 
-#: src/league_ui_actions.cpp:59
+#: src/league_ui_pages.cpp:108
+msgid "Player"
+msgstr ""
+
+#: src/league_ui_pages.cpp:108
+msgid "Points"
+msgstr ""
+
+#: src/league_ui_pages.cpp:108
+msgid "Wins"
+msgstr ""
+
+#: src/league_ui_pages.cpp:108
+msgid "Losses"
+msgstr ""
+
+#: src/league_ui_pages.cpp:109
+msgid "Rack difference"
+msgstr ""
+
+#: src/league_ui_pages.cpp:121
+msgid "League standings"
+msgstr ""
+
+#: src/league_ui_actions.cpp:60
 msgid "Could not read the player list."
 msgstr ""
 
-#: src/league_ui_actions.cpp:70
+#: src/league_ui_actions.cpp:71
 msgid "Player names must be 128 UTF-8 bytes or shorter."
 msgstr ""
 
-#: src/league_ui_actions.cpp:74
+#: src/league_ui_actions.cpp:75
 msgid "Player names must be unique."
 msgstr ""
 
-#: src/league_ui_actions.cpp:80
+#: src/league_ui_actions.cpp:81
 msgid "Add at least two players before saving the roster."
 msgstr ""
 
-#: src/league_ui_actions.cpp:89 src/league_ui_actions.cpp:96
+#: src/league_ui_actions.cpp:90 src/league_ui_actions.cpp:97
 msgid "Choose an odd rack count from 1 to 99."
 msgstr ""
 
-#: src/league_ui_actions.cpp:104
+#: src/league_ui_actions.cpp:106
 msgid "League saved. The previous schedule and results were cleared."
 msgstr ""
 
-#: src/league_ui_actions.cpp:109
+#: src/league_ui_actions.cpp:111
 msgid "Save the league setup before generating a schedule."
 msgstr ""
 
-#: src/league_ui_actions.cpp:115
+#: src/league_ui_actions.cpp:117
 msgid "Save at least two players first."
 msgstr ""
 
-#: src/league_ui_actions.cpp:121
+#: src/league_ui_actions.cpp:123
 msgid "Round-robin schedule generated."
 msgstr ""
 
-#: src/league_ui_actions.cpp:134
+#: src/league_ui_actions.cpp:136
 msgid "Could not read the score fields."
 msgstr ""
 
-#: src/league_ui_actions.cpp:142
+#: src/league_ui_actions.cpp:144
 msgid "No scheduled match has that number."
 msgstr ""
 
-#: src/league_ui_actions.cpp:145
+#: src/league_ui_actions.cpp:147
 msgid "This score does not complete the saved best-of format."
 msgstr ""
 
-#: src/league_ui_actions.cpp:151
+#: src/league_ui_actions.cpp:153
 msgid "Match score saved."
 msgstr ""
 
-#: src/league_ui_actions.cpp:160
+#: src/league_ui_actions.cpp:162
 #, c-format
 msgid "Storage error: %s"
 msgstr ""
 
-#: src/league_ui_views.cpp:89
+#: src/league_ui_views.cpp:76
 #, c-format
 msgid "Maximum racks: %u; racks needed to win: %u."
 msgstr ""
 
-#: src/league_ui_views.cpp:100
+#: src/league_ui_views.cpp:109
+msgid "Unable to refresh league standings."
+msgstr ""
+
+#: src/league_ui_views.cpp:114
 msgid "Save at least two players to begin."
 msgstr ""
 
-#: src/league_ui_views.cpp:101
+#: src/league_ui_views.cpp:115
 msgid "Generate a schedule to see the match list."
 msgstr ""
 
-#: src/league_ui_views.cpp:107
+#: src/league_ui_views.cpp:121
 #, c-format
 msgid "Round %zu"
 msgstr ""
 
-#: src/league_ui_views.cpp:120
+#: src/league_ui_views.cpp:134
 msgid "Pending"
 msgstr ""
 
-#: src/league_ui_views.cpp:122
+#: src/league_ui_views.cpp:136
 #, c-format
 msgid "%zu. %s vs %s — %s"
 msgstr ""
 
-#: src/league_ui_views.cpp:133
+#: src/league_ui_views.cpp:145
 msgid "Bye: "
-msgstr ""
-
-#: src/league_ui_views.cpp:143
-msgid "Save players to see standings."
-msgstr ""
-
-#: src/league_ui_views.cpp:150
-#, c-format
-msgid "%zu. %s — %zu points | %zu wins, %zu losses | %+lld rack difference"
 msgstr ""
 
 #: src/store.cpp:35
 msgid "open database"
 msgstr ""
 
-#: src/store.cpp:76
+#: src/store.cpp:77
 msgid "prepare league settings"
 msgstr ""
 
-#: src/store.cpp:80 src/store.cpp:85
+#: src/store.cpp:81 src/store.cpp:86
 msgid "read league settings"
 msgstr ""
 
-#: src/store.cpp:104
+#: src/store.cpp:107
 msgid "prepare player list"
 msgstr ""
 
-#: src/store.cpp:116
+#: src/store.cpp:119
 msgid "read player list"
 msgstr ""
 
-#: src/store.cpp:133
+#: src/store.cpp:137
 msgid "prepare match list"
 msgstr ""
 
-#: src/store.cpp:158
+#: src/store.cpp:163
 msgid "read match list"
 msgstr ""
 
-#: src/store.cpp:180
+#: src/store.cpp:184
 msgid "prepare league settings update"
 msgstr ""
 
-#: src/store.cpp:187
+#: src/store.cpp:191
 msgid "save league settings"
 msgstr ""
 
-#: src/store.cpp:194
+#: src/store.cpp:198
 msgid "prepare player save"
 msgstr ""
 
-#: src/store.cpp:203
+#: src/store.cpp:207
 msgid "save player"
 msgstr ""
 
-#: src/store.cpp:231
+#: src/store.cpp:235
 msgid "prepare schedule generation"
 msgstr ""
 
-#: src/store.cpp:242
+#: src/store.cpp:246
 msgid "write schedule"
 msgstr ""
 
-#: src/store.cpp:276
+#: src/store.cpp:282
 msgid "prepare result update"
 msgstr ""
 
-#: src/store.cpp:284
+#: src/store.cpp:290
 msgid "save result"
 msgstr ""
