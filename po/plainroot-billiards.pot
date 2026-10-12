@@ -1,0 +1,213 @@
+# English source strings for plainroot-billiards.
+# Copyright (C) 2026 PlainrootDE contributors
+# This file is distributed under the same license as plainroot-billiards.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: plainroot-billiards 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-12 21:17+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: PlainrootDE contributors\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/main.cpp:62
+msgid "Usage: plainroot-billiards [--font FONT_PATH] [--data-dir PATH]"
+msgstr ""
+
+#: src/main.cpp:95
+msgid "No home directory is available for league data."
+msgstr ""
+
+#: src/main.cpp:117
+msgid "No supported system font found; pass --font FONT_PATH."
+msgstr ""
+
+#: src/main.cpp:153 src/league_ui.cpp:182
+msgid "Billiards League"
+msgstr ""
+
+#: src/league_ui.cpp:111
+#, c-format
+msgid "Unable to open UI font: %s"
+msgstr ""
+
+#: src/league_ui.cpp:117
+msgid "The UI font file is empty."
+msgstr ""
+
+#: src/league_ui.cpp:125
+msgid "Unable to load the default UI theme."
+msgstr ""
+
+#: src/league_ui.cpp:151
+msgid "Unable to create the billiards league interface."
+msgstr ""
+
+#: src/league_ui.cpp:162
+msgid "Unable to assemble the league view."
+msgstr ""
+
+#: src/league_ui.cpp:185
+msgid ""
+"Manage any number of players, schedule a single round robin, and track rack "
+"scores."
+msgstr ""
+
+#: src/league_ui.cpp:188
+msgid "Players"
+msgstr ""
+
+#: src/league_ui.cpp:191
+msgid ""
+"Enter one player name per line. Saving the roster clears the current "
+"schedule and results."
+msgstr ""
+
+#: src/league_ui.cpp:197
+msgid "One player per line"
+msgstr ""
+
+#: src/league_ui.cpp:202 src/league_ui.cpp:203
+msgid "Save roster and reset results"
+msgstr ""
+
+#: src/league_ui.cpp:207
+msgid "Schedule"
+msgstr ""
+
+#: src/league_ui.cpp:211 src/league_ui.cpp:212
+msgid "Generate round-robin schedule"
+msgstr ""
+
+#: src/league_ui.cpp:216 src/league_ui.cpp:217
+msgid "The schedule will appear here"
+msgstr ""
+
+#: src/league_ui.cpp:221
+msgid "Record a result"
+msgstr ""
+
+#: src/league_ui.cpp:224
+msgid ""
+"Use the match number shown in the schedule. Equal rack scores count as a "
+"draw."
+msgstr ""
+
+#: src/league_ui.cpp:232
+msgid "Match number"
+msgstr ""
+
+#: src/league_ui.cpp:235
+msgid "Player A racks"
+msgstr ""
+
+#: src/league_ui.cpp:238
+msgid "Player B racks"
+msgstr ""
+
+#: src/league_ui.cpp:244
+msgid "Save match score"
+msgstr ""
+
+#: src/league_ui.cpp:248
+msgid "Standings"
+msgstr ""
+
+#: src/league_ui.cpp:252 src/league_ui.cpp:253
+msgid "Standings will appear here"
+msgstr ""
+
+#: src/league_ui.cpp:257
+msgid "Ready"
+msgstr ""
+
+#: src/league_ui.cpp:262
+msgid "Unable to set the league view as window content."
+msgstr ""
+
+#: src/league_ui.cpp:286
+msgid "Could not read the player list."
+msgstr ""
+
+#: src/league_ui.cpp:297
+msgid "Player names must be 128 UTF-8 bytes or shorter."
+msgstr ""
+
+#: src/league_ui.cpp:301
+msgid "Player names must be unique."
+msgstr ""
+
+#: src/league_ui.cpp:307
+msgid "Add at least two players before saving the roster."
+msgstr ""
+
+#: src/league_ui.cpp:316
+msgid "Roster saved. The old schedule and scores were cleared."
+msgstr ""
+
+#: src/league_ui.cpp:323
+msgid "Save at least two players first."
+msgstr ""
+
+#: src/league_ui.cpp:329
+msgid "Round-robin schedule generated."
+msgstr ""
+
+#: src/league_ui.cpp:342
+msgid "Could not read the score fields."
+msgstr ""
+
+#: src/league_ui.cpp:350
+msgid "No scheduled match has that number."
+msgstr ""
+
+#: src/league_ui.cpp:356
+msgid "Match score saved."
+msgstr ""
+
+#: src/league_ui.cpp:365
+#, c-format
+msgid "Storage error: %s"
+msgstr ""
+
+#: src/league_ui.cpp:402
+msgid "Save at least two players to begin."
+msgstr ""
+
+#: src/league_ui.cpp:403
+msgid "Generate a schedule to see the match list."
+msgstr ""
+
+#: src/league_ui.cpp:409
+#, c-format
+msgid "Round %zu"
+msgstr ""
+
+#: src/league_ui.cpp:422
+msgid "Pending"
+msgstr ""
+
+#: src/league_ui.cpp:424
+#, c-format
+msgid "%zu. %s vs %s — %s"
+msgstr ""
+
+#: src/league_ui.cpp:435
+msgid "Bye: "
+msgstr ""
+
+#: src/league_ui.cpp:445
+msgid "Save players to see standings."
+msgstr ""
+
+#: src/league_ui.cpp:451
+#, c-format
+msgid ""
+"%zu. %s — %zu points | %zu wins, %zu draws, %zu losses | %+lld rack "
+"difference"
+msgstr ""

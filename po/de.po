@@ -1,0 +1,156 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: plainroot-billiards 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-12 21:15+0300\n"
+"PO-Revision-Date: 2026-10-12 21:15+0300\n"
+"Last-Translator: PlainrootDE contributors\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Usage: plainroot-billiards [--font FONT_PATH] [--data-dir PATH]"
+msgstr "Aufruf: plainroot-billiards [--font SCHRIFT_PFAD] [--data-dir PFAD]"
+
+msgid "No home directory is available for league data."
+msgstr "Für die Ligadaten ist kein Benutzerverzeichnis verfügbar."
+
+msgid "No supported system font found; pass --font FONT_PATH."
+msgstr "Keine unterstützte Systemschrift gefunden; geben Sie --font SCHRIFT_PFAD an."
+
+#, c-format
+msgid "Unable to open UI font: %s"
+msgstr "Die UI-Schriftdatei kann nicht geöffnet werden: %s"
+
+msgid "The UI font file is empty."
+msgstr "Die Schriftdatei der Benutzeroberfläche ist leer."
+
+msgid "Unable to load the default UI theme."
+msgstr "Das Standarddesign der Benutzeroberfläche kann nicht geladen werden."
+
+msgid "Unable to create the billiards league interface."
+msgstr "Die Oberfläche der Billardliga kann nicht erstellt werden."
+
+msgid "Unable to assemble the league view."
+msgstr "Die Ligaansicht kann nicht zusammengesetzt werden."
+
+msgid "Unable to set the league view as window content."
+msgstr "Die Ligaansicht kann nicht als Fensterinhalt festgelegt werden."
+
+msgid "Billiards League"
+msgstr "Billardliga"
+
+msgid "Manage any number of players, schedule a single round robin, and track rack scores."
+msgstr "Verwalten Sie beliebig viele Spieler, planen Sie eine einfache Rundenturnier-Runde und erfassen Sie die gewonnenen Partien."
+
+msgid "Players"
+msgstr "Spieler"
+
+msgid "Enter one player name per line. Saving the roster clears the current schedule and results."
+msgstr "Geben Sie pro Zeile einen Spielernamen ein. Beim Speichern werden der aktuelle Spielplan und alle Ergebnisse gelöscht."
+
+msgid "One player per line"
+msgstr "Ein Spieler pro Zeile"
+
+msgid "Save roster and reset results"
+msgstr "Kader speichern und Ergebnisse zurücksetzen"
+
+msgid "Schedule"
+msgstr "Spielplan"
+
+msgid "Generate round-robin schedule"
+msgstr "Jeder-gegen-jeden-Spielplan erstellen"
+
+msgid "The schedule will appear here"
+msgstr "Der Spielplan erscheint hier"
+
+msgid "Record a result"
+msgstr "Ergebnis eintragen"
+
+msgid "Use the match number shown in the schedule. Equal rack scores count as a draw."
+msgstr "Verwenden Sie die im Spielplan angezeigte Spielnummer. Gleiche Partiewerte gelten als Unentschieden."
+
+msgid "Match number"
+msgstr "Spielnummer"
+
+msgid "Player A racks"
+msgstr "Partien Spieler A"
+
+msgid "Player B racks"
+msgstr "Partien Spieler B"
+
+msgid "Save match score"
+msgstr "Spielergebnis speichern"
+
+msgid "Standings"
+msgstr "Tabelle"
+
+msgid "Standings will appear here"
+msgstr "Die Tabelle erscheint hier"
+
+msgid "Ready"
+msgstr "Bereit"
+
+msgid "Could not read the player list."
+msgstr "Die Spielerliste konnte nicht gelesen werden."
+
+msgid "Player names must be 128 UTF-8 bytes or shorter."
+msgstr "Spielernamen dürfen höchstens 128 UTF-8-Bytes lang sein."
+
+msgid "Player names must be unique."
+msgstr "Spielernamen müssen eindeutig sein."
+
+msgid "Add at least two players before saving the roster."
+msgstr "Fügen Sie mindestens zwei Spieler hinzu, bevor Sie den Kader speichern."
+
+msgid "Roster saved. The old schedule and scores were cleared."
+msgstr "Kader gespeichert. Der vorherige Spielplan und alle Ergebnisse wurden gelöscht."
+
+msgid "Save at least two players first."
+msgstr "Speichern Sie zuerst mindestens zwei Spieler."
+
+msgid "Round-robin schedule generated."
+msgstr "Der Jeder-gegen-jeden-Spielplan wurde erstellt."
+
+msgid "Could not read the score fields."
+msgstr "Die Ergebnisfelder konnten nicht gelesen werden."
+
+msgid "No scheduled match has that number."
+msgstr "Es gibt kein angesetztes Spiel mit dieser Nummer."
+
+msgid "Match score saved."
+msgstr "Spielergebnis gespeichert."
+
+#, c-format
+msgid "Storage error: %s"
+msgstr "Speicherfehler: %s"
+
+msgid "Save at least two players to begin."
+msgstr "Speichern Sie mindestens zwei Spieler, um zu beginnen."
+
+msgid "Generate a schedule to see the match list."
+msgstr "Erstellen Sie einen Spielplan, um die Begegnungen anzuzeigen."
+
+#, c-format
+msgid "Round %zu"
+msgstr "Runde %zu"
+
+msgid "Pending"
+msgstr "Offen"
+
+#, c-format
+msgid "%zu. %s vs %s — %s"
+msgstr "%zu. %s gegen %s — %s"
+
+msgid "Bye: "
+msgstr "Spielfrei: "
+
+msgid "Save players to see standings."
+msgstr "Speichern Sie Spieler, um die Tabelle anzuzeigen."
+
+#, c-format
+msgid "%zu. %s — %zu points | %zu wins, %zu draws, %zu losses | %+lld rack difference"
+msgstr "%zu. %s — %zu Punkte | %zu Siege, %zu Unentschieden, %zu Niederlagen | %+lld Partiedifferenz"

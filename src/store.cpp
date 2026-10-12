@@ -1,0 +1,237 @@
+#include "store.hpp"
+
+#include <sqlite3.h>
+
+#include <limits>
+#include <memory>
+#include <utility>
+
+namespace plainroot::billiards {
+namespace {
+
+using Statement = std::unique_ptr<sqlite3_stmt, decltype(&sqlite3_finalize)>;
+
+Statement prepare(sqlite3* database, const char* sql) {
+  sqlite3_stmt* statement = nullptr;
+  if (sqlite3_prepare_v2(database, sql, -1, &statement, nullptr) != SQLITE_OK)
+    return Statement(nullptr, sqlite3_finalize);
+  return Statement(statement, sqlite3_finalize);
+}
+
+}  // namespace
+
+Store::~Store() {
+  if (database_ != nullptr) sqlite3_close(database_);
+}
+
+bool Store::open(const std::string& path, std::string* error) {
+  if (sqlite3_open_v2(path.c_str(), &database_,
+                      SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE |
+                          SQLITE_OPEN_FULLMUTEX,
+                      nullptr) != SQLITE_OK) {
+    set_error(error, "open database");
+    return false;
+  }
+  sqlite3_busy_timeout(database_, 3000);
+  return execute(
+             "PRAGMA foreign_keys = ON;"
+             "PRAGMA journal_mode = WAL;"
+             "CREATE TABLE IF NOT EXISTS players ("
+             " id INTEGER PRIMARY KEY,"
+             " name TEXT NOT NULL COLLATE NOCASE UNIQUE,"
+             " position INTEGER NOT NULL UNIQUE);"
+             "CREATE TABLE IF NOT EXISTS matches ("
+             " id INTEGER PRIMARY KEY,"
+             " round_number INTEGER NOT NULL,"
+             " player_a_id INTEGER NOT NULL REFERENCES players(id) ON DELETE CASCADE,"
+             " player_b_id INTEGER NOT NULL REFERENCES players(id) ON DELETE CASCADE,"
+             " score_a INTEGER, score_b INTEGER,"
+             " UNIQUE(round_number, player_a_id, player_b_id));",
+             error);
+}
+
+bool Store::execute(const char* sql, std::string* error) const {
+  char* message = nullptr;
+  if (sqlite3_exec(database_, sql, nullptr, nullptr, &message) == SQLITE_OK)
+    return true;
+  if (error != nullptr) *error = message == nullptr ? sqlite3_errmsg(database_) : message;
+  sqlite3_free(message);
+  return false;
+}
+
+void Store::set_error(std::string* error, const char* operation) const {
+  if (error == nullptr) return;
+  *error = operation;
+  *error += ": ";
+  *error += database_ == nullptr ? "SQLite is unavailable" : sqlite3_errmsg(database_);
+}
+
+bool Store::load_players(std::vector<Player>* players, std::string* error) const {
+  if (database_ == nullptr || players == nullptr) return false;
+  auto statement = prepare(database_,
+                           "SELECT id, name FROM players ORDER BY position, id");
+  if (!statement) {
+    set_error(error, "prepare player list");
+    return false;
+  }
+  std::vector<Player> loaded;
+  int status = SQLITE_OK;
+  while ((status = sqlite3_step(statement.get())) == SQLITE_ROW) {
+    const auto* name = reinterpret_cast<const char*>(
+        sqlite3_column_text(statement.get(), 1));
+    loaded.push_back({sqlite3_column_int64(statement.get(), 0),
+                      name == nullptr ? "" : name});
+  }
+  if (status != SQLITE_DONE) {
+    set_error(error, "read player list");
+    return false;
+  }
+  *players = std::move(loaded);
+  return true;
+}
+
+bool Store::load_matches(std::vector<Match>* matches, std::string* error) const {
+  if (database_ == nullptr || matches == nullptr) return false;
+  auto statement = prepare(
+      database_,
+      "SELECT m.id, m.round_number, m.player_a_id, m.player_b_id,"
+      " a.name, b.name, m.score_a, m.score_b"
+      " FROM matches m JOIN players a ON a.id=m.player_a_id"
+      " JOIN players b ON b.id=m.player_b_id"
+      " ORDER BY m.round_number, m.id");
+  if (!statement) {
+    set_error(error, "prepare match list");
+    return false;
+  }
+  std::vector<Match> loaded;
+  int status = SQLITE_OK;
+  while ((status = sqlite3_step(statement.get())) == SQLITE_ROW) {
+    const auto* a_name = reinterpret_cast<const char*>(
+        sqlite3_column_text(statement.get(), 4));
+    const auto* b_name = reinterpret_cast<const char*>(
+        sqlite3_column_text(statement.get(), 5));
+    Match match;
+    match.id = sqlite3_column_int64(statement.get(), 0);
+    match.number = loaded.size() + 1;
+    match.round = static_cast<std::size_t>(sqlite3_column_int64(statement.get(), 1));
+    match.player_a_id = sqlite3_column_int64(statement.get(), 2);
+    match.player_b_id = sqlite3_column_int64(statement.get(), 3);
+    match.player_a = a_name == nullptr ? "" : a_name;
+    match.player_b = b_name == nullptr ? "" : b_name;
+    if (sqlite3_column_type(statement.get(), 6) != SQLITE_NULL)
+      match.score_a = sqlite3_column_int(statement.get(), 6);
+    if (sqlite3_column_type(statement.get(), 7) != SQLITE_NULL)
+      match.score_b = sqlite3_column_int(statement.get(), 7);
+    loaded.push_back(std::move(match));
+  }
+  if (status != SQLITE_DONE) {
+    set_error(error, "read match list");
+    return false;
+  }
+  *matches = std::move(loaded);
+  return true;
+}
+
+bool Store::replace_players(const std::vector<std::string>& names,
+                            std::string* error) {
+  if (database_ == nullptr) return false;
+  if (!execute("BEGIN IMMEDIATE; DELETE FROM matches; DELETE FROM players;",
+               error))
+    return false;
+  auto statement = prepare(database_,
+                           "INSERT INTO players(name, position) VALUES(?1, ?2)");
+  if (!statement) {
+    set_error(error, "prepare player save");
+    (void)execute("ROLLBACK", nullptr);
+    return false;
+  }
+  for (std::size_t i = 0; i < names.size(); ++i) {
+    sqlite3_bind_text(statement.get(), 1, names[i].c_str(),
+                      static_cast<int>(names[i].size()), SQLITE_TRANSIENT);
+    sqlite3_bind_int64(statement.get(), 2, static_cast<sqlite3_int64>(i));
+    if (sqlite3_step(statement.get()) != SQLITE_DONE) {
+      set_error(error, "save player");
+      (void)execute("ROLLBACK", nullptr);
+      return false;
+    }
+    sqlite3_reset(statement.get());
+    sqlite3_clear_bindings(statement.get());
+  }
+  if (!execute("COMMIT", error)) {
+    (void)execute("ROLLBACK", nullptr);
+    return false;
+  }
+  return true;
+}
+
+bool Store::generate_schedule(std::string* error) {
+  std::vector<Player> players;
+  if (!load_players(&players, error)) return false;
+  if (players.size() < 2) {
+    if (error != nullptr) *error = "At least two players are required.";
+    return false;
+  }
+  const auto rounds = make_round_robin(players.size());
+  if (!execute("BEGIN IMMEDIATE; DELETE FROM matches;", error)) return false;
+  auto statement = prepare(
+      database_,
+      "INSERT INTO matches(round_number, player_a_id, player_b_id)"
+      " VALUES(?1, ?2, ?3)");
+  if (!statement) {
+    set_error(error, "prepare schedule generation");
+    (void)execute("ROLLBACK", nullptr);
+    return false;
+  }
+  for (std::size_t round = 0; round < rounds.size(); ++round) {
+    for (const auto& [a, b] : rounds[round]) {
+      sqlite3_bind_int64(statement.get(), 1,
+                         static_cast<sqlite3_int64>(round + 1));
+      sqlite3_bind_int64(statement.get(), 2, players[a].id);
+      sqlite3_bind_int64(statement.get(), 3, players[b].id);
+      if (sqlite3_step(statement.get()) != SQLITE_DONE) {
+        set_error(error, "write schedule");
+        (void)execute("ROLLBACK", nullptr);
+        return false;
+      }
+      sqlite3_reset(statement.get());
+      sqlite3_clear_bindings(statement.get());
+    }
+  }
+  if (!execute("COMMIT", error)) {
+    (void)execute("ROLLBACK", nullptr);
+    return false;
+  }
+  return true;
+}
+
+bool Store::record_result(std::size_t match_number, int score_a, int score_b,
+                          std::string* error) {
+  if (database_ == nullptr || match_number == 0 ||
+      match_number > static_cast<std::size_t>(std::numeric_limits<sqlite3_int64>::max())) {
+    if (error != nullptr) *error = "The match number is outside the valid range.";
+    return false;
+  }
+  auto statement = prepare(
+      database_,
+      "UPDATE matches SET score_a=?1, score_b=?2 WHERE id=("
+      " SELECT id FROM matches ORDER BY round_number, id LIMIT 1 OFFSET ?3)");
+  if (!statement) {
+    set_error(error, "prepare result update");
+    return false;
+  }
+  sqlite3_bind_int(statement.get(), 1, score_a);
+  sqlite3_bind_int(statement.get(), 2, score_b);
+  sqlite3_bind_int64(statement.get(), 3,
+                     static_cast<sqlite3_int64>(match_number - 1));
+  if (sqlite3_step(statement.get()) != SQLITE_DONE) {
+    set_error(error, "save result");
+    return false;
+  }
+  if (sqlite3_changes(database_) == 0) {
+    if (error != nullptr) *error = "No match has that number.";
+    return false;
+  }
+  return true;
+}
+
+}  // namespace plainroot::billiards

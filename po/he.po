@@ -1,0 +1,156 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: plainroot-billiards 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-12 21:15+0300\n"
+"PO-Revision-Date: 2026-10-12 21:15+0300\n"
+"Last-Translator: PlainrootDE contributors\n"
+"Language-Team: Hebrew\n"
+"Language: he\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Usage: plainroot-billiards [--font FONT_PATH] [--data-dir PATH]"
+msgstr "שימוש: plainroot-billiards [--font נתיב_גופן] [--data-dir נתיב]"
+
+msgid "No home directory is available for league data."
+msgstr "לא נמצאה תיקיית בית לשמירת נתוני הליגה."
+
+msgid "No supported system font found; pass --font FONT_PATH."
+msgstr "לא נמצא גופן מערכת נתמך; יש לציין --font נתיב_גופן."
+
+#, c-format
+msgid "Unable to open UI font: %s"
+msgstr "לא ניתן לפתוח את גופן הממשק: %s"
+
+msgid "The UI font file is empty."
+msgstr "קובץ גופן הממשק ריק."
+
+msgid "Unable to load the default UI theme."
+msgstr "לא ניתן לטעון את ערכת הנושא של הממשק."
+
+msgid "Unable to create the billiards league interface."
+msgstr "לא ניתן ליצור את ממשק ליגת הביליארד."
+
+msgid "Unable to assemble the league view."
+msgstr "לא ניתן להרכיב את תצוגת הליגה."
+
+msgid "Unable to set the league view as window content."
+msgstr "לא ניתן להגדיר את תצוגת הליגה כתוכן החלון."
+
+msgid "Billiards League"
+msgstr "ליגת ביליארד"
+
+msgid "Manage any number of players, schedule a single round robin, and track rack scores."
+msgstr "נהלו כל מספר של שחקנים, צרו לוח משחקים בשיטת סיבוב יחיד ועקבו אחר תוצאות המשחקונים."
+
+msgid "Players"
+msgstr "שחקנים"
+
+msgid "Enter one player name per line. Saving the roster clears the current schedule and results."
+msgstr "יש להזין שם של שחקן אחד בכל שורה. שמירת הסגל תמחק את לוח המשחקים ואת התוצאות הנוכחיים."
+
+msgid "One player per line"
+msgstr "שחקן אחד בכל שורה"
+
+msgid "Save roster and reset results"
+msgstr "שמירת הסגל ואיפוס התוצאות"
+
+msgid "Schedule"
+msgstr "לוח משחקים"
+
+msgid "Generate round-robin schedule"
+msgstr "יצירת לוח משחקים בשיטת סיבוב יחיד"
+
+msgid "The schedule will appear here"
+msgstr "לוח המשחקים יופיע כאן"
+
+msgid "Record a result"
+msgstr "רישום תוצאה"
+
+msgid "Use the match number shown in the schedule. Equal rack scores count as a draw."
+msgstr "יש להשתמש במספר המשחק שמופיע בלוח. שוויון בתוצאות המשחקונים נחשב לתיקו."
+
+msgid "Match number"
+msgstr "מספר משחק"
+
+msgid "Player A racks"
+msgstr "משחקונים לשחקן א׳"
+
+msgid "Player B racks"
+msgstr "משחקונים לשחקן ב׳"
+
+msgid "Save match score"
+msgstr "שמירת תוצאת המשחק"
+
+msgid "Standings"
+msgstr "דירוג"
+
+msgid "Standings will appear here"
+msgstr "הדירוג יופיע כאן"
+
+msgid "Ready"
+msgstr "מוכן"
+
+msgid "Could not read the player list."
+msgstr "לא ניתן לקרוא את רשימת השחקנים."
+
+msgid "Player names must be 128 UTF-8 bytes or shorter."
+msgstr "שמות השחקנים צריכים להיות באורך של עד 128 בתים בקידוד UTF-8."
+
+msgid "Player names must be unique."
+msgstr "שמות השחקנים חייבים להיות ייחודיים."
+
+msgid "Add at least two players before saving the roster."
+msgstr "יש להוסיף לפחות שני שחקנים לפני שמירת הסגל."
+
+msgid "Roster saved. The old schedule and scores were cleared."
+msgstr "הסגל נשמר. לוח המשחקים והתוצאות הקודמים נמחקו."
+
+msgid "Save at least two players first."
+msgstr "יש לשמור תחילה לפחות שני שחקנים."
+
+msgid "Round-robin schedule generated."
+msgstr "לוח המשחקים בשיטת סיבוב יחיד נוצר."
+
+msgid "Could not read the score fields."
+msgstr "לא ניתן לקרוא את שדות התוצאה."
+
+msgid "No scheduled match has that number."
+msgstr "לא נמצא משחק מתוכנן במספר זה."
+
+msgid "Match score saved."
+msgstr "תוצאת המשחק נשמרה."
+
+#, c-format
+msgid "Storage error: %s"
+msgstr "שגיאת אחסון: %s"
+
+msgid "Save at least two players to begin."
+msgstr "יש לשמור לפחות שני שחקנים כדי להתחיל."
+
+msgid "Generate a schedule to see the match list."
+msgstr "יש ליצור לוח משחקים כדי לראות את רשימת המשחקים."
+
+#, c-format
+msgid "Round %zu"
+msgstr "סיבוב %zu"
+
+msgid "Pending"
+msgstr "ממתין"
+
+#, c-format
+msgid "%zu. %s vs %s — %s"
+msgstr "%zu. %s נגד %s — %s"
+
+msgid "Bye: "
+msgstr "פנוי: "
+
+msgid "Save players to see standings."
+msgstr "יש לשמור שחקנים כדי לראות את הדירוג."
+
+#, c-format
+msgid "%zu. %s — %zu points | %zu wins, %zu draws, %zu losses | %+lld rack difference"
+msgstr "%zu. %s — %zu נקודות | %zu ניצחונות, %zu תיקו, %zu הפסדים | הפרש משחקונים %+lld"

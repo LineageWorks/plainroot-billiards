@@ -1,0 +1,156 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: plainroot-billiards 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-12 21:15+0300\n"
+"PO-Revision-Date: 2026-10-12 21:15+0300\n"
+"Last-Translator: PlainrootDE contributors\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgid "Usage: plainroot-billiards [--font FONT_PATH] [--data-dir PATH]"
+msgstr "Использование: plainroot-billiards [--font ПУТЬ_К_ШРИФТУ] [--data-dir ПУТЬ]"
+
+msgid "No home directory is available for league data."
+msgstr "Не удалось определить домашний каталог для данных лиги."
+
+msgid "No supported system font found; pass --font FONT_PATH."
+msgstr "Не найден подходящий системный шрифт; укажите --font ПУТЬ_К_ШРИФТУ."
+
+#, c-format
+msgid "Unable to open UI font: %s"
+msgstr "Не удалось открыть шрифт интерфейса: %s"
+
+msgid "The UI font file is empty."
+msgstr "Файл шрифта интерфейса пуст."
+
+msgid "Unable to load the default UI theme."
+msgstr "Не удалось загрузить стандартную тему интерфейса."
+
+msgid "Unable to create the billiards league interface."
+msgstr "Не удалось создать интерфейс бильярдной лиги."
+
+msgid "Unable to assemble the league view."
+msgstr "Не удалось собрать представление лиги."
+
+msgid "Unable to set the league view as window content."
+msgstr "Не удалось установить представление лиги как содержимое окна."
+
+msgid "Billiards League"
+msgstr "Бильярдная лига"
+
+msgid "Manage any number of players, schedule a single round robin, and track rack scores."
+msgstr "Управляйте любым числом игроков, составьте расписание по круговой системе и записывайте счёт партий."
+
+msgid "Players"
+msgstr "Игроки"
+
+msgid "Enter one player name per line. Saving the roster clears the current schedule and results."
+msgstr "Введите имя каждого игрока с новой строки. Сохранение списка удалит текущее расписание и результаты."
+
+msgid "One player per line"
+msgstr "Один игрок на строку"
+
+msgid "Save roster and reset results"
+msgstr "Сохранить список и сбросить результаты"
+
+msgid "Schedule"
+msgstr "Расписание"
+
+msgid "Generate round-robin schedule"
+msgstr "Составить расписание по круговой системе"
+
+msgid "The schedule will appear here"
+msgstr "Здесь появится расписание"
+
+msgid "Record a result"
+msgstr "Записать результат"
+
+msgid "Use the match number shown in the schedule. Equal rack scores count as a draw."
+msgstr "Укажите номер матча из расписания. Равный счёт партий считается ничьей."
+
+msgid "Match number"
+msgstr "Номер матча"
+
+msgid "Player A racks"
+msgstr "Партии игрока А"
+
+msgid "Player B racks"
+msgstr "Партии игрока Б"
+
+msgid "Save match score"
+msgstr "Сохранить счёт матча"
+
+msgid "Standings"
+msgstr "Турнирная таблица"
+
+msgid "Standings will appear here"
+msgstr "Здесь появится турнирная таблица"
+
+msgid "Ready"
+msgstr "Готово"
+
+msgid "Could not read the player list."
+msgstr "Не удалось прочитать список игроков."
+
+msgid "Player names must be 128 UTF-8 bytes or shorter."
+msgstr "Имя игрока должно занимать не более 128 байт в UTF-8."
+
+msgid "Player names must be unique."
+msgstr "Имена игроков должны быть уникальными."
+
+msgid "Add at least two players before saving the roster."
+msgstr "Добавьте не менее двух игроков, прежде чем сохранять список."
+
+msgid "Roster saved. The old schedule and scores were cleared."
+msgstr "Список сохранён. Предыдущее расписание и результаты удалены."
+
+msgid "Save at least two players first."
+msgstr "Сначала сохраните не менее двух игроков."
+
+msgid "Round-robin schedule generated."
+msgstr "Расписание по круговой системе составлено."
+
+msgid "Could not read the score fields."
+msgstr "Не удалось прочитать поля счёта."
+
+msgid "No scheduled match has that number."
+msgstr "В расписании нет матча с таким номером."
+
+msgid "Match score saved."
+msgstr "Счёт матча сохранён."
+
+#, c-format
+msgid "Storage error: %s"
+msgstr "Ошибка хранилища: %s"
+
+msgid "Save at least two players to begin."
+msgstr "Чтобы начать, сохраните не менее двух игроков."
+
+msgid "Generate a schedule to see the match list."
+msgstr "Составьте расписание, чтобы увидеть список матчей."
+
+#, c-format
+msgid "Round %zu"
+msgstr "Тур %zu"
+
+msgid "Pending"
+msgstr "Ожидается"
+
+#, c-format
+msgid "%zu. %s vs %s — %s"
+msgstr "%zu. %s — %s: %s"
+
+msgid "Bye: "
+msgstr "Пропуск тура: "
+
+msgid "Save players to see standings."
+msgstr "Сохраните игроков, чтобы увидеть таблицу."
+
+#, c-format
+msgid "%zu. %s — %zu points | %zu wins, %zu draws, %zu losses | %+lld rack difference"
+msgstr "%zu. %s — %zu очков | побед: %zu, ничьих: %zu, поражений: %zu | разница партий: %+lld"

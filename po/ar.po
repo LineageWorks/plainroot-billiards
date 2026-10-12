@@ -1,0 +1,156 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: plainroot-billiards 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-12 21:15+0300\n"
+"PO-Revision-Date: 2026-10-12 21:15+0300\n"
+"Last-Translator: PlainrootDE contributors\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+msgid "Usage: plainroot-billiards [--font FONT_PATH] [--data-dir PATH]"
+msgstr "الاستخدام: plainroot-billiards [--font مسار_الخط] [--data-dir المسار]"
+
+msgid "No home directory is available for league data."
+msgstr "لا يتوفر مجلد المنزل لحفظ بيانات الدوري."
+
+msgid "No supported system font found; pass --font FONT_PATH."
+msgstr "لم يُعثر على خط نظام مدعوم؛ حدّد --font مسار_الخط."
+
+#, c-format
+msgid "Unable to open UI font: %s"
+msgstr "تعذّر فتح خط الواجهة: %s"
+
+msgid "The UI font file is empty."
+msgstr "ملف خط الواجهة فارغ."
+
+msgid "Unable to load the default UI theme."
+msgstr "تعذّر تحميل سمة الواجهة الافتراضية."
+
+msgid "Unable to create the billiards league interface."
+msgstr "تعذّر إنشاء واجهة دوري البلياردو."
+
+msgid "Unable to assemble the league view."
+msgstr "تعذّر تجهيز عرض الدوري."
+
+msgid "Unable to set the league view as window content."
+msgstr "تعذّر تعيين عرض الدوري كمحتوى للنافذة."
+
+msgid "Billiards League"
+msgstr "دوري البلياردو"
+
+msgid "Manage any number of players, schedule a single round robin, and track rack scores."
+msgstr "أدر أي عدد من اللاعبين، وأنشئ جدولاً بنظام الدور الواحد، وتابع نتائج الأشواط."
+
+msgid "Players"
+msgstr "اللاعبون"
+
+msgid "Enter one player name per line. Saving the roster clears the current schedule and results."
+msgstr "أدخل اسم لاعب واحد في كل سطر. يؤدي حفظ القائمة إلى مسح الجدول والنتائج الحالية."
+
+msgid "One player per line"
+msgstr "لاعب واحد في كل سطر"
+
+msgid "Save roster and reset results"
+msgstr "حفظ القائمة وإعادة ضبط النتائج"
+
+msgid "Schedule"
+msgstr "الجدول"
+
+msgid "Generate round-robin schedule"
+msgstr "إنشاء جدول بنظام الدور الواحد"
+
+msgid "The schedule will appear here"
+msgstr "سيظهر الجدول هنا"
+
+msgid "Record a result"
+msgstr "تسجيل نتيجة"
+
+msgid "Use the match number shown in the schedule. Equal rack scores count as a draw."
+msgstr "استخدم رقم المباراة الظاهر في الجدول. يُحتسب تعادل نتائج الأشواط تعادلاً للمباراة."
+
+msgid "Match number"
+msgstr "رقم المباراة"
+
+msgid "Player A racks"
+msgstr "أشواط اللاعب أ"
+
+msgid "Player B racks"
+msgstr "أشواط اللاعب ب"
+
+msgid "Save match score"
+msgstr "حفظ نتيجة المباراة"
+
+msgid "Standings"
+msgstr "الترتيب"
+
+msgid "Standings will appear here"
+msgstr "سيظهر الترتيب هنا"
+
+msgid "Ready"
+msgstr "جاهز"
+
+msgid "Could not read the player list."
+msgstr "تعذّرت قراءة قائمة اللاعبين."
+
+msgid "Player names must be 128 UTF-8 bytes or shorter."
+msgstr "يجب ألا يتجاوز اسم اللاعب 128 بايت بترميز UTF-8."
+
+msgid "Player names must be unique."
+msgstr "يجب أن تكون أسماء اللاعبين فريدة."
+
+msgid "Add at least two players before saving the roster."
+msgstr "أضف لاعبين اثنين على الأقل قبل حفظ القائمة."
+
+msgid "Roster saved. The old schedule and scores were cleared."
+msgstr "حُفظت القائمة. مُسح الجدول السابق والنتائج."
+
+msgid "Save at least two players first."
+msgstr "احفظ لاعبين اثنين على الأقل أولاً."
+
+msgid "Round-robin schedule generated."
+msgstr "أُنشئ جدول الدور الواحد."
+
+msgid "Could not read the score fields."
+msgstr "تعذّرت قراءة حقول النتيجة."
+
+msgid "No scheduled match has that number."
+msgstr "لا توجد مباراة مجدولة بهذا الرقم."
+
+msgid "Match score saved."
+msgstr "حُفظت نتيجة المباراة."
+
+#, c-format
+msgid "Storage error: %s"
+msgstr "خطأ في التخزين: %s"
+
+msgid "Save at least two players to begin."
+msgstr "احفظ لاعبين اثنين على الأقل للبدء."
+
+msgid "Generate a schedule to see the match list."
+msgstr "أنشئ جدولاً لعرض قائمة المباريات."
+
+#, c-format
+msgid "Round %zu"
+msgstr "الجولة %zu"
+
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+#, c-format
+msgid "%zu. %s vs %s — %s"
+msgstr "%zu. %s ضد %s — %s"
+
+msgid "Bye: "
+msgstr "استراحة: "
+
+msgid "Save players to see standings."
+msgstr "احفظ اللاعبين لعرض الترتيب."
+
+#, c-format
+msgid "%zu. %s — %zu points | %zu wins, %zu draws, %zu losses | %+lld rack difference"
+msgstr "%zu. %s — %zu نقطة | %zu فوز، %zu تعادل، %zu خسارة | فارق الأشواط %+lld"

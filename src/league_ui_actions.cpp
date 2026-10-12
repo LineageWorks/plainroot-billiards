@@ -1,0 +1,145 @@
+#include "league_ui.hpp"
+
+#include <plainroot/i18n/i18n.h>
+
+#include <algorithm>
+#include <cctype>
+#include <cstdio>
+#include <sstream>
+#include <string_view>
+#include <unordered_set>
+#include <utility>
+#include <vector>
+
+namespace plainroot::billiards {
+namespace {
+
+#define _(message) plainroot_i18n_gettext_v1("plainroot-billiards", message)
+#define _F(message) plainroot_i18n_gettext_v1("plainroot-billiards", message)
+
+std::string trim(std::string value) {
+  const auto is_space = [](unsigned char ch) { return std::isspace(ch) != 0; };
+  value.erase(value.begin(), std::find_if_not(value.begin(), value.end(), is_space));
+  value.erase(std::find_if_not(value.rbegin(), value.rend(), is_space).base(),
+              value.end());
+  return value;
+}
+
+std::string duplicate_key(std::string_view value) {
+  std::string key(value);
+  std::transform(key.begin(), key.end(), key.begin(), [](unsigned char ch) {
+    return static_cast<char>(std::tolower(ch));
+  });
+  return key;
+}
+
+}  // namespace
+
+void LeagueUi::on_save_roster(void* data, plainroot_ui_widget*) {
+  static_cast<LeagueUi*>(data)->save_roster();
+}
+
+void LeagueUi::on_generate_schedule(void* data, plainroot_ui_widget*) {
+  static_cast<LeagueUi*>(data)->generate_schedule();
+}
+
+void LeagueUi::on_record_result(void* data, plainroot_ui_widget*) {
+  static_cast<LeagueUi*>(data)->record_result();
+}
+
+void LeagueUi::save_roster() {
+  const char* text = nullptr;
+  std::uint32_t text_length = 0;
+  if (plainroot_ui_text_field_get_text_v1(roster_, &text, &text_length) !=
+      PLAINROOT_UI_RESULT_OK) {
+    set_status(_("Could not read the player list."));
+    return;
+  }
+  std::istringstream lines(std::string(text, text_length));
+  std::vector<std::string> names;
+  std::unordered_set<std::string> seen;
+  std::string line;
+  while (std::getline(lines, line)) {
+    auto name = trim(std::move(line));
+    if (name.empty()) continue;
+    if (name.size() > 128) {
+      set_status(_("Player names must be 128 UTF-8 bytes or shorter."));
+      return;
+    }
+    if (!seen.insert(duplicate_key(name)).second) {
+      set_status(_("Player names must be unique."));
+      return;
+    }
+    names.push_back(std::move(name));
+  }
+  if (names.size() < 2) {
+    set_status(_("Add at least two players before saving the roster."));
+    return;
+  }
+  std::string error;
+  if (!store_->replace_players(names, &error)) {
+    set_storage_error(error);
+    return;
+  }
+  refresh();
+  set_status(_("Roster saved. The old schedule and scores were cleared."));
+}
+
+void LeagueUi::generate_schedule() {
+  std::string error;
+  if (!store_->generate_schedule(&error)) {
+    if (error == "At least two players are required.")
+      set_status(_("Save at least two players first."));
+    else
+      set_storage_error(error);
+    return;
+  }
+  refresh();
+  set_status(_("Round-robin schedule generated."));
+}
+
+void LeagueUi::record_result() {
+  double match_number = 1;
+  double score_a = 0;
+  double score_b = 0;
+  if (plainroot_ui_number_stepper_get_value_v1(match_number_, &match_number) !=
+          PLAINROOT_UI_RESULT_OK ||
+      plainroot_ui_number_stepper_get_value_v1(score_a_, &score_a) !=
+          PLAINROOT_UI_RESULT_OK ||
+      plainroot_ui_number_stepper_get_value_v1(score_b_, &score_b) !=
+          PLAINROOT_UI_RESULT_OK) {
+    set_status(_("Could not read the score fields."));
+    return;
+  }
+  std::string error;
+  if (!store_->record_result(static_cast<std::size_t>(match_number),
+                             static_cast<int>(score_a),
+                             static_cast<int>(score_b), &error)) {
+    if (error == "No match has that number.")
+      set_status(_("No scheduled match has that number."));
+    else
+      set_storage_error(error);
+    return;
+  }
+  refresh();
+  set_status(_("Match score saved."));
+}
+
+void LeagueUi::set_status(const std::string& message) {
+  (void)plainroot_ui_widget_set_text_v1(
+      status_, message.c_str(), static_cast<std::uint32_t>(message.size()));
+}
+
+void LeagueUi::set_storage_error(const std::string& detail) {
+  const auto* localized_format = _F("Storage error: %s");
+  const int size = std::snprintf(nullptr, 0, localized_format, detail.c_str());
+  if (size < 0) {
+    set_status(localized_format);
+    return;
+  }
+  std::vector<char> buffer(static_cast<std::size_t>(size) + 1);
+  std::snprintf(buffer.data(), buffer.size(), localized_format, detail.c_str());
+  set_status(std::string(buffer.data(), static_cast<std::size_t>(size)));
+}
+
+}  // namespace plainroot::billiards
