@@ -9,8 +9,9 @@ round-robin league with any roster size.
 - Generate a single round-robin schedule. Odd-sized leagues include one bye
   per round.
 - Record rack scores and revisit results later.
-- View standings using 3 points for a win, 1 for a draw, and 0 for a loss.
-  Ties are broken by rack difference, racks scored, and player name.
+- Record only decisive match scores: every match has one winner and one loser.
+  Equal rack scores are rejected. Standings award 3 points for a win and 0 for
+  a loss; rankings then use rack difference, racks scored, and player name.
 - Store the league locally in SQLite. Changing the roster clears its existing
   schedule and results.
 - English source strings plus German, Russian, Arabic, and Hebrew catalogs.

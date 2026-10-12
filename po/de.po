@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-billiards 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-12 21:15+0300\n"
+"POT-Creation-Date: 2026-10-12 21:41+0300\n"
 "PO-Revision-Date: 2026-10-12 21:15+0300\n"
 "Last-Translator: PlainrootDE contributors\n"
 "Language-Team: German\n"
@@ -12,145 +12,257 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: src/main.cpp:62
 msgid "Usage: plainroot-billiards [--font FONT_PATH] [--data-dir PATH]"
 msgstr "Aufruf: plainroot-billiards [--font SCHRIFT_PFAD] [--data-dir PFAD]"
 
+#: src/main.cpp:95
 msgid "No home directory is available for league data."
 msgstr "Für die Ligadaten ist kein Benutzerverzeichnis verfügbar."
 
+#: src/main.cpp:117
 msgid "No supported system font found; pass --font FONT_PATH."
-msgstr "Keine unterstützte Systemschrift gefunden; geben Sie --font SCHRIFT_PFAD an."
+msgstr ""
+"Keine unterstützte Systemschrift gefunden; geben Sie --font SCHRIFT_PFAD an."
 
+#: src/main.cpp:153 src/league_ui.cpp:125
+msgid "Billiards League"
+msgstr "Billardliga"
+
+#: src/league_ui.cpp:54
 #, c-format
 msgid "Unable to open UI font: %s"
 msgstr "Die UI-Schriftdatei kann nicht geöffnet werden: %s"
 
+#: src/league_ui.cpp:60
 msgid "The UI font file is empty."
 msgstr "Die Schriftdatei der Benutzeroberfläche ist leer."
 
+#: src/league_ui.cpp:68
 msgid "Unable to load the default UI theme."
 msgstr "Das Standarddesign der Benutzeroberfläche kann nicht geladen werden."
 
+#: src/league_ui.cpp:94
 msgid "Unable to create the billiards league interface."
 msgstr "Die Oberfläche der Billardliga kann nicht erstellt werden."
 
+#: src/league_ui.cpp:105
 msgid "Unable to assemble the league view."
 msgstr "Die Ligaansicht kann nicht zusammengesetzt werden."
 
-msgid "Unable to set the league view as window content."
-msgstr "Die Ligaansicht kann nicht als Fensterinhalt festgelegt werden."
+#: src/league_ui.cpp:128
+msgid ""
+"Manage any number of players, schedule a single round robin, and track rack "
+"scores."
+msgstr ""
+"Verwalten Sie beliebig viele Spieler, planen Sie eine einfache Rundenturnier-"
+"Runde und erfassen Sie die gewonnenen Partien."
 
-msgid "Billiards League"
-msgstr "Billardliga"
-
-msgid "Manage any number of players, schedule a single round robin, and track rack scores."
-msgstr "Verwalten Sie beliebig viele Spieler, planen Sie eine einfache Rundenturnier-Runde und erfassen Sie die gewonnenen Partien."
-
+#: src/league_ui.cpp:131
 msgid "Players"
 msgstr "Spieler"
 
-msgid "Enter one player name per line. Saving the roster clears the current schedule and results."
-msgstr "Geben Sie pro Zeile einen Spielernamen ein. Beim Speichern werden der aktuelle Spielplan und alle Ergebnisse gelöscht."
+#: src/league_ui.cpp:134
+msgid ""
+"Enter one player name per line. Saving the roster clears the current "
+"schedule and results."
+msgstr ""
+"Geben Sie pro Zeile einen Spielernamen ein. Beim Speichern werden der "
+"aktuelle Spielplan und alle Ergebnisse gelöscht."
 
+#: src/league_ui.cpp:140
 msgid "One player per line"
 msgstr "Ein Spieler pro Zeile"
 
+#: src/league_ui.cpp:144 src/league_ui.cpp:145
 msgid "Save roster and reset results"
 msgstr "Kader speichern und Ergebnisse zurücksetzen"
 
+#: src/league_ui.cpp:149
 msgid "Schedule"
 msgstr "Spielplan"
 
+#: src/league_ui.cpp:153 src/league_ui.cpp:154
 msgid "Generate round-robin schedule"
 msgstr "Jeder-gegen-jeden-Spielplan erstellen"
 
+#: src/league_ui.cpp:158 src/league_ui.cpp:159
 msgid "The schedule will appear here"
 msgstr "Der Spielplan erscheint hier"
 
+#: src/league_ui.cpp:163
 msgid "Record a result"
 msgstr "Ergebnis eintragen"
 
-msgid "Use the match number shown in the schedule. Equal rack scores count as a draw."
-msgstr "Verwenden Sie die im Spielplan angezeigte Spielnummer. Gleiche Partiewerte gelten als Unentschieden."
+#: src/league_ui.cpp:166
+msgid ""
+"Use the match number shown in the schedule. Every match must have a winner; "
+"enter different rack scores."
+msgstr ""
+"Verwenden Sie die im Spielplan angezeigte Spielnummer. Jedes Spiel braucht "
+"einen Sieger; geben Sie unterschiedliche Partiewerte ein."
 
+#: src/league_ui.cpp:174
 msgid "Match number"
 msgstr "Spielnummer"
 
+#: src/league_ui.cpp:177
 msgid "Player A racks"
 msgstr "Partien Spieler A"
 
+#: src/league_ui.cpp:180
 msgid "Player B racks"
 msgstr "Partien Spieler B"
 
+#: src/league_ui.cpp:186
 msgid "Save match score"
 msgstr "Spielergebnis speichern"
 
+#: src/league_ui.cpp:190
 msgid "Standings"
 msgstr "Tabelle"
 
+#: src/league_ui.cpp:194 src/league_ui.cpp:195
 msgid "Standings will appear here"
 msgstr "Die Tabelle erscheint hier"
 
+#: src/league_ui.cpp:199
 msgid "Ready"
 msgstr "Bereit"
 
+#: src/league_ui.cpp:204
+msgid "Unable to set the league view as window content."
+msgstr "Die Ligaansicht kann nicht als Fensterinhalt festgelegt werden."
+
+#: src/league_ui_actions.cpp:55
 msgid "Could not read the player list."
 msgstr "Die Spielerliste konnte nicht gelesen werden."
 
+#: src/league_ui_actions.cpp:66
 msgid "Player names must be 128 UTF-8 bytes or shorter."
 msgstr "Spielernamen dürfen höchstens 128 UTF-8-Bytes lang sein."
 
+#: src/league_ui_actions.cpp:70
 msgid "Player names must be unique."
 msgstr "Spielernamen müssen eindeutig sein."
 
+#: src/league_ui_actions.cpp:76
 msgid "Add at least two players before saving the roster."
-msgstr "Fügen Sie mindestens zwei Spieler hinzu, bevor Sie den Kader speichern."
+msgstr ""
+"Fügen Sie mindestens zwei Spieler hinzu, bevor Sie den Kader speichern."
 
+#: src/league_ui_actions.cpp:85
 msgid "Roster saved. The old schedule and scores were cleared."
-msgstr "Kader gespeichert. Der vorherige Spielplan und alle Ergebnisse wurden gelöscht."
+msgstr ""
+"Kader gespeichert. Der vorherige Spielplan und alle Ergebnisse wurden "
+"gelöscht."
 
+#: src/league_ui_actions.cpp:92
 msgid "Save at least two players first."
 msgstr "Speichern Sie zuerst mindestens zwei Spieler."
 
+#: src/league_ui_actions.cpp:98
 msgid "Round-robin schedule generated."
 msgstr "Der Jeder-gegen-jeden-Spielplan wurde erstellt."
 
+#: src/league_ui_actions.cpp:111
 msgid "Could not read the score fields."
 msgstr "Die Ergebnisfelder konnten nicht gelesen werden."
 
+#: src/league_ui_actions.cpp:116 src/league_ui_actions.cpp:127
+msgid "Every match must have a winner. Enter different rack scores."
+msgstr ""
+"Jedes Spiel braucht einen Sieger. Geben Sie unterschiedliche Partiewerte ein."
+
+#: src/league_ui_actions.cpp:124
 msgid "No scheduled match has that number."
 msgstr "Es gibt kein angesetztes Spiel mit dieser Nummer."
 
+#: src/league_ui_actions.cpp:133
 msgid "Match score saved."
 msgstr "Spielergebnis gespeichert."
 
+#: src/league_ui_actions.cpp:142
 #, c-format
 msgid "Storage error: %s"
 msgstr "Speicherfehler: %s"
 
+#: src/league_ui_views.cpp:83
 msgid "Save at least two players to begin."
 msgstr "Speichern Sie mindestens zwei Spieler, um zu beginnen."
 
+#: src/league_ui_views.cpp:84
 msgid "Generate a schedule to see the match list."
 msgstr "Erstellen Sie einen Spielplan, um die Begegnungen anzuzeigen."
 
+#: src/league_ui_views.cpp:90
 #, c-format
 msgid "Round %zu"
 msgstr "Runde %zu"
 
+#: src/league_ui_views.cpp:104
 msgid "Pending"
 msgstr "Offen"
 
+#: src/league_ui_views.cpp:106
 #, c-format
 msgid "%zu. %s vs %s — %s"
 msgstr "%zu. %s gegen %s — %s"
 
+#: src/league_ui_views.cpp:117
 msgid "Bye: "
 msgstr "Spielfrei: "
 
+#: src/league_ui_views.cpp:127
 msgid "Save players to see standings."
 msgstr "Speichern Sie Spieler, um die Tabelle anzuzeigen."
 
+#: src/league_ui_views.cpp:133
 #, c-format
-msgid "%zu. %s — %zu points | %zu wins, %zu draws, %zu losses | %+lld rack difference"
-msgstr "%zu. %s — %zu Punkte | %zu Siege, %zu Unentschieden, %zu Niederlagen | %+lld Partiedifferenz"
+msgid "%zu. %s — %zu points | %zu wins, %zu losses | %+lld rack difference"
+msgstr ""
+"%zu. %s — %zu Punkte | %zu Siege, %zu Niederlagen | %+lld Partiedifferenz"
+
+#: src/store.cpp:35
+msgid "open database"
+msgstr "Datenbank öffnen"
+
+#: src/store.cpp:77
+msgid "prepare player list"
+msgstr "Spielerliste vorbereiten"
+
+#: src/store.cpp:89
+msgid "read player list"
+msgstr "Spielerliste lesen"
+
+#: src/store.cpp:106
+msgid "prepare match list"
+msgstr "Spielplan vorbereiten"
+
+#: src/store.cpp:131
+msgid "read match list"
+msgstr "Spielplan lesen"
+
+#: src/store.cpp:147
+msgid "prepare player save"
+msgstr "Speichern der Spieler vorbereiten"
+
+#: src/store.cpp:156
+msgid "save player"
+msgstr "Spieler speichern"
+
+#: src/store.cpp:184
+msgid "prepare schedule generation"
+msgstr "Erstellen des Spielplans vorbereiten"
+
+#: src/store.cpp:195
+msgid "write schedule"
+msgstr "Spielplan speichern"
+
+#: src/store.cpp:226
+msgid "prepare result update"
+msgstr "Aktualisieren des Ergebnisses vorbereiten"
+
+#: src/store.cpp:234
+msgid "save result"
+msgstr "Ergebnis speichern"

@@ -111,12 +111,20 @@ void LeagueUi::record_result() {
     set_status(_("Could not read the score fields."));
     return;
   }
+  if (score_a == score_b) {
+    set_status(
+        _("Every match must have a winner. Enter different rack scores."));
+    return;
+  }
   std::string error;
   if (!store_->record_result(static_cast<std::size_t>(match_number),
                              static_cast<int>(score_a),
                              static_cast<int>(score_b), &error)) {
     if (error == "No match has that number.")
       set_status(_("No scheduled match has that number."));
+    else if (error == "Every match must have a winner.")
+      set_status(
+          _("Every match must have a winner. Enter different rack scores."));
     else
       set_storage_error(error);
     return;

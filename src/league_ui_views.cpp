@@ -42,13 +42,13 @@ std::string format_standing(const char* translated_format, std::size_t rank,
   const auto difference = value.racks_for - value.racks_against;
   const int size = std::snprintf(nullptr, 0, translated_format, rank,
                                  value.name.c_str(), value.points, value.wins,
-                                 value.draws, value.losses,
+                                 value.losses,
                                  static_cast<long long>(difference));
   if (size < 0) return value.name;
   std::vector<char> buffer(static_cast<std::size_t>(size) + 1);
   std::snprintf(buffer.data(), buffer.size(), translated_format, rank,
-                value.name.c_str(), value.points, value.wins, value.draws,
-                value.losses, static_cast<long long>(difference));
+                value.name.c_str(), value.points, value.wins, value.losses,
+                static_cast<long long>(difference));
   return {buffer.data(), static_cast<std::size_t>(size)};
 }
 
@@ -96,7 +96,8 @@ std::string LeagueUi::schedule_text(const std::vector<Player>& players,
       playing.insert(match.player_b_id);
       ++match_index;
       std::string result;
-      if (match.score_a && match.score_b) {
+      if (match.score_a && match.score_b &&
+          *match.score_a != *match.score_b) {
         result = std::to_string(*match.score_a) + ":" +
                  std::to_string(*match.score_b);
       } else {
@@ -129,7 +130,7 @@ std::string LeagueUi::standings_text(
   for (std::size_t i = 0; i < standings.size(); ++i) {
     if (i != 0) output << '\n';
     output << format_standing(
-        _F("%zu. %s — %zu points | %zu wins, %zu draws, %zu losses | "
+        _F("%zu. %s — %zu points | %zu wins, %zu losses | "
            "%+lld rack difference"),
         i + 1, standings[i]);
   }

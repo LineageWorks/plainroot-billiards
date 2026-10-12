@@ -1,5 +1,6 @@
 #include "store.hpp"
 
+#include <plainroot/i18n/i18n.h>
 #include <sqlite3.h>
 
 #include <limits>
@@ -8,6 +9,8 @@
 
 namespace plainroot::billiards {
 namespace {
+
+#define _(message) plainroot_i18n_gettext_v1("plainroot-billiards", message)
 
 using Statement = std::unique_ptr<sqlite3_stmt, decltype(&sqlite3_finalize)>;
 
@@ -61,7 +64,7 @@ bool Store::execute(const char* sql, std::string* error) const {
 
 void Store::set_error(std::string* error, const char* operation) const {
   if (error == nullptr) return;
-  *error = operation;
+  *error = _(operation);
   *error += ": ";
   *error += database_ == nullptr ? "SQLite is unavailable" : sqlite3_errmsg(database_);
 }
@@ -206,6 +209,10 @@ bool Store::generate_schedule(std::string* error) {
 
 bool Store::record_result(std::size_t match_number, int score_a, int score_b,
                           std::string* error) {
+  if (score_a == score_b) {
+    if (error != nullptr) *error = "Every match must have a winner.";
+    return false;
+  }
   if (database_ == nullptr || match_number == 0 ||
       match_number > static_cast<std::size_t>(std::numeric_limits<sqlite3_int64>::max())) {
     if (error != nullptr) *error = "The match number is outside the valid range.";

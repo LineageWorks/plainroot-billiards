@@ -163,8 +163,8 @@ bool LeagueUi::build(std::string* error) {
   if (!add_label(content, _("Record a result"),
                  PLAINROOT_UI_COLOR_ON_SURFACE_V3, error) ||
       !add_label(content,
-                 _("Use the match number shown in the schedule. Equal rack "
-                   "scores count as a draw."),
+                 _("Use the match number shown in the schedule. Every match "
+                   "must have a winner; enter different rack scores."),
                  PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, error))
     return false;
   auto* score_row = plainroot_ui_box_create_v1(

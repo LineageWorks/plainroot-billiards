@@ -24,7 +24,9 @@ std::vector<Standing> calculate_standings(
   }
 
   for (const auto& match : matches) {
-    if (!match.score_a || !match.score_b) continue;
+    if (!match.score_a || !match.score_b ||
+        *match.score_a == *match.score_b)
+      continue;
     const auto a = index.find(match.player_a_id);
     const auto b = index.find(match.player_b_id);
     if (a == index.end() || b == index.end()) continue;
@@ -44,11 +46,6 @@ std::vector<Standing> calculate_standings(
       ++second.wins;
       ++first.losses;
       second.points += 3;
-    } else {
-      ++first.draws;
-      ++second.draws;
-      ++first.points;
-      ++second.points;
     }
   }
 
