@@ -26,6 +26,10 @@ struct Match {
   std::optional<int> score_b;
 };
 
+struct LeagueSettings {
+  std::uint32_t racks_per_match = 1;
+};
+
 struct Standing {
   std::int64_t player_id = 0;
   std::string name;
@@ -39,8 +43,13 @@ struct Standing {
 
 using Round = std::vector<std::pair<std::size_t, std::size_t>>;
 
+bool valid_rack_count(std::uint32_t racks_per_match);
+bool score_completes_match(int score_a, int score_b,
+                           std::uint32_t racks_per_match);
+bool match_has_valid_result(const Match& match, std::uint32_t racks_per_match);
 std::vector<Round> make_round_robin(std::size_t player_count);
-std::vector<Standing> calculate_standings(
-    const std::vector<Player>& players, const std::vector<Match>& matches);
+std::vector<Standing> calculate_standings(const std::vector<Player>& players,
+                                          const std::vector<Match>& matches,
+                                          std::uint32_t racks_per_match);
 
 }  // namespace plainroot::billiards

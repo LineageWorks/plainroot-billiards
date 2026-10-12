@@ -23,14 +23,20 @@ class LeagueUi final {
 
  private:
   bool build(std::string* error);
+  bool build_setup_page(plainroot_ui_widget* parent, std::string* error);
+  bool build_matches_page(plainroot_ui_widget* parent, std::string* error);
+  bool build_standings_page(plainroot_ui_widget* parent, std::string* error);
+  plainroot_ui_widget* create_page(plainroot_ui_widget* tab,
+                                   std::string* error);
   bool append(plainroot_ui_widget* parent, plainroot_ui_widget* child,
               std::string* error);
   bool add_label(plainroot_ui_widget* parent, const char* text,
                  std::uint32_t color_role, std::string* error);
-  void save_roster();
+  bool load_league_setup(std::string* error);
+  void save_league();
   void generate_schedule();
   void record_result();
-  void refresh();
+  void refresh_views();
   void set_status(const std::string& message);
   void set_storage_error(const std::string& detail);
   std::string schedule_text(const std::vector<Player>& players,
@@ -38,20 +44,26 @@ class LeagueUi final {
   std::string standings_text(const std::vector<Player>& players,
                              const std::vector<Match>& matches) const;
 
-  static void on_save_roster(void* data, plainroot_ui_widget* button);
+  static void on_save_league(void* data, plainroot_ui_widget* button);
+  static void on_setup_changed(void* data, plainroot_ui_widget* widget);
   static void on_generate_schedule(void* data, plainroot_ui_widget* button);
   static void on_record_result(void* data, plainroot_ui_widget* button);
 
   Store* store_ = nullptr;
   plainroot_ui_context* context_ = nullptr;
   std::vector<char> font_data_;
+  plainroot_ui_widget* tabs_ = nullptr;
   plainroot_ui_widget* roster_ = nullptr;
+  plainroot_ui_widget* racks_per_match_selector_ = nullptr;
   plainroot_ui_widget* schedule_ = nullptr;
+  plainroot_ui_widget* match_format_ = nullptr;
   plainroot_ui_widget* standings_ = nullptr;
   plainroot_ui_widget* match_number_ = nullptr;
   plainroot_ui_widget* score_a_ = nullptr;
   plainroot_ui_widget* score_b_ = nullptr;
   plainroot_ui_widget* status_ = nullptr;
+  std::uint32_t racks_per_match_ = 1;
+  bool setup_dirty_ = false;
 };
 
 }  // namespace plainroot::billiards

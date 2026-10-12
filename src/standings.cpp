@@ -1,7 +1,7 @@
-#include "league.hpp"
-
 #include <algorithm>
 #include <unordered_map>
+
+#include "league.hpp"
 
 namespace plainroot::billiards {
 namespace {
@@ -12,8 +12,28 @@ std::int64_t rack_difference(const Standing& standing) {
 
 }  // namespace
 
-std::vector<Standing> calculate_standings(
-    const std::vector<Player>& players, const std::vector<Match>& matches) {
+bool valid_rack_count(std::uint32_t racks_per_match) {
+  return racks_per_match >= 1 && racks_per_match <= 99 &&
+         racks_per_match % 2 == 1;
+}
+
+bool score_completes_match(int score_a, int score_b,
+                           std::uint32_t racks_per_match) {
+  if (!valid_rack_count(racks_per_match) || score_a < 0 || score_b < 0)
+    return false;
+  const auto target = static_cast<int>(racks_per_match / 2 + 1);
+  return (score_a == target && score_b < target) ||
+         (score_b == target && score_a < target);
+}
+
+bool match_has_valid_result(const Match& match, std::uint32_t racks_per_match) {
+  return match.score_a && match.score_b &&
+         score_completes_match(*match.score_a, *match.score_b, racks_per_match);
+}
+
+std::vector<Standing> calculate_standings(const std::vector<Player>& players,
+                                          const std::vector<Match>& matches,
+                                          std::uint32_t racks_per_match) {
   std::vector<Standing> result;
   result.reserve(players.size());
   std::unordered_map<std::int64_t, std::size_t> index;
@@ -24,9 +44,7 @@ std::vector<Standing> calculate_standings(
   }
 
   for (const auto& match : matches) {
-    if (!match.score_a || !match.score_b ||
-        *match.score_a == *match.score_b)
-      continue;
+    if (!match_has_valid_result(match, racks_per_match)) continue;
     const auto a = index.find(match.player_a_id);
     const auto b = index.find(match.player_b_id);
     if (a == index.end() || b == index.end()) continue;
@@ -49,8 +67,8 @@ std::vector<Standing> calculate_standings(
     }
   }
 
-  std::sort(result.begin(), result.end(), [](const Standing& a,
-                                             const Standing& b) {
+  std::sort(result.begin(), result.end(),
+            [](const Standing& a, const Standing& b) {
     if (a.points != b.points) return a.points > b.points;
     if (rack_difference(a) != rack_difference(b))
       return rack_difference(a) > rack_difference(b);

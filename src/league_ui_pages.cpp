@@ -1,0 +1,112 @@
+#include "league_ui.hpp"
+
+#include <plainroot/i18n/i18n.h>
+
+#include <string>
+#include <string_view>
+
+namespace plainroot::billiards {
+namespace {
+
+#define _(message) plainroot_i18n_gettext_v1("plainroot-billiards", message)
+
+std::uint32_t length(const char* text) {
+  return static_cast<std::uint32_t>(std::string_view(text).size());
+}
+
+}  // namespace
+
+bool LeagueUi::build_setup_page(plainroot_ui_widget* parent,
+                                std::string* error) {
+  if (!add_label(parent, _("League setup"), PLAINROOT_UI_COLOR_ON_SURFACE_V3,
+                 error) ||
+      !add_label(parent,
+                 _("Add players and choose the best-of rack count. Saving the "
+                   "league resets its schedule and results."),
+                 PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, error) ||
+      !add_label(parent, _("Players"), PLAINROOT_UI_COLOR_ON_SURFACE_V3, error))
+    return false;
+
+  roster_ = plainroot_ui_text_area_create_v1(
+      context_, "", 0, _("One player per line"),
+      length(_("One player per line")), 0, 6, 0.0F, on_setup_changed, this);
+  if (!append(parent, roster_, error) ||
+      !add_label(
+          parent,
+          _("Racks per match (best of). Choose an odd number from 1 to 99."),
+          PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, error))
+    return false;
+
+  racks_per_match_selector_ = plainroot_ui_number_stepper_create_v1(
+      context_, _("Racks per match"), length(_("Racks per match")), 1, 99, 2, 1,
+      0.0F, on_setup_changed, this);
+  if (!append(parent, racks_per_match_selector_, error)) return false;
+
+  auto* save = plainroot_ui_button_create_v1(context_, _("Save league setup"),
+                                             length(_("Save league setup")),
+                                             0.0F, on_save_league, this);
+  return append(parent, save, error);
+}
+
+bool LeagueUi::build_matches_page(plainroot_ui_widget* parent,
+                                  std::string* error) {
+  if (!add_label(parent, _("Schedule"), PLAINROOT_UI_COLOR_ON_SURFACE_V3,
+                 error))
+    return false;
+  auto* generate = plainroot_ui_button_create_v1(
+      context_, _("Generate round-robin schedule"),
+      length(_("Generate round-robin schedule")), 0.0F, on_generate_schedule,
+      this);
+  schedule_ = plainroot_ui_text_area_create_v1(
+      context_, "", 0, _("The schedule will appear here"),
+      length(_("The schedule will appear here")), 0, 9, 0.0F, nullptr, nullptr);
+  if (!append(parent, generate, error) || !append(parent, schedule_, error) ||
+      !add_label(parent, _("Record a result"), PLAINROOT_UI_COLOR_ON_SURFACE_V3,
+                 error))
+    return false;
+
+  match_format_ = plainroot_ui_label_create_v1(
+      context_, _("Save league setup to configure match length."),
+      length(_("Save league setup to configure match length.")),
+      PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, 0.0F);
+  if (!append(parent, match_format_, error)) return false;
+
+  auto* score_row = plainroot_ui_box_create_v1(
+      context_, PLAINROOT_UI_AXIS_HORIZONTAL, 10.0F, 0.0F);
+  if (!append(parent, score_row, error)) return false;
+  match_number_ = plainroot_ui_number_stepper_create_v1(
+      context_, _("Match number"), length(_("Match number")), 1,
+      9007199254740991.0, 1, 1, 1.0F, nullptr, nullptr);
+  score_a_ = plainroot_ui_number_stepper_create_v1(
+      context_, _("Player A racks"), length(_("Player A racks")), 0, 50, 1, 0,
+      1.0F, nullptr, nullptr);
+  score_b_ = plainroot_ui_number_stepper_create_v1(
+      context_, _("Player B racks"), length(_("Player B racks")), 0, 50, 1, 0,
+      1.0F, nullptr, nullptr);
+  if (!append(score_row, match_number_, error) ||
+      !append(score_row, score_a_, error) ||
+      !append(score_row, score_b_, error))
+    return false;
+
+  auto* record = plainroot_ui_button_create_v1(context_, _("Save match score"),
+                                               length(_("Save match score")),
+                                               0.0F, on_record_result, this);
+  return append(parent, record, error);
+}
+
+bool LeagueUi::build_standings_page(plainroot_ui_widget* parent,
+                                    std::string* error) {
+  if (!add_label(parent, _("Standings"), PLAINROOT_UI_COLOR_ON_SURFACE_V3,
+                 error) ||
+      !add_label(parent,
+                 _("Wins earn 3 points. Rankings use points, rack difference, "
+                   "racks won, and player name."),
+                 PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, error))
+    return false;
+  standings_ = plainroot_ui_text_area_create_v1(
+      context_, "", 0, _("Standings will appear here"),
+      length(_("Standings will appear here")), 0, 12, 0.0F, nullptr, nullptr);
+  return append(parent, standings_, error);
+}
+
+}  // namespace plainroot::billiards

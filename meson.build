@@ -25,6 +25,7 @@ executable(
   [
     'src/main.cpp',
     'src/league_ui.cpp',
+    'src/league_ui_pages.cpp',
     'src/league_ui_actions.cpp',
     'src/league_ui_views.cpp',
     'src/store.cpp',

@@ -27,8 +27,8 @@ void set_error_with_argument(std::string* error, const char* format,
                              const std::string& argument) {
   if (error == nullptr) return;
   const auto* localized_format = _F(format);
-  const int size = std::snprintf(nullptr, 0, localized_format,
-                                 argument.c_str());
+  const int size =
+      std::snprintf(nullptr, 0, localized_format, argument.c_str());
   if (size < 0) {
     *error = localized_format;
     return;
@@ -114,97 +114,94 @@ bool LeagueUi::add_label(plainroot_ui_widget* parent, const char* text,
                 error);
 }
 
-bool LeagueUi::build(std::string* error) {
+plainroot_ui_widget* LeagueUi::create_page(plainroot_ui_widget* tab,
+                                           std::string* error) {
   auto* scroll = plainroot_ui_scroll_area_create_v1(context_, 0, 0, 1.0F);
-  auto* padding = plainroot_ui_padding_create_v1(context_, 28, 24, 28, 24, 1.0F);
+  auto* padding =
+      plainroot_ui_padding_create_v1(context_, 20, 16, 20, 16, 1.0F);
   auto* content = plainroot_ui_box_create_v1(
       context_, PLAINROOT_UI_AXIS_VERTICAL, 12.0F, 1.0F);
-  if (!append(scroll, padding, error) || !append(padding, content, error))
-    return false;
+  if (!append(tab, scroll, error) || !append(scroll, padding, error) ||
+      !append(padding, content, error))
+    return nullptr;
+  return content;
+}
 
-  if (!add_label(content, _("Billiards League"), PLAINROOT_UI_COLOR_PRIMARY_V3,
+bool LeagueUi::build(std::string* error) {
+  auto* padding =
+      plainroot_ui_padding_create_v1(context_, 24, 20, 24, 20, 1.0F);
+  auto* content = plainroot_ui_box_create_v1(
+      context_, PLAINROOT_UI_AXIS_VERTICAL, 12.0F, 1.0F);
+  if (!append(padding, content, error) ||
+      !add_label(content, _("Billiards League"), PLAINROOT_UI_COLOR_PRIMARY_V3,
                  error) ||
-      !add_label(content,
-                 _("Manage any number of players, schedule a single round "
-                   "robin, and track rack scores."),
-                 PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, error) ||
-      !add_label(content, _("Players"), PLAINROOT_UI_COLOR_ON_SURFACE_V3,
-                 error) ||
-      !add_label(content,
-                 _("Enter one player name per line. Saving the roster clears "
-                   "the current schedule and results."),
+      !add_label(
+          content,
+          _("Manage players, schedule matches, and track league standings."),
                  PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, error))
     return false;
 
-  roster_ = plainroot_ui_text_area_create_v1(
-      context_, "", 0, _("One player per line"), length(_("One player per line")),
-      0, 6, 0.0F, nullptr, nullptr);
-  if (!append(content, roster_, error)) return false;
-  auto* save = plainroot_ui_button_create_v1(
-      context_, _("Save roster and reset results"),
-      length(_("Save roster and reset results")), 0.0F,
-      on_save_roster, this);
-  if (!append(content, save, error)) return false;
+  tabs_ = plainroot_ui_tabs_create_v1(context_, 1.0F);
+  auto* setup_tab =
+      plainroot_ui_tab_create_v1(context_, _("League"), length(_("League")));
+  auto* matches_tab =
+      plainroot_ui_tab_create_v1(context_, _("Matches"), length(_("Matches")));
+  auto* standings_tab = plainroot_ui_tab_create_v1(context_, _("Standings"),
+                                                   length(_("Standings")));
+  if (!append(content, tabs_, error) || !append(tabs_, setup_tab, error) ||
+      !append(tabs_, matches_tab, error) ||
+      !append(tabs_, standings_tab, error))
+    return false;
 
-  if (!add_label(content, _("Schedule"), PLAINROOT_UI_COLOR_ON_SURFACE_V3,
-                 error))
+  auto* setup_page = create_page(setup_tab, error);
+  auto* matches_page = create_page(matches_tab, error);
+  auto* standings_page = create_page(standings_tab, error);
+  if (setup_page == nullptr || matches_page == nullptr ||
+      standings_page == nullptr || !build_setup_page(setup_page, error) ||
+      !build_matches_page(matches_page, error) ||
+      !build_standings_page(standings_page, error))
     return false;
-  auto* generate = plainroot_ui_button_create_v1(
-      context_, _("Generate round-robin schedule"),
-      length(_("Generate round-robin schedule")), 0.0F,
-      on_generate_schedule, this);
-  if (!append(content, generate, error)) return false;
-  schedule_ = plainroot_ui_text_area_create_v1(
-      context_, "", 0, _("The schedule will appear here"),
-      length(_("The schedule will appear here")), 0, 10, 0.0F, nullptr,
-      nullptr);
-  if (!append(content, schedule_, error)) return false;
-
-  if (!add_label(content, _("Record a result"),
-                 PLAINROOT_UI_COLOR_ON_SURFACE_V3, error) ||
-      !add_label(content,
-                 _("Use the match number shown in the schedule. Every match "
-                   "must have a winner; enter different rack scores."),
-                 PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, error))
-    return false;
-  auto* score_row = plainroot_ui_box_create_v1(
-      context_, PLAINROOT_UI_AXIS_HORIZONTAL, 10.0F, 0.0F);
-  if (!append(content, score_row, error)) return false;
-  match_number_ = plainroot_ui_number_stepper_create_v1(
-      context_, _("Match number"), length(_("Match number")), 1,
-      9007199254740991.0, 1, 1, 1.0F, nullptr, nullptr);
-  score_a_ = plainroot_ui_number_stepper_create_v1(
-      context_, _("Player A racks"), length(_("Player A racks")), 0, 999, 1,
-      0, 1.0F, nullptr, nullptr);
-  score_b_ = plainroot_ui_number_stepper_create_v1(
-      context_, _("Player B racks"), length(_("Player B racks")), 0, 999, 1,
-      0, 1.0F, nullptr, nullptr);
-  if (!append(score_row, match_number_, error) ||
-      !append(score_row, score_a_, error) || !append(score_row, score_b_, error))
-    return false;
-  auto* record = plainroot_ui_button_create_v1(
-      context_, _("Save match score"), length(_("Save match score")), 0.0F,
-      on_record_result, this);
-  if (!append(content, record, error)) return false;
-
-  if (!add_label(content, _("Standings"), PLAINROOT_UI_COLOR_ON_SURFACE_V3,
-                 error))
-    return false;
-  standings_ = plainroot_ui_text_area_create_v1(
-      context_, "", 0, _("Standings will appear here"),
-      length(_("Standings will appear here")), 0, 8, 0.0F, nullptr, nullptr);
-  if (!append(content, standings_, error)) return false;
 
   status_ = plainroot_ui_label_create_v1(
       context_, _("Ready"), length(_("Ready")),
       PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, 0.0F);
   if (!append(content, status_, error)) return false;
-  if (plainroot_ui_context_set_root_v1(context_, scroll) !=
+  if (plainroot_ui_context_set_root_v1(context_, padding) !=
       PLAINROOT_UI_RESULT_OK) {
     set_error(error, "Unable to set the league view as window content.");
     return false;
   }
-  refresh();
+  if (!load_league_setup(error)) return false;
+  refresh_views();
+  return true;
+}
+
+bool LeagueUi::load_league_setup(std::string* error) {
+  LeagueSettings settings;
+  std::vector<Player> players;
+  if (!store_->load_settings(&settings, error) ||
+      !store_->load_players(&players, error))
+    return false;
+  racks_per_match_ = settings.racks_per_match;
+  if (plainroot_ui_number_stepper_set_value_v1(racks_per_match_selector_,
+                                               racks_per_match_) !=
+      PLAINROOT_UI_RESULT_OK) {
+    set_error(error, "Unable to load the saved league settings.");
+    return false;
+  }
+  std::string roster_text;
+  for (const auto& player : players) {
+    roster_text += player.name;
+    roster_text.push_back('\n');
+  }
+  if (plainroot_ui_widget_set_text_v1(
+          roster_, roster_text.c_str(),
+          static_cast<std::uint32_t>(roster_text.size())) !=
+      PLAINROOT_UI_RESULT_OK) {
+    set_error(error, "Unable to load the saved player list.");
+    return false;
+  }
+  setup_dirty_ = false;
   return true;
 }
 

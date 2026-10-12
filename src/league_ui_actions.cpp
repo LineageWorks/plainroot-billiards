@@ -19,7 +19,8 @@ namespace {
 
 std::string trim(std::string value) {
   const auto is_space = [](unsigned char ch) { return std::isspace(ch) != 0; };
-  value.erase(value.begin(), std::find_if_not(value.begin(), value.end(), is_space));
+  value.erase(value.begin(),
+              std::find_if_not(value.begin(), value.end(), is_space));
   value.erase(std::find_if_not(value.rbegin(), value.rend(), is_space).base(),
               value.end());
   return value;
@@ -35,8 +36,12 @@ std::string duplicate_key(std::string_view value) {
 
 }  // namespace
 
-void LeagueUi::on_save_roster(void* data, plainroot_ui_widget*) {
-  static_cast<LeagueUi*>(data)->save_roster();
+void LeagueUi::on_save_league(void* data, plainroot_ui_widget*) {
+  static_cast<LeagueUi*>(data)->save_league();
+}
+
+void LeagueUi::on_setup_changed(void* data, plainroot_ui_widget*) {
+  static_cast<LeagueUi*>(data)->setup_dirty_ = true;
 }
 
 void LeagueUi::on_generate_schedule(void* data, plainroot_ui_widget*) {
@@ -47,7 +52,7 @@ void LeagueUi::on_record_result(void* data, plainroot_ui_widget*) {
   static_cast<LeagueUi*>(data)->record_result();
 }
 
-void LeagueUi::save_roster() {
+void LeagueUi::save_league() {
   const char* text = nullptr;
   std::uint32_t text_length = 0;
   if (plainroot_ui_text_field_get_text_v1(roster_, &text, &text_length) !=
@@ -76,16 +81,36 @@ void LeagueUi::save_roster() {
     set_status(_("Add at least two players before saving the roster."));
     return;
   }
+  double racks_per_match = 1;
+  if (plainroot_ui_number_stepper_get_value_v1(racks_per_match_selector_,
+                                               &racks_per_match) !=
+          PLAINROOT_UI_RESULT_OK ||
+      racks_per_match < 1 || racks_per_match > 99 ||
+      !valid_rack_count(static_cast<std::uint32_t>(racks_per_match))) {
+    set_status(_("Choose an odd rack count from 1 to 99."));
+    return;
+  }
   std::string error;
-  if (!store_->replace_players(names, &error)) {
+  const auto rack_count = static_cast<std::uint32_t>(racks_per_match);
+  if (!store_->replace_players(names, rack_count, &error)) {
+    if (error == "Choose an odd rack count from 1 to 99.")
+      set_status(_("Choose an odd rack count from 1 to 99."));
+    else
     set_storage_error(error);
     return;
   }
-  refresh();
-  set_status(_("Roster saved. The old schedule and scores were cleared."));
+  racks_per_match_ = rack_count;
+  setup_dirty_ = false;
+  refresh_views();
+  set_status(
+      _("League saved. The previous schedule and results were cleared."));
 }
 
 void LeagueUi::generate_schedule() {
+  if (setup_dirty_) {
+    set_status(_("Save the league setup before generating a schedule."));
+    return;
+  }
   std::string error;
   if (!store_->generate_schedule(&error)) {
     if (error == "At least two players are required.")
@@ -94,7 +119,7 @@ void LeagueUi::generate_schedule() {
       set_storage_error(error);
     return;
   }
-  refresh();
+  refresh_views();
   set_status(_("Round-robin schedule generated."));
 }
 
@@ -111,25 +136,20 @@ void LeagueUi::record_result() {
     set_status(_("Could not read the score fields."));
     return;
   }
-  if (score_a == score_b) {
-    set_status(
-        _("Every match must have a winner. Enter different rack scores."));
-    return;
-  }
   std::string error;
   if (!store_->record_result(static_cast<std::size_t>(match_number),
                              static_cast<int>(score_a),
                              static_cast<int>(score_b), &error)) {
     if (error == "No match has that number.")
       set_status(_("No scheduled match has that number."));
-    else if (error == "Every match must have a winner.")
-      set_status(
-          _("Every match must have a winner. Enter different rack scores."));
+    else if (error ==
+             "The score does not complete the configured match format.")
+      set_status(_("This score does not complete the saved best-of format."));
     else
       set_storage_error(error);
     return;
   }
-  refresh();
+  refresh_views();
   set_status(_("Match score saved."));
 }
 

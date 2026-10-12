@@ -28,9 +28,9 @@ Store::~Store() {
 }
 
 bool Store::open(const std::string& path, std::string* error) {
-  if (sqlite3_open_v2(path.c_str(), &database_,
-                      SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE |
-                          SQLITE_OPEN_FULLMUTEX,
+  if (sqlite3_open_v2(
+          path.c_str(), &database_,
+          SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_FULLMUTEX,
                       nullptr) != SQLITE_OK) {
     set_error(error, "open database");
     return false;
@@ -49,7 +49,13 @@ bool Store::open(const std::string& path, std::string* error) {
              " player_a_id INTEGER NOT NULL REFERENCES players(id) ON DELETE CASCADE,"
              " player_b_id INTEGER NOT NULL REFERENCES players(id) ON DELETE CASCADE,"
              " score_a INTEGER, score_b INTEGER,"
-             " UNIQUE(round_number, player_a_id, player_b_id));",
+      " UNIQUE(round_number, player_a_id, player_b_id));"
+      "CREATE TABLE IF NOT EXISTS league_settings ("
+      " id INTEGER PRIMARY KEY CHECK(id = 1),"
+      " racks_per_match INTEGER NOT NULL"
+      " CHECK(racks_per_match BETWEEN 1 AND 99 AND racks_per_match % 2 = 1));"
+      "INSERT OR IGNORE INTO league_settings(id, racks_per_match)"
+      " VALUES(1, 1);",
              error);
 }
 
@@ -57,22 +63,46 @@ bool Store::execute(const char* sql, std::string* error) const {
   char* message = nullptr;
   if (sqlite3_exec(database_, sql, nullptr, nullptr, &message) == SQLITE_OK)
     return true;
-  if (error != nullptr) *error = message == nullptr ? sqlite3_errmsg(database_) : message;
+  if (error != nullptr)
+    *error = message == nullptr ? sqlite3_errmsg(database_) : message;
   sqlite3_free(message);
   return false;
+}
+
+bool Store::load_settings(LeagueSettings* settings, std::string* error) const {
+  if (database_ == nullptr || settings == nullptr) return false;
+  auto statement = prepare(
+      database_, "SELECT racks_per_match FROM league_settings WHERE id = 1");
+  if (!statement) {
+    set_error(error, "prepare league settings");
+    return false;
+  }
+  if (sqlite3_step(statement.get()) != SQLITE_ROW) {
+    set_error(error, "read league settings");
+    return false;
+  }
+  const auto racks = sqlite3_column_int(statement.get(), 0);
+  if (racks < 1 || racks > 99 || racks % 2 == 0) {
+    set_error(error, "read league settings");
+    return false;
+  }
+  settings->racks_per_match = static_cast<std::uint32_t>(racks);
+  return true;
 }
 
 void Store::set_error(std::string* error, const char* operation) const {
   if (error == nullptr) return;
   *error = _(operation);
   *error += ": ";
-  *error += database_ == nullptr ? "SQLite is unavailable" : sqlite3_errmsg(database_);
+  *error += database_ == nullptr ? "SQLite is unavailable"
+                                 : sqlite3_errmsg(database_);
 }
 
-bool Store::load_players(std::vector<Player>* players, std::string* error) const {
+bool Store::load_players(std::vector<Player>* players,
+                         std::string* error) const {
   if (database_ == nullptr || players == nullptr) return false;
-  auto statement = prepare(database_,
-                           "SELECT id, name FROM players ORDER BY position, id");
+  auto statement =
+      prepare(database_, "SELECT id, name FROM players ORDER BY position, id");
   if (!statement) {
     set_error(error, "prepare player list");
     return false;
@@ -80,8 +110,8 @@ bool Store::load_players(std::vector<Player>* players, std::string* error) const
   std::vector<Player> loaded;
   int status = SQLITE_OK;
   while ((status = sqlite3_step(statement.get())) == SQLITE_ROW) {
-    const auto* name = reinterpret_cast<const char*>(
-        sqlite3_column_text(statement.get(), 1));
+    const auto* name =
+        reinterpret_cast<const char*>(sqlite3_column_text(statement.get(), 1));
     loaded.push_back({sqlite3_column_int64(statement.get(), 0),
                       name == nullptr ? "" : name});
   }
@@ -93,10 +123,11 @@ bool Store::load_players(std::vector<Player>* players, std::string* error) const
   return true;
 }
 
-bool Store::load_matches(std::vector<Match>* matches, std::string* error) const {
+bool Store::load_matches(std::vector<Match>* matches,
+                         std::string* error) const {
   if (database_ == nullptr || matches == nullptr) return false;
-  auto statement = prepare(
-      database_,
+  auto statement =
+      prepare(database_,
       "SELECT m.id, m.round_number, m.player_a_id, m.player_b_id,"
       " a.name, b.name, m.score_a, m.score_b"
       " FROM matches m JOIN players a ON a.id=m.player_a_id"
@@ -109,14 +140,15 @@ bool Store::load_matches(std::vector<Match>* matches, std::string* error) const 
   std::vector<Match> loaded;
   int status = SQLITE_OK;
   while ((status = sqlite3_step(statement.get())) == SQLITE_ROW) {
-    const auto* a_name = reinterpret_cast<const char*>(
-        sqlite3_column_text(statement.get(), 4));
-    const auto* b_name = reinterpret_cast<const char*>(
-        sqlite3_column_text(statement.get(), 5));
+    const auto* a_name =
+        reinterpret_cast<const char*>(sqlite3_column_text(statement.get(), 4));
+    const auto* b_name =
+        reinterpret_cast<const char*>(sqlite3_column_text(statement.get(), 5));
     Match match;
     match.id = sqlite3_column_int64(statement.get(), 0);
     match.number = loaded.size() + 1;
-    match.round = static_cast<std::size_t>(sqlite3_column_int64(statement.get(), 1));
+    match.round =
+        static_cast<std::size_t>(sqlite3_column_int64(statement.get(), 1));
     match.player_a_id = sqlite3_column_int64(statement.get(), 2);
     match.player_b_id = sqlite3_column_int64(statement.get(), 3);
     match.player_a = a_name == nullptr ? "" : a_name;
@@ -136,13 +168,32 @@ bool Store::load_matches(std::vector<Match>* matches, std::string* error) const 
 }
 
 bool Store::replace_players(const std::vector<std::string>& names,
-                            std::string* error) {
+                            std::uint32_t racks_per_match, std::string* error) {
   if (database_ == nullptr) return false;
+  if (!valid_rack_count(racks_per_match)) {
+    if (error != nullptr) *error = "Choose an odd rack count from 1 to 99.";
+    return false;
+  }
   if (!execute("BEGIN IMMEDIATE; DELETE FROM matches; DELETE FROM players;",
                error))
     return false;
-  auto statement = prepare(database_,
-                           "INSERT INTO players(name, position) VALUES(?1, ?2)");
+  auto settings =
+      prepare(database_,
+              "UPDATE league_settings SET racks_per_match = ?1 WHERE id = 1");
+  if (!settings) {
+    set_error(error, "prepare league settings update");
+    (void)execute("ROLLBACK", nullptr);
+    return false;
+  }
+  sqlite3_bind_int(settings.get(), 1, static_cast<int>(racks_per_match));
+  if (sqlite3_step(settings.get()) != SQLITE_DONE ||
+      sqlite3_changes(database_) == 0) {
+    set_error(error, "save league settings");
+    (void)execute("ROLLBACK", nullptr);
+    return false;
+  }
+  auto statement =
+      prepare(database_, "INSERT INTO players(name, position) VALUES(?1, ?2)");
   if (!statement) {
     set_error(error, "prepare player save");
     (void)execute("ROLLBACK", nullptr);
@@ -176,8 +227,8 @@ bool Store::generate_schedule(std::string* error) {
   }
   const auto rounds = make_round_robin(players.size());
   if (!execute("BEGIN IMMEDIATE; DELETE FROM matches;", error)) return false;
-  auto statement = prepare(
-      database_,
+  auto statement =
+      prepare(database_,
       "INSERT INTO matches(round_number, player_a_id, player_b_id)"
       " VALUES(?1, ?2, ?3)");
   if (!statement) {
@@ -209,13 +260,18 @@ bool Store::generate_schedule(std::string* error) {
 
 bool Store::record_result(std::size_t match_number, int score_a, int score_b,
                           std::string* error) {
-  if (score_a == score_b) {
-    if (error != nullptr) *error = "Every match must have a winner.";
+  if (database_ == nullptr || match_number == 0 ||
+      match_number >
+          static_cast<std::size_t>(std::numeric_limits<sqlite3_int64>::max())) {
+    if (error != nullptr)
+      *error = "The match number is outside the valid range.";
     return false;
   }
-  if (database_ == nullptr || match_number == 0 ||
-      match_number > static_cast<std::size_t>(std::numeric_limits<sqlite3_int64>::max())) {
-    if (error != nullptr) *error = "The match number is outside the valid range.";
+  LeagueSettings settings;
+  if (!load_settings(&settings, error)) return false;
+  if (!score_completes_match(score_a, score_b, settings.racks_per_match)) {
+    if (error != nullptr)
+      *error = "The score does not complete the configured match format.";
     return false;
   }
   auto statement = prepare(

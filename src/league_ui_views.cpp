@@ -27,9 +27,9 @@ std::string format_match(const char* translated_format, std::size_t number,
                          const std::string& player_a,
                          const std::string& player_b,
                          const std::string& result) {
-  const int size = std::snprintf(nullptr, 0, translated_format, number,
-                                 player_a.c_str(), player_b.c_str(),
-                                 result.c_str());
+  const int size =
+      std::snprintf(nullptr, 0, translated_format, number, player_a.c_str(),
+                    player_b.c_str(), result.c_str());
   if (size < 0) return translated_format;
   std::vector<char> buffer(static_cast<std::size_t>(size) + 1);
   std::snprintf(buffer.data(), buffer.size(), translated_format, number,
@@ -40,10 +40,9 @@ std::string format_match(const char* translated_format, std::size_t number,
 std::string format_standing(const char* translated_format, std::size_t rank,
                             const Standing& value) {
   const auto difference = value.racks_for - value.racks_against;
-  const int size = std::snprintf(nullptr, 0, translated_format, rank,
-                                 value.name.c_str(), value.points, value.wins,
-                                 value.losses,
-                                 static_cast<long long>(difference));
+  const int size = std::snprintf(
+      nullptr, 0, translated_format, rank, value.name.c_str(), value.points,
+      value.wins, value.losses, static_cast<long long>(difference));
   if (size < 0) return value.name;
   std::vector<char> buffer(static_cast<std::size_t>(size) + 1);
   std::snprintf(buffer.data(), buffer.size(), translated_format, rank,
@@ -52,9 +51,21 @@ std::string format_standing(const char* translated_format, std::size_t rank,
   return {buffer.data(), static_cast<std::size_t>(size)};
 }
 
+std::string format_match_rules(const char* translated_format,
+                               std::uint32_t racks_per_match) {
+  const auto target = racks_per_match / 2 + 1;
+  const int size =
+      std::snprintf(nullptr, 0, translated_format, racks_per_match, target);
+  if (size < 0) return translated_format;
+  std::vector<char> buffer(static_cast<std::size_t>(size) + 1);
+  std::snprintf(buffer.data(), buffer.size(), translated_format,
+                racks_per_match, target);
+  return {buffer.data(), static_cast<std::size_t>(size)};
+}
+
 }  // namespace
 
-void LeagueUi::refresh() {
+void LeagueUi::refresh_views() {
   std::vector<Player> players;
   std::vector<Match> matches;
   std::string error;
@@ -69,10 +80,15 @@ void LeagueUi::refresh() {
     roster_text.push_back('\n');
   }
   (void)plainroot_ui_widget_set_text_v1(
-      roster_, roster_text.c_str(), static_cast<std::uint32_t>(roster_text.size()));
+      roster_, roster_text.c_str(),
+      static_cast<std::uint32_t>(roster_text.size()));
   const auto schedule = schedule_text(players, matches);
   (void)plainroot_ui_widget_set_text_v1(
       schedule_, schedule.c_str(), static_cast<std::uint32_t>(schedule.size()));
+  const auto rules = format_match_rules(
+      _F("Maximum racks: %u; racks needed to win: %u."), racks_per_match_);
+  (void)plainroot_ui_widget_set_text_v1(
+      match_format_, rules.c_str(), static_cast<std::uint32_t>(rules.size()));
   const auto table = standings_text(players, matches);
   (void)plainroot_ui_widget_set_text_v1(
       standings_, table.c_str(), static_cast<std::uint32_t>(table.size()));
@@ -96,8 +112,7 @@ std::string LeagueUi::schedule_text(const std::vector<Player>& players,
       playing.insert(match.player_b_id);
       ++match_index;
       std::string result;
-      if (match.score_a && match.score_b &&
-          *match.score_a != *match.score_b) {
+      if (match_has_valid_result(match, racks_per_match_)) {
         result = std::to_string(*match.score_a) + ":" +
                  std::to_string(*match.score_b);
       } else {
@@ -109,12 +124,10 @@ std::string LeagueUi::schedule_text(const std::vector<Player>& players,
       ++end;
     }
     if (players.size() % 2 != 0) {
-      const auto bye = std::find_if(players.begin(), players.end(),
-                                    [&](const Player& player) {
-                                      return !playing.contains(player.id);
-                                    });
-      if (bye != players.end())
-        output << _("Bye: ") << bye->name << '\n';
+      const auto bye = std::find_if(
+          players.begin(), players.end(),
+          [&](const Player& player) { return !playing.contains(player.id); });
+      if (bye != players.end()) output << _("Bye: ") << bye->name << '\n';
     }
     output << '\n';
     first = end;
@@ -122,10 +135,11 @@ std::string LeagueUi::schedule_text(const std::vector<Player>& players,
   return output.str();
 }
 
-std::string LeagueUi::standings_text(
-    const std::vector<Player>& players, const std::vector<Match>& matches) const {
+std::string LeagueUi::standings_text(const std::vector<Player>& players,
+                                     const std::vector<Match>& matches) const {
   if (players.empty()) return _("Save players to see standings.");
-  const auto standings = calculate_standings(players, matches);
+  const auto standings =
+      calculate_standings(players, matches, racks_per_match_);
   std::ostringstream output;
   for (std::size_t i = 0; i < standings.size(); ++i) {
     if (i != 0) output << '\n';
