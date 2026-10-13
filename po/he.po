@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-billiards 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-13 18:40+0300\n"
+"POT-Creation-Date: 2026-10-13 19:00+0300\n"
 "PO-Revision-Date: 2026-10-12 22:07+0300\n"
 "Last-Translator: PlainrootDE contributors\n"
 "Language-Team: Hebrew\n"
@@ -61,7 +61,7 @@ msgstr "ליגה"
 msgid "Matches"
 msgstr "משחקים"
 
-#: src/league_ui.cpp:149 src/league_ui.cpp:150 src/league_ui_pages.cpp:113
+#: src/league_ui.cpp:149 src/league_ui.cpp:150 src/league_ui_pages.cpp:116
 msgid "Standings"
 msgstr "דירוג"
 
@@ -146,55 +146,63 @@ msgstr "רישום תוצאה"
 msgid "Save league setup to configure match length."
 msgstr "שמרו את הגדרות הליגה כדי לקבוע את אורך המשחק."
 
-#: src/league_ui_pages.cpp:92
+#: src/league_ui_pages.cpp:87
+msgid "An equal score within the match limit is a draw."
+msgstr "תוצאה שווה במסגרת מגבלת המשחק נחשבת לתיקו."
+
+#: src/league_ui_pages.cpp:95
 msgid "Match number"
 msgstr "מספר משחק"
 
-#: src/league_ui_pages.cpp:95
+#: src/league_ui_pages.cpp:98
 msgid "Player A racks"
 msgstr "משחקונים לשחקן א׳"
 
-#: src/league_ui_pages.cpp:98
+#: src/league_ui_pages.cpp:101
 msgid "Player B racks"
 msgstr "משחקונים לשחקן ב׳"
 
-#: src/league_ui_pages.cpp:105 src/league_ui_pages.cpp:106
+#: src/league_ui_pages.cpp:108 src/league_ui_pages.cpp:109
 msgid "Save match score"
 msgstr "שמירת תוצאת המשחק"
 
-#: src/league_ui_pages.cpp:116
+#: src/league_ui_pages.cpp:119
 msgid ""
-"Wins earn 3 points. Rankings use points, rack difference, racks won, and "
-"player name."
+"Wins earn 3 points, draws earn 1, and losses earn 0. Rankings use points, "
+"rack difference, racks won, and player name."
 msgstr ""
-"ניצחון מזכה ב־3 נקודות. הדירוג נקבע לפי נקודות, הפרש משחקונים, מספר "
-"המשחקונים שנוצחו ושם השחקן."
+"ניצחון מזכה ב־3 נקודות, תיקו בנקודה אחת והפסד ב־0 נקודות. הדירוג נקבע לפי "
+"נקודות, הפרש המשחקונים, מספר המשחקונים שנוצחו ושם השחקן."
 
-#: src/league_ui_pages.cpp:121
+#: src/league_ui_pages.cpp:125
 msgid "Rank"
 msgstr "דירוג"
 
-#: src/league_ui_pages.cpp:121
+#: src/league_ui_pages.cpp:125
 msgid "Player"
 msgstr "שחקן"
 
-#: src/league_ui_pages.cpp:121
+#: src/league_ui_pages.cpp:125
 msgid "Points"
 msgstr "נקודות"
 
-#: src/league_ui_pages.cpp:121
+#: src/league_ui_pages.cpp:125
 msgid "Wins"
 msgstr "ניצחונות"
 
-#: src/league_ui_pages.cpp:121
+#: src/league_ui_pages.cpp:125
+msgid "Draws"
+msgstr "תיקו"
+
+#: src/league_ui_pages.cpp:126
 msgid "Losses"
 msgstr "הפסדים"
 
-#: src/league_ui_pages.cpp:122
+#: src/league_ui_pages.cpp:126
 msgid "Rack difference"
 msgstr "הפרש משחקונים"
 
-#: src/league_ui_pages.cpp:134
+#: src/league_ui_pages.cpp:138
 msgid "League standings"
 msgstr "טבלת הליגה"
 
@@ -255,12 +263,12 @@ msgstr "תוצאת המשחק נשמרה."
 msgid "Storage error: %s"
 msgstr "שגיאת אחסון: %s"
 
-#: src/league_ui_views.cpp:62
+#: src/league_ui_views.cpp:61
 #, c-format
 msgid "Maximum racks: %u; racks needed to win: %u."
 msgstr "מספר המשחקונים המרבי: %u; לניצחון נדרשים %u."
 
-#: src/league_ui_views.cpp:68 src/league_ui_views.cpp:98
+#: src/league_ui_views.cpp:67 src/league_ui_views.cpp:98
 msgid "Unable to refresh league standings."
 msgstr "לא ניתן לעדכן את טבלת הליגה."
 
@@ -269,22 +277,22 @@ msgid "Generate a schedule to see the match list."
 msgstr "יש ליצור לוח משחקים כדי לראות את רשימת המשחקים."
 
 #: src/league_ui_views.cpp:118 src/league_ui_views.cpp:125
-#: src/league_ui_views.cpp:133 src/league_ui_views.cpp:167
-#: src/league_ui_views.cpp:187 src/league_ui_views.cpp:195
-#: src/league_ui_views.cpp:220
+#: src/league_ui_views.cpp:134 src/league_ui_views.cpp:182
+#: src/league_ui_views.cpp:202 src/league_ui_views.cpp:210
+#: src/league_ui_views.cpp:235
 msgid "Unable to refresh match rounds."
 msgstr "לא ניתן לעדכן את סיבובי המשחקים."
 
-#: src/league_ui_views.cpp:183
+#: src/league_ui_views.cpp:198
 #, c-format
 msgid "Round %zu"
 msgstr "סיבוב %zu"
 
-#: src/league_ui_views.cpp:217
+#: src/league_ui_views.cpp:232
 msgid "Bye"
 msgstr "חופשי"
 
-#: src/league_ui_views.cpp:217
+#: src/league_ui_views.cpp:232
 msgid "vs"
 msgstr "נגד"
 
@@ -347,6 +355,13 @@ msgstr "הכנת עדכון התוצאה"
 #: src/store.cpp:290
 msgid "save result"
 msgstr "שמירת התוצאה"
+
+#~ msgid ""
+#~ "Wins earn 3 points. Rankings use points, rack difference, racks won, and "
+#~ "player name."
+#~ msgstr ""
+#~ "ניצחון מזכה ב־3 נקודות. הדירוג נקבע לפי נקודות, הפרש משחקונים, מספר "
+#~ "המשחקונים שנוצחו ושם השחקן."
 
 #~ msgid "Round / match"
 #~ msgstr "סיבוב / משחק"

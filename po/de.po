@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-billiards 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-13 18:40+0300\n"
+"POT-Creation-Date: 2026-10-13 19:00+0300\n"
 "PO-Revision-Date: 2026-10-12 22:07+0300\n"
 "Last-Translator: PlainrootDE contributors\n"
 "Language-Team: German\n"
@@ -64,7 +64,7 @@ msgstr "Liga"
 msgid "Matches"
 msgstr "Spiele"
 
-#: src/league_ui.cpp:149 src/league_ui.cpp:150 src/league_ui_pages.cpp:113
+#: src/league_ui.cpp:149 src/league_ui.cpp:150 src/league_ui_pages.cpp:116
 msgid "Standings"
 msgstr "Tabelle"
 
@@ -150,55 +150,64 @@ msgstr "Ergebnis eintragen"
 msgid "Save league setup to configure match length."
 msgstr "Speichern Sie die Liga, um die Matchlänge festzulegen."
 
-#: src/league_ui_pages.cpp:92
+#: src/league_ui_pages.cpp:87
+msgid "An equal score within the match limit is a draw."
+msgstr "Ein gleicher Spielstand innerhalb des Matchlimits zählt als Remis."
+
+#: src/league_ui_pages.cpp:95
 msgid "Match number"
 msgstr "Spielnummer"
 
-#: src/league_ui_pages.cpp:95
+#: src/league_ui_pages.cpp:98
 msgid "Player A racks"
 msgstr "Partien Spieler A"
 
-#: src/league_ui_pages.cpp:98
+#: src/league_ui_pages.cpp:101
 msgid "Player B racks"
 msgstr "Partien Spieler B"
 
-#: src/league_ui_pages.cpp:105 src/league_ui_pages.cpp:106
+#: src/league_ui_pages.cpp:108 src/league_ui_pages.cpp:109
 msgid "Save match score"
 msgstr "Spielergebnis speichern"
 
-#: src/league_ui_pages.cpp:116
+#: src/league_ui_pages.cpp:119
 msgid ""
-"Wins earn 3 points. Rankings use points, rack difference, racks won, and "
-"player name."
+"Wins earn 3 points, draws earn 1, and losses earn 0. Rankings use points, "
+"rack difference, racks won, and player name."
 msgstr ""
-"Ein Sieg bringt 3 Punkte. Die Rangliste berücksichtigt Punkte, "
-"Partiedifferenz, gewonnene Partien und Spielernamen."
+"Siege bringen 3 Punkte, Remis 1 Punkt und Niederlagen 0 Punkte. Die "
+"Rangliste berücksichtigt Punkte, Partiedifferenz, gewonnene Partien und "
+"Spielernamen."
 
-#: src/league_ui_pages.cpp:121
+#: src/league_ui_pages.cpp:125
 msgid "Rank"
 msgstr "Rang"
 
-#: src/league_ui_pages.cpp:121
+#: src/league_ui_pages.cpp:125
 msgid "Player"
 msgstr "Spieler"
 
-#: src/league_ui_pages.cpp:121
+#: src/league_ui_pages.cpp:125
 msgid "Points"
 msgstr "Punkte"
 
-#: src/league_ui_pages.cpp:121
+#: src/league_ui_pages.cpp:125
 msgid "Wins"
 msgstr "Siege"
 
-#: src/league_ui_pages.cpp:121
+#: src/league_ui_pages.cpp:125
+msgid "Draws"
+msgstr "Remis"
+
+#: src/league_ui_pages.cpp:126
 msgid "Losses"
 msgstr "Niederlagen"
 
-#: src/league_ui_pages.cpp:122
+#: src/league_ui_pages.cpp:126
 msgid "Rack difference"
 msgstr "Rack-Differenz"
 
-#: src/league_ui_pages.cpp:134
+#: src/league_ui_pages.cpp:138
 msgid "League standings"
 msgstr "Ligatabelle"
 
@@ -263,12 +272,12 @@ msgstr "Spielergebnis gespeichert."
 msgid "Storage error: %s"
 msgstr "Speicherfehler: %s"
 
-#: src/league_ui_views.cpp:62
+#: src/league_ui_views.cpp:61
 #, c-format
 msgid "Maximum racks: %u; racks needed to win: %u."
 msgstr "Maximale Partienzahl: %u; zum Sieg erforderlich: %u."
 
-#: src/league_ui_views.cpp:68 src/league_ui_views.cpp:98
+#: src/league_ui_views.cpp:67 src/league_ui_views.cpp:98
 msgid "Unable to refresh league standings."
 msgstr "Die Ligatabelle kann nicht aktualisiert werden."
 
@@ -277,22 +286,22 @@ msgid "Generate a schedule to see the match list."
 msgstr "Erstellen Sie einen Spielplan, um die Begegnungen anzuzeigen."
 
 #: src/league_ui_views.cpp:118 src/league_ui_views.cpp:125
-#: src/league_ui_views.cpp:133 src/league_ui_views.cpp:167
-#: src/league_ui_views.cpp:187 src/league_ui_views.cpp:195
-#: src/league_ui_views.cpp:220
+#: src/league_ui_views.cpp:134 src/league_ui_views.cpp:182
+#: src/league_ui_views.cpp:202 src/league_ui_views.cpp:210
+#: src/league_ui_views.cpp:235
 msgid "Unable to refresh match rounds."
 msgstr "Der Spielplan kann nicht aktualisiert werden."
 
-#: src/league_ui_views.cpp:183
+#: src/league_ui_views.cpp:198
 #, c-format
 msgid "Round %zu"
 msgstr "Runde %zu"
 
-#: src/league_ui_views.cpp:217
+#: src/league_ui_views.cpp:232
 msgid "Bye"
 msgstr "Spielfrei"
 
-#: src/league_ui_views.cpp:217
+#: src/league_ui_views.cpp:232
 msgid "vs"
 msgstr "gegen"
 
@@ -355,6 +364,13 @@ msgstr "Aktualisieren des Ergebnisses vorbereiten"
 #: src/store.cpp:290
 msgid "save result"
 msgstr "Ergebnis speichern"
+
+#~ msgid ""
+#~ "Wins earn 3 points. Rankings use points, rack difference, racks won, and "
+#~ "player name."
+#~ msgstr ""
+#~ "Ein Sieg bringt 3 Punkte. Die Rangliste berücksichtigt Punkte, "
+#~ "Partiedifferenz, gewonnene Partien und Spielernamen."
 
 #~ msgid "Round / match"
 #~ msgstr "Runde / Match"

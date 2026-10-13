@@ -21,6 +21,8 @@ bool score_completes_match(int score_a, int score_b,
                            std::uint32_t racks_per_match) {
   if (!valid_rack_count(racks_per_match) || score_a < 0 || score_b < 0)
     return false;
+  if (score_a == score_b)
+    return score_a <= static_cast<int>(racks_per_match / 2);
   const auto target = static_cast<int>(racks_per_match / 2 + 1);
   return (score_a == target && score_b < target) ||
          (score_b == target && score_a < target);
@@ -64,6 +66,11 @@ std::vector<Standing> calculate_standings(const std::vector<Player>& players,
       ++second.wins;
       ++first.losses;
       second.points += 3;
+    } else {
+      ++first.draws;
+      ++second.draws;
+      ++first.points;
+      ++second.points;
     }
   }
 

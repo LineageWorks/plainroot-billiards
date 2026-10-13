@@ -35,6 +35,7 @@ struct Standing {
   std::string name;
   std::size_t played = 0;
   std::size_t wins = 0;
+  std::size_t draws = 0;
   std::size_t losses = 0;
   std::size_t points = 0;
   std::int64_t racks_for = 0;

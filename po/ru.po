@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-billiards 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-13 18:40+0300\n"
+"POT-Creation-Date: 2026-10-13 19:00+0300\n"
 "PO-Revision-Date: 2026-10-12 22:07+0300\n"
 "Last-Translator: PlainrootDE contributors\n"
 "Language-Team: Russian\n"
@@ -65,7 +65,7 @@ msgstr "Лига"
 msgid "Matches"
 msgstr "Матчи"
 
-#: src/league_ui.cpp:149 src/league_ui.cpp:150 src/league_ui_pages.cpp:113
+#: src/league_ui.cpp:149 src/league_ui.cpp:150 src/league_ui_pages.cpp:116
 msgid "Standings"
 msgstr "Турнирная таблица"
 
@@ -150,55 +150,63 @@ msgstr "Записать результат"
 msgid "Save league setup to configure match length."
 msgstr "Сохраните настройки лиги, чтобы задать продолжительность матча."
 
-#: src/league_ui_pages.cpp:92
+#: src/league_ui_pages.cpp:87
+msgid "An equal score within the match limit is a draw."
+msgstr "Равный счёт в пределах установленного числа партий считается ничьей."
+
+#: src/league_ui_pages.cpp:95
 msgid "Match number"
 msgstr "Номер матча"
 
-#: src/league_ui_pages.cpp:95
+#: src/league_ui_pages.cpp:98
 msgid "Player A racks"
 msgstr "Партии игрока А"
 
-#: src/league_ui_pages.cpp:98
+#: src/league_ui_pages.cpp:101
 msgid "Player B racks"
 msgstr "Партии игрока Б"
 
-#: src/league_ui_pages.cpp:105 src/league_ui_pages.cpp:106
+#: src/league_ui_pages.cpp:108 src/league_ui_pages.cpp:109
 msgid "Save match score"
 msgstr "Сохранить счёт матча"
 
-#: src/league_ui_pages.cpp:116
+#: src/league_ui_pages.cpp:119
 msgid ""
-"Wins earn 3 points. Rankings use points, rack difference, racks won, and "
-"player name."
+"Wins earn 3 points, draws earn 1, and losses earn 0. Rankings use points, "
+"rack difference, racks won, and player name."
 msgstr ""
-"За победу начисляется 3 очка. Рейтинг учитывает очки, разницу партий, число "
-"выигранных партий и имя игрока."
+"За победу начисляется 3 очка, за ничью — 1, за поражение — 0. Рейтинг "
+"учитывает очки, разницу партий, число выигранных партий и имя игрока."
 
-#: src/league_ui_pages.cpp:121
+#: src/league_ui_pages.cpp:125
 msgid "Rank"
 msgstr "Место"
 
-#: src/league_ui_pages.cpp:121
+#: src/league_ui_pages.cpp:125
 msgid "Player"
 msgstr "Игрок"
 
-#: src/league_ui_pages.cpp:121
+#: src/league_ui_pages.cpp:125
 msgid "Points"
 msgstr "Очки"
 
-#: src/league_ui_pages.cpp:121
+#: src/league_ui_pages.cpp:125
 msgid "Wins"
 msgstr "Победы"
 
-#: src/league_ui_pages.cpp:121
+#: src/league_ui_pages.cpp:125
+msgid "Draws"
+msgstr "Ничьи"
+
+#: src/league_ui_pages.cpp:126
 msgid "Losses"
 msgstr "Поражения"
 
-#: src/league_ui_pages.cpp:122
+#: src/league_ui_pages.cpp:126
 msgid "Rack difference"
 msgstr "Разница партий"
 
-#: src/league_ui_pages.cpp:134
+#: src/league_ui_pages.cpp:138
 msgid "League standings"
 msgstr "Турнирная таблица"
 
@@ -259,12 +267,12 @@ msgstr "Счёт матча сохранён."
 msgid "Storage error: %s"
 msgstr "Ошибка хранилища: %s"
 
-#: src/league_ui_views.cpp:62
+#: src/league_ui_views.cpp:61
 #, c-format
 msgid "Maximum racks: %u; racks needed to win: %u."
 msgstr "Максимум партий: %u; для победы нужно выиграть %u."
 
-#: src/league_ui_views.cpp:68 src/league_ui_views.cpp:98
+#: src/league_ui_views.cpp:67 src/league_ui_views.cpp:98
 msgid "Unable to refresh league standings."
 msgstr "Не удалось обновить турнирную таблицу."
 
@@ -273,22 +281,22 @@ msgid "Generate a schedule to see the match list."
 msgstr "Составьте расписание, чтобы увидеть список матчей."
 
 #: src/league_ui_views.cpp:118 src/league_ui_views.cpp:125
-#: src/league_ui_views.cpp:133 src/league_ui_views.cpp:167
-#: src/league_ui_views.cpp:187 src/league_ui_views.cpp:195
-#: src/league_ui_views.cpp:220
+#: src/league_ui_views.cpp:134 src/league_ui_views.cpp:182
+#: src/league_ui_views.cpp:202 src/league_ui_views.cpp:210
+#: src/league_ui_views.cpp:235
 msgid "Unable to refresh match rounds."
 msgstr "Не удалось обновить расписание матчей."
 
-#: src/league_ui_views.cpp:183
+#: src/league_ui_views.cpp:198
 #, c-format
 msgid "Round %zu"
 msgstr "Тур %zu"
 
-#: src/league_ui_views.cpp:217
+#: src/league_ui_views.cpp:232
 msgid "Bye"
 msgstr "Пропуск тура"
 
-#: src/league_ui_views.cpp:217
+#: src/league_ui_views.cpp:232
 msgid "vs"
 msgstr "против"
 
@@ -351,6 +359,13 @@ msgstr "Подготовить обновление результата"
 #: src/store.cpp:290
 msgid "save result"
 msgstr "Сохранить результат"
+
+#~ msgid ""
+#~ "Wins earn 3 points. Rankings use points, rack difference, racks won, and "
+#~ "player name."
+#~ msgstr ""
+#~ "За победу начисляется 3 очка. Рейтинг учитывает очки, разницу партий, "
+#~ "число выигранных партий и имя игрока."
 
 #~ msgid "Round / match"
 #~ msgstr "Тур / матч"

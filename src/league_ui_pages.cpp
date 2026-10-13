@@ -83,7 +83,10 @@ bool LeagueUi::build_matches_page(plainroot_ui_widget* parent,
       context_, _("Save league setup to configure match length."),
       length(_("Save league setup to configure match length.")),
       PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, 0.0F);
-  if (!append(parent, match_format_, error)) return false;
+  if (!append(parent, match_format_, error) ||
+      !add_label(parent, _("An equal score within the match limit is a draw."),
+                 PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, error))
+    return false;
 
   auto* score_row = plainroot_ui_box_create_v1(
       context_, PLAINROOT_UI_AXIS_HORIZONTAL, 10.0F, 0.0F);
@@ -113,15 +116,16 @@ bool LeagueUi::build_standings_page(plainroot_ui_widget* parent,
   if (!add_label(parent, _("Standings"), PLAINROOT_UI_COLOR_ON_SURFACE_V3,
                  error) ||
       !add_label(parent,
-                 _("Wins earn 3 points. Rankings use points, rack difference, "
-                   "racks won, and player name."),
+                 _("Wins earn 3 points, draws earn 1, and losses earn 0. "
+                   "Rankings use points, rack difference, racks won, and "
+                   "player name."),
                  PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, error))
     return false;
   const char* headers[] = {
-      _("Rank"), _("Player"), _("Points"), _("Wins"), _("Losses"),
-      _("Rack difference"),
+      _("Rank"), _("Player"), _("Points"), _("Wins"), _("Draws"),
+      _("Losses"), _("Rack difference"),
   };
-  const float weights[] = {0.65F, 2.2F, 0.8F, 0.7F, 0.8F, 1.25F};
+  const float weights[] = {0.6F, 2.0F, 0.75F, 0.65F, 0.65F, 0.85F, 1.2F};
   plainroot_ui_table_column_v1 columns[std::size(headers)]{};
   for (std::size_t index = 0; index < std::size(headers); ++index) {
     columns[index].struct_size = sizeof(columns[index]);

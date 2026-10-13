@@ -67,7 +67,7 @@ void LeagueUi::refresh_views() {
     set_status(_("Unable to refresh league standings."));
     return;
   }
-  constexpr std::uint32_t column_count = 6;
+  constexpr std::uint32_t column_count = 7;
   std::vector<std::string> values;
   values.reserve(standings.size() * column_count);
   for (std::size_t index = 0; index < standings.size(); ++index) {
@@ -77,6 +77,7 @@ void LeagueUi::refresh_views() {
     values.push_back(standing.name);
     values.push_back(std::to_string(standing.points));
     values.push_back(std::to_string(standing.wins));
+    values.push_back(std::to_string(standing.draws));
     values.push_back(std::to_string(standing.losses));
     values.push_back((difference > 0 ? "+" : "") +
                      std::to_string(difference));
