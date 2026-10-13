@@ -139,8 +139,16 @@ void LeagueUi::refresh_rounds(const std::vector<Player>& players,
 bool LeagueUi::ensure_match_row(std::size_t index) {
   if (index < match_rows_.size()) return true;
   MatchRowWidgets row;
-  auto* layout = plainroot_ui_box_create_v1(
+  auto* layout =
+      plainroot_ui_grid_create_v1(context_, 3, 8.0F, 0.0F, 0.0F);
+  auto* player_a_group = plainroot_ui_box_create_v1(
       context_, PLAINROOT_UI_AXIS_HORIZONTAL, 8.0F, 0.0F);
+  auto* score_alignment = plainroot_ui_alignment_create_v1(
+      context_, PLAINROOT_UI_ALIGN_CENTER, PLAINROOT_UI_ALIGN_STRETCH, 0.0F);
+  auto* score_group = plainroot_ui_box_create_v1(
+      context_, PLAINROOT_UI_AXIS_HORIZONTAL, 8.0F, 0.0F);
+  auto* player_b_alignment = plainroot_ui_alignment_create_v1(
+      context_, PLAINROOT_UI_ALIGN_END, PLAINROOT_UI_ALIGN_STRETCH, 0.0F);
   row.number = plainroot_ui_label_create_v1(
       context_, "", 0, PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, 0.0F);
   row.player_a = plainroot_ui_label_create_v1(
@@ -152,18 +160,24 @@ bool LeagueUi::ensure_match_row(std::size_t index) {
   row.score_b = plainroot_ui_label_create_v1(
       context_, "", 0, PLAINROOT_UI_COLOR_PRIMARY_V3, 0.0F);
   row.player_b = plainroot_ui_label_create_v1(
-      context_, "", 0, PLAINROOT_UI_COLOR_ON_SURFACE_V3, 1.0F);
+      context_, "", 0, PLAINROOT_UI_COLOR_ON_SURFACE_V3, 0.0F);
   std::string error;
-  if (layout == nullptr || row.number == nullptr || row.player_a == nullptr ||
-      row.score_a == nullptr || row.versus == nullptr ||
-      row.score_b == nullptr || row.player_b == nullptr ||
-      !append(rounds_list_, layout, &error) ||
-      !append(layout, row.number, &error) ||
-      !append(layout, row.player_a, &error) ||
-      !append(layout, row.score_a, &error) ||
-      !append(layout, row.versus, &error) ||
-      !append(layout, row.score_b, &error) ||
-      !append(layout, row.player_b, &error)) {
+  if (layout == nullptr || player_a_group == nullptr ||
+      score_alignment == nullptr || score_group == nullptr ||
+      player_b_alignment == nullptr || row.number == nullptr ||
+      row.player_a == nullptr || row.score_a == nullptr ||
+      row.versus == nullptr || row.score_b == nullptr ||
+      row.player_b == nullptr || !append(rounds_list_, layout, &error) ||
+      !append(layout, player_a_group, &error) ||
+      !append(layout, score_alignment, &error) ||
+      !append(layout, player_b_alignment, &error) ||
+      !append(player_a_group, row.number, &error) ||
+      !append(player_a_group, row.player_a, &error) ||
+      !append(score_alignment, score_group, &error) ||
+      !append(score_group, row.score_a, &error) ||
+      !append(score_group, row.versus, &error) ||
+      !append(score_group, row.score_b, &error) ||
+      !append(player_b_alignment, row.player_b, &error)) {
     set_status(error.empty() ? _("Unable to refresh match rounds.") : error);
     return false;
   }
