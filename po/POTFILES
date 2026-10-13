@@ -3,6 +3,9 @@ src/league_ui.cpp
 src/league_ui_pages.cpp
 src/league_ui_actions.cpp
 src/league_ui_views.cpp
+src/tournament_ui.cpp
+src/tournament_ui_views.cpp
+src/tournament_store.cpp
 src/store.cpp
 src/schedule.cpp
 src/standings.cpp

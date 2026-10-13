@@ -92,7 +92,7 @@ int main(int argc, char** argv) {
   auto data_directory = default_data_directory();
   if (data_directory.empty()) {
     std::fprintf(stderr, "%s\n",
-                 _("No home directory is available for league data."));
+                 _("No home directory is available for billiards data."));
     return 1;
   }
   for (int i = 1; i < argc; ++i) {
@@ -131,10 +131,16 @@ int main(int argc, char** argv) {
     log(PLAINROOT_LOG_LEVEL_ERROR, "storage", error);
     return 1;
   }
+  plainroot::billiards::TournamentStore tournament_store;
+  const auto tournament_database_path = data_directory / "tournament.sqlite3";
+  if (!tournament_store.open(tournament_database_path.string(), &error)) {
+    log(PLAINROOT_LOG_LEVEL_ERROR, "storage", error);
+    return 1;
+  }
 
   plainroot::billiards::LeagueUi ui;
   if (!ui.initialize(font_path, plainroot_i18n_language_tag_v1(), &store,
-                     &error)) {
+                     &tournament_store, &error)) {
     log(PLAINROOT_LOG_LEVEL_ERROR, "startup", error);
     return 1;
   }
@@ -150,7 +156,7 @@ int main(int argc, char** argv) {
 
   plainroot_toolkit_window_options_v1 window_options{};
   window_options.struct_size = sizeof(window_options);
-  window_options.title = _("Billiards League");
+  window_options.title = _("Billiards Manager");
   window_options.app_id = "org.plainroot.Billiards";
   window_options.initial_width = 980;
   window_options.initial_height = 900;
@@ -177,7 +183,7 @@ int main(int argc, char** argv) {
   binding.window = window;
 
   log(PLAINROOT_LOG_LEVEL_INFO, "startup",
-      "starting Billiards League Manager");
+      "starting Billiards Manager");
   const auto result = plainroot_toolkit_application_run_v1(
       application, message.data(), message.size());
   if (result != PLAINROOT_TOOLKIT_RESULT_OK)

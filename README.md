@@ -1,7 +1,7 @@
-# Plainroot Billiards League
+# Plainroot Billiards Manager
 
-A standalone Plainroot Toolkit application for organizing a billiards
-round-robin league with any roster size.
+A standalone Plainroot Toolkit application for organizing billiards leagues
+and single-elimination tournaments.
 
 ## Current features
 
@@ -23,10 +23,18 @@ round-robin league with any roster size.
   then use points, rack difference, racks scored, and player name.
 - Store the roster, match format, schedule, and results locally in SQLite.
 - English source strings plus German, Russian, Arabic, and Hebrew catalogs.
+- Choose League or Tournament from the home page. Each mode keeps its own
+  players and saved data.
+- Configure a tournament name, roster, and odd best-of rack count. Generate a
+  persisted single-elimination bracket; byes advance automatically, rack wins
+  advance match winners, and the final winner is shown as champion.
 
 Every pair of players meets once. A league with `N` players therefore has
-`N × (N−1) / 2` matches. Schedule generation and score entry are kept local;
-this initial version has no accounts, networking, or tournament formats.
+`N × (N−1) / 2` matches. League and tournament data are stored locally in
+separate SQLite databases. Tournament rosters currently support up to 256
+players; tournament matches use an odd best-of rack count to guarantee a
+winner. Schedule generation and score entry are kept local, with no accounts
+or networking.
 
 ## Build and run
 
@@ -44,11 +52,12 @@ uses the existing shared locale selector in the desktop workspace's Justfile.
 The first build also builds the desktop workspace libraries if their build
 tree is incomplete. It does not install them to the host.
 
-The default database is
-`$XDG_DATA_HOME/plainroot/billiards/league.sqlite3`, or
-`~/.local/share/plainroot/billiards/league.sqlite3` when `XDG_DATA_HOME` is not
-set. Pass `--data-dir PATH` to choose another directory and `--font PATH` to
-select a font explicitly.
+By default, league data is stored in
+`$XDG_DATA_HOME/plainroot/billiards/league.sqlite3` and tournament data in
+`$XDG_DATA_HOME/plainroot/billiards/tournament.sqlite3`. When `XDG_DATA_HOME`
+is not set, both are stored under `~/.local/share/plainroot/billiards/`. Pass
+`--data-dir PATH` to choose another directory and `--font PATH` to select a
+font explicitly.
 
 The toolkit receives the active language tag and RTL direction for Arabic and
 Hebrew. Its text renderer currently has a single-font, single-script run

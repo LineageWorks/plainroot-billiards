@@ -47,8 +47,10 @@ LeagueUi::~LeagueUi() {
 
 bool LeagueUi::initialize(const std::string& font_path,
                           const char* language_tag, Store* store,
+                          TournamentStore* tournament_store,
                           std::string* error) {
   store_ = store;
+  tournament_store_ = tournament_store;
   std::ifstream font(font_path, std::ios::binary);
   if (!font) {
     set_error_with_argument(error, "Unable to open UI font: %s", font_path);
@@ -91,7 +93,7 @@ bool LeagueUi::initialize(const std::string& font_path,
   v4.theme = &theme;
   context_ = plainroot_ui_context_create_v4(&v4);
   if (context_ == nullptr) {
-    set_error(error, "Unable to create the billiards league interface.");
+    set_error(error, "Unable to create the billiards manager interface.");
     return false;
   }
   return build(error);
@@ -133,24 +135,81 @@ bool LeagueUi::build(std::string* error) {
   auto* content = plainroot_ui_box_create_v1(
       context_, PLAINROOT_UI_AXIS_VERTICAL, 12.0F, 1.0F);
   if (!append(padding, content, error) ||
-      !add_label(content, _("Billiards League"), PLAINROOT_UI_COLOR_PRIMARY_V3,
+      !add_label(content, _("Billiards Manager"), PLAINROOT_UI_COLOR_PRIMARY_V3,
                  error) ||
       !add_label(
           content,
-          _("Manage players, schedule matches, and track league standings."),
+          _("Choose a league or tournament, then manage players and results."),
                  PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, error))
     return false;
 
   tabs_ = plainroot_ui_tabs_create_v1(context_, 1.0F);
+  auto* home_tab =
+      plainroot_ui_tab_create_v1(context_, _("Home"), length(_("Home")));
+  auto* league_tab =
+      plainroot_ui_tab_create_v1(context_, _("League"), length(_("League")));
+  auto* tournament_tab = plainroot_ui_tab_create_v1(
+      context_, _("Tournament"), length(_("Tournament")));
+  if (!append(content, tabs_, error) || !append(tabs_, home_tab, error) ||
+      !append(tabs_, league_tab, error) ||
+      !append(tabs_, tournament_tab, error))
+    return false;
+
+  auto* home_page = create_page(home_tab, error);
+  if (home_page == nullptr ||
+      !add_label(home_page, _("Choose a game mode"),
+                 PLAINROOT_UI_COLOR_ON_SURFACE_V3, error) ||
+      !add_label(home_page,
+                 _("Keep your round-robin league and knockout tournaments "
+                   "separate."),
+                 PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, error))
+    return false;
+  auto* choices = plainroot_ui_box_create_v1(
+      context_, PLAINROOT_UI_AXIS_HORIZONTAL, 16.0F, 0.0F);
+  auto* league_choice = plainroot_ui_box_create_v1(
+      context_, PLAINROOT_UI_AXIS_VERTICAL, 8.0F, 1.0F);
+  auto* tournament_choice = plainroot_ui_box_create_v1(
+      context_, PLAINROOT_UI_AXIS_VERTICAL, 8.0F, 1.0F);
+  if (!append(home_page, choices, error) ||
+      !append(choices, league_choice, error) ||
+      !append(choices, tournament_choice, error) ||
+      !add_label(league_choice, _("League"), PLAINROOT_UI_COLOR_PRIMARY_V3,
+                 error) ||
+      !add_label(league_choice,
+                 _("Schedule a round robin and follow standings across the "
+                   "season."),
+                 PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, error) ||
+      !add_label(tournament_choice, _("Tournament"),
+                 PLAINROOT_UI_COLOR_PRIMARY_V3, error) ||
+      !add_label(tournament_choice,
+                 _("Create a single-elimination bracket and advance winners "
+                   "round by round."),
+                 PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, error))
+    return false;
+  auto* league_button = plainroot_ui_button_create_v1(
+      context_, _("Open league"), length(_("Open league")), 0.0F,
+      on_open_league, this);
+  auto* tournament_button = plainroot_ui_button_create_v1(
+      context_, _("Open tournament"), length(_("Open tournament")), 0.0F,
+      on_open_tournament, this);
+  if (!append(league_choice, league_button, error) ||
+      !append(tournament_choice, tournament_button, error))
+    return false;
+
+  auto* league_page = create_page(league_tab, error);
+  auto* tournament_page = create_page(tournament_tab, error);
+  if (league_page == nullptr || tournament_page == nullptr) return false;
+  league_tabs_ = plainroot_ui_tabs_create_v1(context_, 1.0F);
   auto* setup_tab =
       plainroot_ui_tab_create_v1(context_, _("League"), length(_("League")));
   auto* matches_tab =
       plainroot_ui_tab_create_v1(context_, _("Matches"), length(_("Matches")));
   auto* standings_tab = plainroot_ui_tab_create_v1(context_, _("Standings"),
                                                    length(_("Standings")));
-  if (!append(content, tabs_, error) || !append(tabs_, setup_tab, error) ||
-      !append(tabs_, matches_tab, error) ||
-      !append(tabs_, standings_tab, error))
+  if (!append(league_page, league_tabs_, error) ||
+      !append(league_tabs_, setup_tab, error) ||
+      !append(league_tabs_, matches_tab, error) ||
+      !append(league_tabs_, standings_tab, error))
     return false;
 
   auto* setup_page = create_page(setup_tab, error);
@@ -161,6 +220,9 @@ bool LeagueUi::build(std::string* error) {
       !build_matches_page(matches_page, error) ||
       !build_standings_page(standings_page, error))
     return false;
+  if (!tournament_ui_.build(context_, tournament_store_, tournament_page,
+                            error))
+    return false;
 
   status_ = plainroot_ui_label_create_v1(
       context_, _("Ready"), length(_("Ready")),
@@ -168,12 +230,22 @@ bool LeagueUi::build(std::string* error) {
   if (!append(content, status_, error)) return false;
   if (plainroot_ui_context_set_root_v1(context_, padding) !=
       PLAINROOT_UI_RESULT_OK) {
-    set_error(error, "Unable to set the league view as window content.");
+    set_error(error, "Unable to set the billiards manager view as window content.");
     return false;
   }
   if (!load_league_setup(error)) return false;
   refresh_views();
   return true;
+}
+
+void LeagueUi::on_open_league(void* data, plainroot_ui_widget*) {
+  auto* self = static_cast<LeagueUi*>(data);
+  (void)plainroot_ui_tabs_set_active_v1(self->tabs_, 1);
+}
+
+void LeagueUi::on_open_tournament(void* data, plainroot_ui_widget*) {
+  auto* self = static_cast<LeagueUi*>(data);
+  (void)plainroot_ui_tabs_set_active_v1(self->tabs_, 2);
 }
 
 bool LeagueUi::load_league_setup(std::string* error) {

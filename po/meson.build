@@ -7,6 +7,7 @@ i18n.gettext(
     '--keyword=_F',
     '--keyword=set_error:2',
     '--keyword=set_error_with_argument:2',
+    '--keyword=set_message:2',
     '--flag=_F:1:c-format',
     '--flag=set_error_with_argument:2:c-format',
     '--from-code=UTF-8',

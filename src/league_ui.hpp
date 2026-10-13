@@ -8,6 +8,8 @@
 
 #include "match_data_source.hpp"
 #include "store.hpp"
+#include "tournament.hpp"
+#include "tournament_ui.hpp"
 
 namespace plainroot::billiards {
 
@@ -19,7 +21,8 @@ class LeagueUi final {
   LeagueUi& operator=(const LeagueUi&) = delete;
 
   bool initialize(const std::string& font_path, const char* language_tag,
-                  Store* store, std::string* error);
+                  Store* store, TournamentStore* tournament_store,
+                  std::string* error);
   plainroot_ui_context* context() const noexcept { return context_; }
 
  private:
@@ -54,6 +57,8 @@ class LeagueUi final {
   static void on_round_page_changed(void* data, plainroot_ui_widget* pagination,
                                     std::uint32_t page_index,
                                     std::uint32_t page_count);
+  static void on_open_league(void* data, plainroot_ui_widget* button);
+  static void on_open_tournament(void* data, plainroot_ui_widget* button);
 
   struct MatchRowWidgets {
     plainroot_ui_widget* number = nullptr;
@@ -68,9 +73,11 @@ class LeagueUi final {
   };
 
   Store* store_ = nullptr;
+  TournamentStore* tournament_store_ = nullptr;
   plainroot_ui_context* context_ = nullptr;
   std::vector<char> font_data_;
   plainroot_ui_widget* tabs_ = nullptr;
+  plainroot_ui_widget* league_tabs_ = nullptr;
   plainroot_ui_widget* roster_ = nullptr;
   plainroot_ui_widget* racks_per_match_selector_ = nullptr;
   plainroot_ui_widget* rounds_status_ = nullptr;
@@ -86,6 +93,7 @@ class LeagueUi final {
   plainroot_ui_widget* status_ = nullptr;
   std::uint32_t racks_per_match_ = 1;
   DataSource matches_source_;
+  TournamentUi tournament_ui_;
   bool setup_dirty_ = false;
 };
 
