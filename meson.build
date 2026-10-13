@@ -28,6 +28,7 @@ executable(
     'src/league_ui_pages.cpp',
     'src/league_ui_actions.cpp',
     'src/league_ui_views.cpp',
+    'src/player_roster.cpp',
     'src/match_data_source.cpp',
     'src/store.cpp',
     'src/schedule.cpp',

@@ -28,10 +28,8 @@ bool LeagueUi::build_setup_page(plainroot_ui_widget* parent,
       !add_label(parent, _("Players"), PLAINROOT_UI_COLOR_ON_SURFACE_V3, error))
     return false;
 
-  roster_ = plainroot_ui_text_area_create_v1(
-      context_, "", 0, _("One player per line"),
-      length(_("One player per line")), 0, 6, 0.0F, on_setup_changed, this);
-  if (!append(parent, roster_, error) ||
+  if (!roster_.build(context_, parent, on_setup_changed,
+                     on_roster_status, this, error) ||
       !add_label(parent,
                  _("Racks per match (best of). Choose a count from 1 to 99."),
                  PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, error))

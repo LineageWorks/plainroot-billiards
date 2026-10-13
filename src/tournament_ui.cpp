@@ -123,13 +123,11 @@ bool TournamentUi::build_setup_page(plainroot_ui_widget* parent,
       context_, "", 0, _("Tournament name"), length(_("Tournament name")),
       128, 0.0F, on_setup_changed, this);
   if (!append(parent, title_, error) ||
-      !add_label(parent, _("Players, one per line"),
+      !add_label(parent, _("Players"),
                  PLAINROOT_UI_COLOR_ON_SURFACE_V3, error))
     return false;
-  players_ = plainroot_ui_text_area_create_v1(
-      context_, "", 0, _("One player per line"),
-      length(_("One player per line")), 0, 6, 0.0F, on_setup_changed, this);
-  if (!append(parent, players_, error) ||
+  if (!players_.build(context_, parent, on_setup_changed,
+                      on_roster_status, this, error) ||
       !add_label(parent,
                  _("Choose an odd best-of rack count so every match has a "
                    "winner."),
@@ -185,6 +183,10 @@ void TournamentUi::on_setup_changed(void* data, plainroot_ui_widget*) {
   static_cast<TournamentUi*>(data)->setup_dirty_ = true;
 }
 
+void TournamentUi::on_roster_status(void* data, const std::string& message) {
+  static_cast<TournamentUi*>(data)->set_status(message);
+}
+
 void TournamentUi::on_save_setup(void* data, plainroot_ui_widget*) {
   static_cast<TournamentUi*>(data)->save_setup();
 }
@@ -205,13 +207,8 @@ void TournamentUi::on_page_changed(void* data, plainroot_ui_widget*,
 void TournamentUi::save_setup() {
   const char* title_text = nullptr;
   std::uint32_t title_length = 0;
-  const char* player_text = nullptr;
-  std::uint32_t player_length = 0;
   double racks = 1;
   if (plainroot_ui_text_field_get_text_v1(title_, &title_text, &title_length) !=
-          PLAINROOT_UI_RESULT_OK ||
-      plainroot_ui_text_field_get_text_v1(players_, &player_text,
-                                          &player_length) !=
           PLAINROOT_UI_RESULT_OK ||
       plainroot_ui_number_stepper_get_value_v1(racks_per_match_, &racks) !=
           PLAINROOT_UI_RESULT_OK) {
@@ -223,13 +220,9 @@ void TournamentUi::save_setup() {
     set_status(_("Tournament names must be from 1 to 128 UTF-8 bytes."));
     return;
   }
-  std::istringstream lines(std::string(player_text, player_length));
-  std::vector<std::string> names;
+  const auto names = players_.names();
   std::unordered_set<std::string> seen;
-  std::string line;
-  while (std::getline(lines, line)) {
-    auto name = trim(std::move(line));
-    if (name.empty()) continue;
+  for (const auto& name : names) {
     if (name.size() > 128) {
       set_status(_("Player names must be 128 UTF-8 bytes or shorter."));
       return;
@@ -238,7 +231,6 @@ void TournamentUi::save_setup() {
       set_status(_("Player names must be unique."));
       return;
     }
-    names.push_back(std::move(name));
   }
   if (names.size() < 2) {
     set_status(_("Add at least two tournament players."));
@@ -314,21 +306,24 @@ void TournamentUi::refresh() {
     return;
   }
   rack_count_ = settings.racks_per_match;
-  (void)plainroot_ui_number_stepper_set_value_v1(racks_per_match_, rack_count_);
-  (void)plainroot_ui_widget_set_text_v1(
-      title_, settings.name.c_str(),
-      static_cast<std::uint32_t>(settings.name.size()));
   (void)plainroot_ui_widget_set_text_v1(
       bracket_name_, settings.name.c_str(),
       static_cast<std::uint32_t>(settings.name.size()));
-  std::string roster;
-  for (const auto& player : players) {
-    roster += player.name;
-    roster.push_back('\n');
+  if (!setup_dirty_) {
+    (void)plainroot_ui_number_stepper_set_value_v1(racks_per_match_, rack_count_);
+    (void)plainroot_ui_widget_set_text_v1(
+        title_, settings.name.c_str(),
+        static_cast<std::uint32_t>(settings.name.size()));
+    std::vector<std::string> roster_names;
+    roster_names.reserve(players.size());
+    for (const auto& player : players) roster_names.push_back(player.name);
+    std::string roster_error;
+    if (!players_.set_names(roster_names, &roster_error)) {
+      set_status(roster_error);
+      return;
+    }
+    setup_dirty_ = false;
   }
-  (void)plainroot_ui_widget_set_text_v1(
-      players_, roster.c_str(), static_cast<std::uint32_t>(roster.size()));
-  setup_dirty_ = false;
 
   if (!settings.started) {
     const auto* message = _("Save tournament settings, then generate a bracket.");

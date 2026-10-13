@@ -61,14 +61,6 @@ void LeagueUi::refresh_views() {
     set_storage_error(error);
     return;
   }
-  std::string roster_text;
-  for (const auto& player : players) {
-    roster_text += player.name;
-    roster_text.push_back('\n');
-  }
-  (void)plainroot_ui_widget_set_text_v1(
-      roster_, roster_text.c_str(),
-      static_cast<std::uint32_t>(roster_text.size()));
   refresh_rounds(players, matches);
   const auto rules = format_match_rules(
       _F("Maximum racks: %u; racks needed to win: %u."), racks_per_match_);

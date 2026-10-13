@@ -3,7 +3,6 @@
 #include <algorithm>
 #include <cctype>
 #include <cstdio>
-#include <sstream>
 #include <string_view>
 #include <unordered_set>
 #include <utility>
@@ -16,15 +15,6 @@ namespace {
 
 #define _(message) plainroot_i18n_gettext_v1("plainroot-billiards", message)
 #define _F(message) plainroot_i18n_gettext_v1("plainroot-billiards", message)
-
-std::string trim(std::string value) {
-  const auto is_space = [](unsigned char ch) { return std::isspace(ch) != 0; };
-  value.erase(value.begin(),
-              std::find_if_not(value.begin(), value.end(), is_space));
-  value.erase(std::find_if_not(value.rbegin(), value.rend(), is_space).base(),
-              value.end());
-  return value;
-}
 
 std::string duplicate_key(std::string_view value) {
   std::string key(value);
@@ -42,6 +32,10 @@ void LeagueUi::on_save_league(void* data, plainroot_ui_widget*) {
 
 void LeagueUi::on_setup_changed(void* data, plainroot_ui_widget*) {
   static_cast<LeagueUi*>(data)->setup_dirty_ = true;
+}
+
+void LeagueUi::on_roster_status(void* data, const std::string& message) {
+  static_cast<LeagueUi*>(data)->set_status(message);
 }
 
 void LeagueUi::on_generate_schedule(void* data, plainroot_ui_widget*) {
@@ -62,20 +56,9 @@ void LeagueUi::on_round_page_changed(void* data, plainroot_ui_widget*,
 }
 
 void LeagueUi::save_league() {
-  const char* text = nullptr;
-  std::uint32_t text_length = 0;
-  if (plainroot_ui_text_field_get_text_v1(roster_, &text, &text_length) !=
-      PLAINROOT_UI_RESULT_OK) {
-    set_status(_("Could not read the player list."));
-    return;
-  }
-  std::istringstream lines(std::string(text, text_length));
-  std::vector<std::string> names;
+  const auto names = roster_.names();
   std::unordered_set<std::string> seen;
-  std::string line;
-  while (std::getline(lines, line)) {
-    auto name = trim(std::move(line));
-    if (name.empty()) continue;
+  for (const auto& name : names) {
     if (name.size() > 128) {
       set_status(_("Player names must be 128 UTF-8 bytes or shorter."));
       return;
@@ -84,7 +67,6 @@ void LeagueUi::save_league() {
       set_status(_("Player names must be unique."));
       return;
     }
-    names.push_back(std::move(name));
   }
   if (names.size() < 2) {
     set_status(_("Add at least two players before saving the roster."));

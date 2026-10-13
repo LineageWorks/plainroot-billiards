@@ -261,15 +261,12 @@ bool LeagueUi::load_league_setup(std::string* error) {
     set_error(error, "Unable to load the saved league settings.");
     return false;
   }
-  std::string roster_text;
+  std::vector<std::string> roster_names;
+  roster_names.reserve(players.size());
   for (const auto& player : players) {
-    roster_text += player.name;
-    roster_text.push_back('\n');
+    roster_names.push_back(player.name);
   }
-  if (plainroot_ui_widget_set_text_v1(
-          roster_, roster_text.c_str(),
-          static_cast<std::uint32_t>(roster_text.size())) !=
-      PLAINROOT_UI_RESULT_OK) {
+  if (!roster_.set_names(roster_names, error)) {
     set_error(error, "Unable to load the saved player list.");
     return false;
   }

@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "match_data_source.hpp"
+#include "player_roster.hpp"
 #include "store.hpp"
 #include "tournament.hpp"
 #include "tournament_ui.hpp"
@@ -47,6 +48,7 @@ class LeagueUi final {
   bool ensure_match_row(std::size_t index);
   void show_round_page(std::uint32_t page_index);
   void set_status(const std::string& message);
+  static void on_roster_status(void* data, const std::string& message);
   void set_storage_error(const std::string& detail);
 
   static void on_save_league(void* data, plainroot_ui_widget* button);
@@ -78,7 +80,7 @@ class LeagueUi final {
   std::vector<char> font_data_;
   plainroot_ui_widget* tabs_ = nullptr;
   plainroot_ui_widget* league_tabs_ = nullptr;
-  plainroot_ui_widget* roster_ = nullptr;
+  PlayerRoster roster_;
   plainroot_ui_widget* racks_per_match_selector_ = nullptr;
   plainroot_ui_widget* rounds_status_ = nullptr;
   plainroot_ui_widget* rounds_title_ = nullptr;

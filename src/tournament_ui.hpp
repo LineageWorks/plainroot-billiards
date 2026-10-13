@@ -6,6 +6,7 @@
 #include <string>
 #include <vector>
 
+#include "player_roster.hpp"
 #include "tournament.hpp"
 
 namespace plainroot::billiards {
@@ -29,6 +30,7 @@ class TournamentUi final {
   void add_rack(plainroot_ui_widget* button);
   void show_round(std::uint32_t page_index);
   void set_status(const std::string& message);
+  static void on_roster_status(void* data, const std::string& message);
   void set_storage_error(const std::string& detail);
 
   static void on_setup_changed(void* data, plainroot_ui_widget* widget);
@@ -53,7 +55,7 @@ class TournamentUi final {
   plainroot_ui_context* context_ = nullptr;
   TournamentStore* store_ = nullptr;
   plainroot_ui_widget* title_ = nullptr;
-  plainroot_ui_widget* players_ = nullptr;
+  PlayerRoster players_;
   plainroot_ui_widget* racks_per_match_ = nullptr;
   plainroot_ui_widget* bracket_status_ = nullptr;
   plainroot_ui_widget* bracket_name_ = nullptr;
