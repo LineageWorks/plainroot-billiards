@@ -62,22 +62,19 @@ bool LeagueUi::build_matches_page(plainroot_ui_widget* parent,
       context_, _("Save at least two players to begin."),
       length(_("Save at least two players to begin.")),
       PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, 0.0F);
-  const char* headers[] = {_("Round / match"), _("Player A"), _("Racks"),
-                           _("vs"),            _("Racks"),    _("Player B")};
-  const float weights[] = {1.45F, 2.2F, 0.65F, 0.5F, 0.65F, 2.2F};
-  plainroot_ui_table_column_v1 columns[std::size(headers)]{};
-  for (std::size_t index = 0; index < std::size(headers); ++index) {
-    columns[index].struct_size = sizeof(columns[index]);
-    columns[index].header_utf8 = headers[index];
-    columns[index].header_length = length(headers[index]);
-    columns[index].width_weight = weights[index];
-  }
-  rounds_table_ = plainroot_ui_table_create_v1(
-      context_, columns, static_cast<std::uint32_t>(std::size(columns)),
-      _("Round schedule"), length(_("Round schedule")), 0.0F);
+  rounds_title_ = plainroot_ui_label_create_v1(
+      context_, "", 0, PLAINROOT_UI_COLOR_PRIMARY_V3, 0.0F);
+  rounds_list_ = plainroot_ui_box_create_v1(
+      context_, PLAINROOT_UI_AXIS_VERTICAL, 0.0F, 0.0F);
+  rounds_pagination_ = plainroot_ui_pagination_create_v1(
+      context_, _("Previous"), length(_("Previous")), _("Next"),
+      length(_("Next")), _("Round navigation"),
+      length(_("Round navigation")), 0.0F, on_round_page_changed, this);
   if (!append(parent, generate, error) ||
       !append(parent, rounds_status_, error) ||
-      !append(parent, rounds_table_, error) ||
+      !append(parent, rounds_title_, error) ||
+      !append(parent, rounds_list_, error) ||
+      !append(parent, rounds_pagination_, error) ||
       !add_label(parent, _("Record a result"), PLAINROOT_UI_COLOR_ON_SURFACE_V3,
                  error))
     return false;

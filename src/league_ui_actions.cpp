@@ -52,6 +52,12 @@ void LeagueUi::on_record_result(void* data, plainroot_ui_widget*) {
   static_cast<LeagueUi*>(data)->record_result();
 }
 
+void LeagueUi::on_round_page_changed(void* data, plainroot_ui_widget*,
+                                     std::uint32_t page_index,
+                                     std::uint32_t) {
+  static_cast<LeagueUi*>(data)->show_round_page(page_index);
+}
+
 void LeagueUi::save_league() {
   const char* text = nullptr;
   std::uint32_t text_length = 0;

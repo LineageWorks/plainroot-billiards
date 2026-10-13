@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-billiards 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-13 00:04+0300\n"
+"POT-Creation-Date: 2026-10-13 18:40+0300\n"
 "PO-Revision-Date: 2026-10-12 22:07+0300\n"
 "Last-Translator: PlainrootDE contributors\n"
 "Language-Team: German\n"
@@ -64,7 +64,7 @@ msgstr "Liga"
 msgid "Matches"
 msgstr "Spiele"
 
-#: src/league_ui.cpp:149 src/league_ui.cpp:150 src/league_ui_pages.cpp:116
+#: src/league_ui.cpp:149 src/league_ui.cpp:150 src/league_ui_pages.cpp:113
 msgid "Standings"
 msgstr "Tabelle"
 
@@ -126,59 +126,47 @@ msgid "Generate round-robin schedule"
 msgstr "Jeder-gegen-jeden-Spielplan erstellen"
 
 #: src/league_ui_pages.cpp:62 src/league_ui_pages.cpp:63
-#: src/league_ui_views.cpp:114
+#: src/league_ui_views.cpp:104
 msgid "Save at least two players to begin."
 msgstr "Speichern Sie mindestens zwei Spieler, um zu beginnen."
 
-#: src/league_ui_pages.cpp:65
-msgid "Round / match"
-msgstr "Runde / Match"
+#: src/league_ui_pages.cpp:70
+msgid "Previous"
+msgstr "Zurück"
 
-#: src/league_ui_pages.cpp:65
-msgid "Player A"
-msgstr "Spieler A"
+#: src/league_ui_pages.cpp:70 src/league_ui_pages.cpp:71
+msgid "Next"
+msgstr "Weiter"
 
-#: src/league_ui_pages.cpp:65 src/league_ui_pages.cpp:66
-msgid "Racks"
-msgstr "Partien"
+#: src/league_ui_pages.cpp:71 src/league_ui_pages.cpp:72
+msgid "Round navigation"
+msgstr "Rundennavigation"
 
-#: src/league_ui_pages.cpp:66 src/league_ui_views.cpp:148
-msgid "vs"
-msgstr "gegen"
-
-#: src/league_ui_pages.cpp:66
-msgid "Player B"
-msgstr "Spieler B"
-
-#: src/league_ui_pages.cpp:77
-msgid "Round schedule"
-msgstr "Rundenplan"
-
-#: src/league_ui_pages.cpp:81
+#: src/league_ui_pages.cpp:78
 msgid "Record a result"
 msgstr "Ergebnis eintragen"
 
-#: src/league_ui_pages.cpp:86 src/league_ui_pages.cpp:87
+#: src/league_ui_pages.cpp:83 src/league_ui_pages.cpp:84
 msgid "Save league setup to configure match length."
 msgstr "Speichern Sie die Liga, um die Matchlänge festzulegen."
 
-#: src/league_ui_pages.cpp:95
+#: src/league_ui_pages.cpp:92
 msgid "Match number"
 msgstr "Spielnummer"
 
-#: src/league_ui_pages.cpp:98
+#: src/league_ui_pages.cpp:95
 msgid "Player A racks"
 msgstr "Partien Spieler A"
 
-#: src/league_ui_pages.cpp:101
+#: src/league_ui_pages.cpp:98
 msgid "Player B racks"
 msgstr "Partien Spieler B"
 
-#: src/league_ui_pages.cpp:108 src/league_ui_pages.cpp:109
+#: src/league_ui_pages.cpp:105 src/league_ui_pages.cpp:106
 msgid "Save match score"
 msgstr "Spielergebnis speichern"
 
-#: src/league_ui_pages.cpp:119
+#: src/league_ui_pages.cpp:116
 msgid ""
 "Wins earn 3 points. Rankings use points, rack difference, racks won, and "
 "player name."
@@ -186,125 +174,127 @@ msgstr ""
 "Ein Sieg bringt 3 Punkte. Die Rangliste berücksichtigt Punkte, "
 "Partiedifferenz, gewonnene Partien und Spielernamen."
 
-#: src/league_ui_pages.cpp:124
+#: src/league_ui_pages.cpp:121
 msgid "Rank"
 msgstr "Rang"
 
-#: src/league_ui_pages.cpp:124
+#: src/league_ui_pages.cpp:121
 msgid "Player"
 msgstr "Spieler"
 
-#: src/league_ui_pages.cpp:124
+#: src/league_ui_pages.cpp:121
 msgid "Points"
 msgstr "Punkte"
 
-#: src/league_ui_pages.cpp:124
+#: src/league_ui_pages.cpp:121
 msgid "Wins"
 msgstr "Siege"
 
-#: src/league_ui_pages.cpp:124
+#: src/league_ui_pages.cpp:121
 msgid "Losses"
 msgstr "Niederlagen"
 
-#: src/league_ui_pages.cpp:125
+#: src/league_ui_pages.cpp:122
 msgid "Rack difference"
 msgstr "Rack-Differenz"
 
-#: src/league_ui_pages.cpp:137
+#: src/league_ui_pages.cpp:134
 msgid "League standings"
 msgstr "Ligatabelle"
 
-#: src/league_ui_actions.cpp:60
+#: src/league_ui_actions.cpp:66
 msgid "Could not read the player list."
 msgstr "Die Spielerliste konnte nicht gelesen werden."
 
-#: src/league_ui_actions.cpp:71
+#: src/league_ui_actions.cpp:77
 msgid "Player names must be 128 UTF-8 bytes or shorter."
 msgstr "Spielernamen dürfen höchstens 128 UTF-8-Bytes lang sein."
 
-#: src/league_ui_actions.cpp:75
+#: src/league_ui_actions.cpp:81
 msgid "Player names must be unique."
 msgstr "Spielernamen müssen eindeutig sein."
 
-#: src/league_ui_actions.cpp:81
+#: src/league_ui_actions.cpp:87
 msgid "Add at least two players before saving the roster."
 msgstr ""
 "Fügen Sie mindestens zwei Spieler hinzu, bevor Sie den Kader speichern."
 
-#: src/league_ui_actions.cpp:90 src/league_ui_actions.cpp:97
+#: src/league_ui_actions.cpp:96 src/league_ui_actions.cpp:103
 msgid "Choose an odd rack count from 1 to 99."
 msgstr "Wählen Sie eine ungerade Anzahl von 1 bis 99 Partien."
 
-#: src/league_ui_actions.cpp:106
+#: src/league_ui_actions.cpp:112
 msgid "League saved. The previous schedule and results were cleared."
 msgstr ""
 "Liga gespeichert. Der vorherige Spielplan und alle Ergebnisse wurden "
 "gelöscht."
 
-#: src/league_ui_actions.cpp:111
+#: src/league_ui_actions.cpp:117
 msgid "Save the league setup before generating a schedule."
 msgstr "Speichern Sie die Liga, bevor Sie einen Spielplan erstellen."
 
-#: src/league_ui_actions.cpp:117
+#: src/league_ui_actions.cpp:123
 msgid "Save at least two players first."
 msgstr "Speichern Sie zuerst mindestens zwei Spieler."
 
-#: src/league_ui_actions.cpp:123
+#: src/league_ui_actions.cpp:129
 msgid "Round-robin schedule generated."
 msgstr "Der Jeder-gegen-jeden-Spielplan wurde erstellt."
 
-#: src/league_ui_actions.cpp:136
+#: src/league_ui_actions.cpp:142
 msgid "Could not read the score fields."
 msgstr "Die Ergebnisfelder konnten nicht gelesen werden."
 
-#: src/league_ui_actions.cpp:144
+#: src/league_ui_actions.cpp:150
 msgid "No scheduled match has that number."
 msgstr "Es gibt kein angesetztes Spiel mit dieser Nummer."
 
-#: src/league_ui_actions.cpp:147
+#: src/league_ui_actions.cpp:153
 msgid "This score does not complete the saved best-of format."
 msgstr ""
 "Dieses Ergebnis entscheidet das Match nicht im gespeicherten Best-of-Format."
 
-#: src/league_ui_actions.cpp:153
+#: src/league_ui_actions.cpp:159
 msgid "Match score saved."
 msgstr "Spielergebnis gespeichert."
 
-#: src/league_ui_actions.cpp:162
+#: src/league_ui_actions.cpp:168
 #, c-format
 msgid "Storage error: %s"
 msgstr "Speicherfehler: %s"
 
-#: src/league_ui_views.cpp:72
+#: src/league_ui_views.cpp:62
 #, c-format
 msgid "Maximum racks: %u; racks needed to win: %u."
 msgstr "Maximale Partienzahl: %u; zum Sieg erforderlich: %u."
 
-#: src/league_ui_views.cpp:78 src/league_ui_views.cpp:108
+#: src/league_ui_views.cpp:68 src/league_ui_views.cpp:98
 msgid "Unable to refresh league standings."
 msgstr "Die Ligatabelle kann nicht aktualisiert werden."
 
-#: src/league_ui_views.cpp:118
+#: src/league_ui_views.cpp:108
 msgid "Generate a schedule to see the match list."
 msgstr "Erstellen Sie einen Spielplan, um die Begegnungen anzuzeigen."
 
-#: src/league_ui_views.cpp:126 src/league_ui_views.cpp:184
+#: src/league_ui_views.cpp:118 src/league_ui_views.cpp:125
+#: src/league_ui_views.cpp:133 src/league_ui_views.cpp:167
+#: src/league_ui_views.cpp:187 src/league_ui_views.cpp:195
+#: src/league_ui_views.cpp:220
 msgid "Unable to refresh match rounds."
 msgstr "Der Spielplan kann nicht aktualisiert werden."
 
-#: src/league_ui_views.cpp:142
-#, c-format
-msgid "Round %zu · #%zu"
-msgstr "Runde %zu · Nr. %zu"
-
-#: src/league_ui_views.cpp:160
+#: src/league_ui_views.cpp:183
 #, c-format
 msgid "Round %zu"
 msgstr "Runde %zu"
 
-#: src/league_ui_views.cpp:163
+#: src/league_ui_views.cpp:217
 msgid "Bye"
 msgstr "Spielfrei"
+
+#: src/league_ui_views.cpp:217
+msgid "vs"
+msgstr "gegen"
 
 #: src/store.cpp:35
 msgid "open database"
@@ -365,6 +355,25 @@ msgstr "Aktualisieren des Ergebnisses vorbereiten"
 #: src/store.cpp:290
 msgid "save result"
 msgstr "Ergebnis speichern"
+
+#~ msgid "Round / match"
+#~ msgstr "Runde / Match"
+
+#~ msgid "Player A"
+#~ msgstr "Spieler A"
+
+#~ msgid "Racks"
+#~ msgstr "Partien"
+
+#~ msgid "Player B"
+#~ msgstr "Spieler B"
+
+#~ msgid "Round schedule"
+#~ msgstr "Rundenplan"
+
+#, c-format
+#~ msgid "Round %zu · #%zu"
+#~ msgstr "Runde %zu · Nr. %zu"
 
 #~ msgid "The schedule will appear here"
 #~ msgstr "Der Spielplan erscheint hier"

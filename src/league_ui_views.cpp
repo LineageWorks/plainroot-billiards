@@ -2,11 +2,9 @@
 
 #include <plainroot/i18n/i18n.h>
 
-#include <algorithm>
 #include <cstdio>
 #include <limits>
 #include <string>
-#include <unordered_set>
 #include <vector>
 
 namespace plainroot::billiards {
@@ -24,15 +22,6 @@ std::string format_round(const char* translated_format, std::size_t round) {
   if (size < 0) return translated_format;
   std::vector<char> buffer(static_cast<std::size_t>(size) + 1);
   std::snprintf(buffer.data(), buffer.size(), translated_format, round);
-  return {buffer.data(), static_cast<std::size_t>(size)};
-}
-
-std::string format_round_match(const char* translated_format,
-                               std::size_t round, std::size_t number) {
-  const int size = std::snprintf(nullptr, 0, translated_format, round, number);
-  if (size < 0) return translated_format;
-  std::vector<char> buffer(static_cast<std::size_t>(size) + 1);
-  std::snprintf(buffer.data(), buffer.size(), translated_format, round, number);
   return {buffer.data(), static_cast<std::size_t>(size)};
 }
 
@@ -122,68 +111,116 @@ void LeagueUi::refresh_rounds(const std::vector<Player>& players,
     (void)plainroot_ui_widget_set_text_v1(rounds_status_, "", 0);
   }
 
-  if (matches.size() > std::numeric_limits<std::uint32_t>::max()) {
+  matches_source_.reset(players, matches, racks_per_match_);
+  if (matches_source_.page_count() >
+      std::numeric_limits<std::uint32_t>::max()) {
+    set_status(_("Unable to refresh match rounds."));
+    return;
+  }
+  if (plainroot_ui_pagination_set_page_count_v1(
+          rounds_pagination_,
+          static_cast<std::uint32_t>(matches_source_.page_count())) !=
+      PLAINROOT_UI_RESULT_OK) {
+    set_status(_("Unable to refresh match rounds."));
+    return;
+  }
+  std::uint32_t page_index = 0;
+  std::uint32_t page_count = 0;
+  if (plainroot_ui_pagination_get_page_v1(rounds_pagination_, &page_index,
+                                          &page_count) !=
+          PLAINROOT_UI_RESULT_OK ||
+      page_count != matches_source_.page_count()) {
+    set_status(_("Unable to refresh match rounds."));
+    return;
+  }
+  show_round_page(page_index);
+}
+
+bool LeagueUi::ensure_match_row(std::size_t index) {
+  if (index < match_rows_.size()) return true;
+  MatchRowWidgets row;
+  auto* layout = plainroot_ui_box_create_v1(
+      context_, PLAINROOT_UI_AXIS_HORIZONTAL, 8.0F, 0.0F);
+  row.number = plainroot_ui_label_create_v1(
+      context_, "", 0, PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, 0.0F);
+  row.player_a = plainroot_ui_label_create_v1(
+      context_, "", 0, PLAINROOT_UI_COLOR_ON_SURFACE_V3, 1.0F);
+  row.score_a = plainroot_ui_label_create_v1(
+      context_, "", 0, PLAINROOT_UI_COLOR_PRIMARY_V3, 0.0F);
+  row.versus = plainroot_ui_label_create_v1(
+      context_, "", 0, PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, 0.0F);
+  row.score_b = plainroot_ui_label_create_v1(
+      context_, "", 0, PLAINROOT_UI_COLOR_PRIMARY_V3, 0.0F);
+  row.player_b = plainroot_ui_label_create_v1(
+      context_, "", 0, PLAINROOT_UI_COLOR_ON_SURFACE_V3, 1.0F);
+  std::string error;
+  if (layout == nullptr || row.number == nullptr || row.player_a == nullptr ||
+      row.score_a == nullptr || row.versus == nullptr ||
+      row.score_b == nullptr || row.player_b == nullptr ||
+      !append(rounds_list_, layout, &error) ||
+      !append(layout, row.number, &error) ||
+      !append(layout, row.player_a, &error) ||
+      !append(layout, row.score_a, &error) ||
+      !append(layout, row.versus, &error) ||
+      !append(layout, row.score_b, &error) ||
+      !append(layout, row.player_b, &error)) {
+    set_status(error.empty() ? _("Unable to refresh match rounds.") : error);
+    return false;
+  }
+  match_rows_.push_back(row);
+  return true;
+}
+
+void LeagueUi::show_round_page(std::uint32_t page_index) {
+  const auto set_text = [this](plainroot_ui_widget* widget,
+                               const std::string& text) {
+    return plainroot_ui_widget_set_text_v1(
+               widget, text.c_str(), static_cast<std::uint32_t>(text.size())) ==
+           PLAINROOT_UI_RESULT_OK;
+  };
+  const bool has_page = page_index < matches_source_.page_count();
+  const auto title = has_page
+                         ? format_round(_F("Round %zu"),
+                                        matches_source_.round_number(page_index))
+                         : std::string();
+  if (!set_text(rounds_title_, title)) {
     set_status(_("Unable to refresh match rounds."));
     return;
   }
 
-  constexpr std::uint32_t column_count = 6;
-  std::vector<std::string> values;
-  values.reserve((matches.size() + players.size()) * column_count);
-  std::size_t first = 0;
-  while (first < matches.size()) {
-    const auto round = matches[first].round;
-    std::unordered_set<std::int64_t> playing;
-    std::size_t end = first;
-    while (end < matches.size() && matches[end].round == round) {
-      const auto& match = matches[end];
-      playing.insert(match.player_a_id);
-      playing.insert(match.player_b_id);
-      const bool has_result =
-          match_has_valid_result(match, racks_per_match_);
-      values.push_back(format_round_match(_F("Round %zu · #%zu"), round,
-                                          match.number));
-      values.push_back(match.player_a);
-      values.push_back(has_result ? std::to_string(*match.score_a) : "—");
-      values.push_back(_("vs"));
-      values.push_back(has_result ? std::to_string(*match.score_b) : "—");
-      values.push_back(match.player_b);
-      ++end;
+  for (const auto& row : match_rows_) {
+    if (!set_text(row.number, "") || !set_text(row.player_a, "") ||
+        !set_text(row.score_a, "") || !set_text(row.versus, "") ||
+        !set_text(row.score_b, "") || !set_text(row.player_b, "")) {
+      set_status(_("Unable to refresh match rounds."));
+      return;
     }
-    if (players.size() % 2 != 0) {
-      const auto bye = std::find_if(
-          players.begin(), players.end(),
-          [&](const Player& player) { return !playing.contains(player.id); });
-      if (bye != players.end()) {
-        values.push_back(format_round(_F("Round %zu"), round));
-        values.push_back(bye->name);
-        values.emplace_back();
-        values.push_back(_("Bye"));
-        values.emplace_back();
-        values.emplace_back();
-      }
-    }
-    first = end;
   }
 
-  const auto row_count = values.size() / column_count;
-  if (row_count > std::numeric_limits<std::uint32_t>::max()) {
-    set_status(_("Unable to refresh match rounds."));
-    return;
+  if (!has_page) return;
+  auto iterator = matches_source_.iterator(page_index);
+  const MatchDataItem* item = nullptr;
+  std::size_t index = 0;
+  while (iterator.next(&item)) {
+    if (!ensure_match_row(index)) return;
+    const auto& row = match_rows_[index++];
+    const std::string number = item->bye
+                                   ? std::string()
+                                   : "#" + std::to_string(item->number);
+    const std::string score_a =
+        item->score_a.has_value() ? std::to_string(*item->score_a) : "—";
+    const std::string score_b =
+        item->score_b.has_value() ? std::to_string(*item->score_b) : "—";
+    if (!set_text(row.number, number) ||
+        !set_text(row.player_a, item->player_a) ||
+        !set_text(row.score_a, item->bye ? "" : score_a) ||
+        !set_text(row.versus, item->bye ? _("Bye") : _("vs")) ||
+        !set_text(row.score_b, item->bye ? "" : score_b) ||
+        !set_text(row.player_b, item->player_b)) {
+      set_status(_("Unable to refresh match rounds."));
+      return;
+    }
   }
-  std::vector<plainroot_ui_table_cell_v1> cells;
-  cells.reserve(values.size());
-  for (const auto& value : values) {
-    plainroot_ui_table_cell_v1 cell{};
-    cell.struct_size = sizeof(cell);
-    cell.utf8 = value.data();
-    cell.utf8_length = static_cast<std::uint32_t>(value.size());
-    cells.push_back(cell);
-  }
-  if (plainroot_ui_table_set_rows_v1(
-          rounds_table_, cells.data(), static_cast<std::uint32_t>(row_count),
-          column_count) != PLAINROOT_UI_RESULT_OK)
-    set_status(_("Unable to refresh match rounds."));
 }
 
 }  // namespace plainroot::billiards

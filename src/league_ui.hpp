@@ -1,5 +1,6 @@
 #pragma once
 
+#include "match_data_source.hpp"
 #include "store.hpp"
 
 #include <plainroot/ui/widgets.h>
@@ -39,6 +40,8 @@ class LeagueUi final {
   void refresh_views();
   void refresh_rounds(const std::vector<Player>& players,
                       const std::vector<Match>& matches);
+  bool ensure_match_row(std::size_t index);
+  void show_round_page(std::uint32_t page_index);
   void set_status(const std::string& message);
   void set_storage_error(const std::string& detail);
 
@@ -46,6 +49,19 @@ class LeagueUi final {
   static void on_setup_changed(void* data, plainroot_ui_widget* widget);
   static void on_generate_schedule(void* data, plainroot_ui_widget* button);
   static void on_record_result(void* data, plainroot_ui_widget* button);
+  static void on_round_page_changed(void* data,
+                                    plainroot_ui_widget* pagination,
+                                    std::uint32_t page_index,
+                                    std::uint32_t page_count);
+
+  struct MatchRowWidgets {
+    plainroot_ui_widget* number = nullptr;
+    plainroot_ui_widget* player_a = nullptr;
+    plainroot_ui_widget* score_a = nullptr;
+    plainroot_ui_widget* versus = nullptr;
+    plainroot_ui_widget* score_b = nullptr;
+    plainroot_ui_widget* player_b = nullptr;
+  };
 
   Store* store_ = nullptr;
   plainroot_ui_context* context_ = nullptr;
@@ -54,7 +70,10 @@ class LeagueUi final {
   plainroot_ui_widget* roster_ = nullptr;
   plainroot_ui_widget* racks_per_match_selector_ = nullptr;
   plainroot_ui_widget* rounds_status_ = nullptr;
-  plainroot_ui_widget* rounds_table_ = nullptr;
+  plainroot_ui_widget* rounds_title_ = nullptr;
+  plainroot_ui_widget* rounds_list_ = nullptr;
+  plainroot_ui_widget* rounds_pagination_ = nullptr;
+  std::vector<MatchRowWidgets> match_rows_;
   plainroot_ui_widget* match_format_ = nullptr;
   plainroot_ui_widget* standings_table_ = nullptr;
   plainroot_ui_widget* match_number_ = nullptr;
@@ -62,6 +81,7 @@ class LeagueUi final {
   plainroot_ui_widget* score_b_ = nullptr;
   plainroot_ui_widget* status_ = nullptr;
   std::uint32_t racks_per_match_ = 1;
+  DataSource matches_source_;
   bool setup_dirty_ = false;
 };
 
