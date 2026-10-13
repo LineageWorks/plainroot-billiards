@@ -1,13 +1,13 @@
 #pragma once
 
-#include "match_data_source.hpp"
-#include "store.hpp"
-
 #include <plainroot/ui/widgets.h>
 
 #include <cstdint>
 #include <string>
 #include <vector>
+
+#include "match_data_source.hpp"
+#include "store.hpp"
 
 namespace plainroot::billiards {
 
@@ -37,6 +37,7 @@ class LeagueUi final {
   void save_league();
   void generate_schedule();
   void record_result();
+  void add_rack(plainroot_ui_widget* button);
   void refresh_views();
   void refresh_rounds(const std::vector<Player>& players,
                       const std::vector<Match>& matches);
@@ -49,18 +50,21 @@ class LeagueUi final {
   static void on_setup_changed(void* data, plainroot_ui_widget* widget);
   static void on_generate_schedule(void* data, plainroot_ui_widget* button);
   static void on_record_result(void* data, plainroot_ui_widget* button);
-  static void on_round_page_changed(void* data,
-                                    plainroot_ui_widget* pagination,
+  static void on_add_rack(void* data, plainroot_ui_widget* button);
+  static void on_round_page_changed(void* data, plainroot_ui_widget* pagination,
                                     std::uint32_t page_index,
                                     std::uint32_t page_count);
 
   struct MatchRowWidgets {
     plainroot_ui_widget* number = nullptr;
     plainroot_ui_widget* player_a = nullptr;
+    plainroot_ui_widget* add_rack_a = nullptr;
     plainroot_ui_widget* score_a = nullptr;
     plainroot_ui_widget* versus = nullptr;
     plainroot_ui_widget* score_b = nullptr;
+    plainroot_ui_widget* add_rack_b = nullptr;
     plainroot_ui_widget* player_b = nullptr;
+    std::size_t match_number = 0;
   };
 
   Store* store_ = nullptr;

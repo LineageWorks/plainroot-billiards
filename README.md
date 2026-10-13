@@ -5,7 +5,7 @@ round-robin league with any roster size.
 
 ## Current features
 
-- Set up and save a roster with one player name per line, and choose an odd
+- Set up and save a roster with one player name per line, and choose a
   best-of rack count from 1 to 99. Saving the league setup resets its schedule
   and results.
 - Generate a single round-robin schedule. Odd-sized leagues include one bye
@@ -13,10 +13,12 @@ round-robin league with any roster size.
 - Switch between the League, Matches, and Standings views.
 - Review ranked results in a scrollable table with points, wins, draws, losses,
   and rack difference.
+- Award a rack to either player directly from a round row. Scores save as racks
+  are awarded, and both plus buttons disappear when the match is complete.
 - Record rack scores and revisit results later. A decisive score must reach the
-  configured best-of target; an equal score up to half of the configured rack
-  count is recorded as a draw. Incomplete and legacy scores remain pending and
-  do not affect standings.
+  configured best-of target. Odd rack counts end with a winner; even counts can
+  draw only when all configured racks are played. Incomplete scores do not
+  affect standings.
 - Standings award 3 points for a win, 1 for a draw, and 0 for a loss. Rankings
   then use points, rack difference, racks scored, and player name.
 - Store the roster, match format, schedule, and results locally in SQLite.

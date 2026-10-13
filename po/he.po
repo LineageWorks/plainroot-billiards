@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-billiards 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-13 19:00+0300\n"
+"POT-Creation-Date: 2026-10-13 19:25+0300\n"
 "PO-Revision-Date: 2026-10-12 22:07+0300\n"
 "Last-Translator: PlainrootDE contributors\n"
 "Language-Team: Hebrew\n"
@@ -61,7 +61,7 @@ msgstr "ליגה"
 msgid "Matches"
 msgstr "משחקים"
 
-#: src/league_ui.cpp:149 src/league_ui.cpp:150 src/league_ui_pages.cpp:116
+#: src/league_ui.cpp:149 src/league_ui.cpp:150 src/league_ui_pages.cpp:118
 msgid "Standings"
 msgstr "דירוג"
 
@@ -102,8 +102,8 @@ msgid "One player per line"
 msgstr "שחקן אחד בכל שורה"
 
 #: src/league_ui_pages.cpp:37
-msgid "Racks per match (best of). Choose an odd number from 1 to 99."
-msgstr "משחקונים למשחק (הטוב מ־). יש לבחור מספר אי־זוגי בין 1 ל־99."
+msgid "Racks per match (best of). Choose a count from 1 to 99."
+msgstr "מספר המשחקונים במשחק (הטוב מ־). יש לבחור מספר בין 1 ל־99."
 
 #: src/league_ui_pages.cpp:42
 msgid "Racks per match"
@@ -122,7 +122,7 @@ msgid "Generate round-robin schedule"
 msgstr "יצירת לוח משחקים בשיטת סיבוב יחיד"
 
 #: src/league_ui_pages.cpp:62 src/league_ui_pages.cpp:63
-#: src/league_ui_views.cpp:104
+#: src/league_ui_views.cpp:118
 msgid "Save at least two players to begin."
 msgstr "יש לשמור לפחות שני שחקנים כדי להתחיל."
 
@@ -146,27 +146,29 @@ msgstr "רישום תוצאה"
 msgid "Save league setup to configure match length."
 msgstr "שמרו את הגדרות הליגה כדי לקבוע את אורך המשחק."
 
-#: src/league_ui_pages.cpp:87
-msgid "An equal score within the match limit is a draw."
-msgstr "תוצאה שווה במסגרת מגבלת המשחק נחשבת לתיקו."
+#: src/league_ui_pages.cpp:88
+msgid ""
+"Odd rack counts produce a winner. Even counts draw only when all racks are "
+"played and the score is tied."
+msgstr "במספר אי־זוגי של משחקונים נקבע מנצח. במספר זוגי ייתכן תיקו רק לאחר שכל המשחקונים שוחקו והתוצאה שווה."
 
-#: src/league_ui_pages.cpp:95
+#: src/league_ui_pages.cpp:97
 msgid "Match number"
 msgstr "מספר משחק"
 
-#: src/league_ui_pages.cpp:98
+#: src/league_ui_pages.cpp:100
 msgid "Player A racks"
 msgstr "משחקונים לשחקן א׳"
 
-#: src/league_ui_pages.cpp:101
+#: src/league_ui_pages.cpp:103
 msgid "Player B racks"
 msgstr "משחקונים לשחקן ב׳"
 
-#: src/league_ui_pages.cpp:108 src/league_ui_pages.cpp:109
+#: src/league_ui_pages.cpp:110 src/league_ui_pages.cpp:111
 msgid "Save match score"
 msgstr "שמירת תוצאת המשחק"
 
-#: src/league_ui_pages.cpp:119
+#: src/league_ui_pages.cpp:121
 msgid ""
 "Wins earn 3 points, draws earn 1, and losses earn 0. Rankings use points, "
 "rack difference, racks won, and player name."
@@ -174,187 +176,239 @@ msgstr ""
 "ניצחון מזכה ב־3 נקודות, תיקו בנקודה אחת והפסד ב־0 נקודות. הדירוג נקבע לפי "
 "נקודות, הפרש המשחקונים, מספר המשחקונים שנוצחו ושם השחקן."
 
-#: src/league_ui_pages.cpp:125
+#: src/league_ui_pages.cpp:127
 msgid "Rank"
 msgstr "דירוג"
 
-#: src/league_ui_pages.cpp:125
+#: src/league_ui_pages.cpp:127
 msgid "Player"
 msgstr "שחקן"
 
-#: src/league_ui_pages.cpp:125
+#: src/league_ui_pages.cpp:127
 msgid "Points"
 msgstr "נקודות"
 
-#: src/league_ui_pages.cpp:125
+#: src/league_ui_pages.cpp:127
 msgid "Wins"
 msgstr "ניצחונות"
 
-#: src/league_ui_pages.cpp:125
+#: src/league_ui_pages.cpp:127
 msgid "Draws"
 msgstr "תיקו"
 
-#: src/league_ui_pages.cpp:126
+#: src/league_ui_pages.cpp:128
 msgid "Losses"
 msgstr "הפסדים"
 
-#: src/league_ui_pages.cpp:126
+#: src/league_ui_pages.cpp:128
 msgid "Rack difference"
 msgstr "הפרש משחקונים"
 
-#: src/league_ui_pages.cpp:138
+#: src/league_ui_pages.cpp:140
 msgid "League standings"
 msgstr "טבלת הליגה"
 
-#: src/league_ui_actions.cpp:66
+#: src/league_ui_actions.cpp:70
 msgid "Could not read the player list."
 msgstr "לא ניתן לקרוא את רשימת השחקנים."
 
-#: src/league_ui_actions.cpp:77
+#: src/league_ui_actions.cpp:81
 msgid "Player names must be 128 UTF-8 bytes or shorter."
 msgstr "שמות השחקנים צריכים להיות באורך של עד 128 בתים בקידוד UTF-8."
 
-#: src/league_ui_actions.cpp:81
+#: src/league_ui_actions.cpp:85
 msgid "Player names must be unique."
 msgstr "שמות השחקנים חייבים להיות ייחודיים."
 
-#: src/league_ui_actions.cpp:87
+#: src/league_ui_actions.cpp:91
 msgid "Add at least two players before saving the roster."
 msgstr "יש להוסיף לפחות שני שחקנים לפני שמירת הסגל."
 
-#: src/league_ui_actions.cpp:96 src/league_ui_actions.cpp:103
-msgid "Choose an odd rack count from 1 to 99."
-msgstr "יש לבחור מספר אי־זוגי של משחקונים בין 1 ל־99."
+#: src/league_ui_actions.cpp:100 src/league_ui_actions.cpp:107
+msgid "Choose a rack count from 1 to 99."
+msgstr "יש לבחור מספר משחקונים בין 1 ל־99."
 
-#: src/league_ui_actions.cpp:112
+#: src/league_ui_actions.cpp:116
 msgid "League saved. The previous schedule and results were cleared."
 msgstr "הגדרות הליגה נשמרו. לוח המשחקים והתוצאות הקודמים נמחקו."
 
-#: src/league_ui_actions.cpp:117
+#: src/league_ui_actions.cpp:121
 msgid "Save the league setup before generating a schedule."
 msgstr "יש לשמור את הגדרות הליגה לפני יצירת לוח משחקים."
 
-#: src/league_ui_actions.cpp:123
+#: src/league_ui_actions.cpp:127
 msgid "Save at least two players first."
 msgstr "יש לשמור תחילה לפחות שני שחקנים."
 
-#: src/league_ui_actions.cpp:129
+#: src/league_ui_actions.cpp:133
 msgid "Round-robin schedule generated."
 msgstr "לוח המשחקים בשיטת סיבוב יחיד נוצר."
 
-#: src/league_ui_actions.cpp:142
+#: src/league_ui_actions.cpp:146
 msgid "Could not read the score fields."
 msgstr "לא ניתן לקרוא את שדות התוצאה."
 
-#: src/league_ui_actions.cpp:150
+#: src/league_ui_actions.cpp:154 src/league_ui_actions.cpp:175
 msgid "No scheduled match has that number."
 msgstr "לא נמצא משחק מתוכנן במספר זה."
 
-#: src/league_ui_actions.cpp:153
+#: src/league_ui_actions.cpp:157
 msgid "This score does not complete the saved best-of format."
 msgstr "תוצאה זו אינה מכריעה את המשחק לפי שיטת הטוב מ־שנשמרה."
 
-#: src/league_ui_actions.cpp:159
+#: src/league_ui_actions.cpp:163
 msgid "Match score saved."
 msgstr "תוצאת המשחק נשמרה."
 
-#: src/league_ui_actions.cpp:168
+#: src/league_ui_actions.cpp:173
+msgid "This match has already ended."
+msgstr "המשחק הזה כבר הסתיים."
+
+#: src/league_ui_actions.cpp:182
+msgid "Rack added to the match."
+msgstr "נוסף משחקון למשחק."
+
+#: src/league_ui_actions.cpp:193
 #, c-format
 msgid "Storage error: %s"
 msgstr "שגיאת אחסון: %s"
 
-#: src/league_ui_views.cpp:61
+#: src/league_ui_views.cpp:75
 #, c-format
 msgid "Maximum racks: %u; racks needed to win: %u."
 msgstr "מספר המשחקונים המרבי: %u; לניצחון נדרשים %u."
 
-#: src/league_ui_views.cpp:67 src/league_ui_views.cpp:98
+#: src/league_ui_views.cpp:81 src/league_ui_views.cpp:112
 msgid "Unable to refresh league standings."
 msgstr "לא ניתן לעדכן את טבלת הליגה."
 
-#: src/league_ui_views.cpp:108
+#: src/league_ui_views.cpp:122
 msgid "Generate a schedule to see the match list."
 msgstr "יש ליצור לוח משחקים כדי לראות את רשימת המשחקים."
 
-#: src/league_ui_views.cpp:118 src/league_ui_views.cpp:125
-#: src/league_ui_views.cpp:134 src/league_ui_views.cpp:182
-#: src/league_ui_views.cpp:202 src/league_ui_views.cpp:210
-#: src/league_ui_views.cpp:235
+#: src/league_ui_views.cpp:132 src/league_ui_views.cpp:139
+#: src/league_ui_views.cpp:148 src/league_ui_views.cpp:204
+#: src/league_ui_views.cpp:226 src/league_ui_views.cpp:236
+#: src/league_ui_views.cpp:265
 msgid "Unable to refresh match rounds."
 msgstr "לא ניתן לעדכן את סיבובי המשחקים."
 
-#: src/league_ui_views.cpp:198
+#: src/league_ui_views.cpp:222
 #, c-format
 msgid "Round %zu"
 msgstr "סיבוב %zu"
 
-#: src/league_ui_views.cpp:232
+#: src/league_ui_views.cpp:260
 msgid "Bye"
 msgstr "חופשי"
 
-#: src/league_ui_views.cpp:232
+#: src/league_ui_views.cpp:260
 msgid "vs"
 msgstr "נגד"
 
-#: src/store.cpp:35
+#: src/store.cpp:36
 msgid "open database"
 msgstr "פתיחת מסד הנתונים"
 
-#: src/store.cpp:77
+#: src/store.cpp:69
+msgid "prepare match schema check"
+msgstr "הכנת בדיקת סכמת המשחקים"
+
+#: src/store.cpp:80
+msgid "read match schema"
+msgstr "קריאת סכמת המשחקים"
+
+#: src/store.cpp:91 src/store.cpp:180
 msgid "prepare league settings"
 msgstr "הכנת הגדרות הליגה"
 
-#: src/store.cpp:81 src/store.cpp:86
+#: src/store.cpp:101 src/store.cpp:184 src/store.cpp:189
 msgid "read league settings"
 msgstr "קריאת הגדרות הליגה"
 
-#: src/store.cpp:107
+#: src/store.cpp:147
+msgid "prepare match state migration"
+msgstr "הכנת העברת מצבי המשחקים"
+
+#: src/store.cpp:154
+msgid "migrate match states"
+msgstr "העברת מצבי המשחקים"
+
+#: src/store.cpp:210
 msgid "prepare player list"
 msgstr "הכנת רשימת השחקנים"
 
-#: src/store.cpp:119
+#: src/store.cpp:222
 msgid "read player list"
 msgstr "קריאת רשימת השחקנים"
 
-#: src/store.cpp:137
+#: src/store.cpp:240
 msgid "prepare match list"
 msgstr "הכנת רשימת המשחקים"
 
-#: src/store.cpp:163
+#: src/store.cpp:267
 msgid "read match list"
 msgstr "קריאת רשימת המשחקים"
 
-#: src/store.cpp:184
+#: src/store.cpp:288
 msgid "prepare league settings update"
 msgstr "הכנת עדכון הגדרות הליגה"
 
-#: src/store.cpp:191
+#: src/store.cpp:295
 msgid "save league settings"
 msgstr "שמירת הגדרות הליגה"
 
-#: src/store.cpp:198
+#: src/store.cpp:302
 msgid "prepare player save"
 msgstr "הכנת שמירת השחקנים"
 
-#: src/store.cpp:207
+#: src/store.cpp:311
 msgid "save player"
 msgstr "שמירת השחקן"
 
-#: src/store.cpp:235
+#: src/store.cpp:339
 msgid "prepare schedule generation"
 msgstr "הכנת יצירת לוח המשחקים"
 
-#: src/store.cpp:246
+#: src/store.cpp:350
 msgid "write schedule"
 msgstr "שמירת לוח המשחקים"
 
-#: src/store.cpp:282
+#: src/store.cpp:386
 msgid "prepare result update"
 msgstr "הכנת עדכון התוצאה"
 
-#: src/store.cpp:290
+#: src/store.cpp:394
 msgid "save result"
 msgstr "שמירת התוצאה"
+
+#: src/store.cpp:434 src/store.cpp:481
+msgid "prepare match rack update"
+msgstr "הכנת עדכון תוצאת המשחקון"
+
+#: src/store.cpp:445
+msgid "read match rack score"
+msgstr "קריאת תוצאת המשחקון"
+
+#: src/store.cpp:490
+msgid "save match rack"
+msgstr "שמירת תוצאת המשחקון"
+
+#~ msgid ""
+#~ "Odd rack counts end with a winner. Even counts can draw after all racks "
+#~ "are played."
+#~ msgstr ""
+#~ "מספר אי־זוגי של משחקונים מסתיים תמיד במנצח. במספר זוגי ייתכן תיקו רק לאחר "
+#~ "ששוחקו כל המשחקונים."
+
+#~ msgid "Racks per match (best of). Choose an odd number from 1 to 99."
+#~ msgstr "משחקונים למשחק (הטוב מ־). יש לבחור מספר אי־זוגי בין 1 ל־99."
+
+#~ msgid "An equal score within the match limit is a draw."
+#~ msgstr "תוצאה שווה במסגרת מגבלת המשחק נחשבת לתיקו."
+
+#~ msgid "Choose an odd rack count from 1 to 99."
+#~ msgstr "יש לבחור מספר אי־זוגי של משחקונים בין 1 ל־99."
 
 #~ msgid ""
 #~ "Wins earn 3 points. Rankings use points, rack difference, racks won, and "

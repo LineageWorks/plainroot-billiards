@@ -1,11 +1,12 @@
-#include "league_ui.hpp"
-
 #include <plainroot/i18n/i18n.h>
+#include <plainroot/ui/style.h>
 
 #include <cstdio>
 #include <limits>
 #include <string>
 #include <vector>
+
+#include "league_ui.hpp"
 
 namespace plainroot::billiards {
 namespace {
@@ -35,6 +36,18 @@ std::string format_match_rules(const char* translated_format,
   std::snprintf(buffer.data(), buffer.size(), translated_format,
                 racks_per_match, target);
   return {buffer.data(), static_cast<std::size_t>(size)};
+}
+
+bool set_rack_button(plainroot_ui_widget* button, bool active) {
+  const char* text = active ? "+" : "";
+  const auto style = active ? PLAINROOT_UI_BUTTON_STYLE_OUTLINED
+                            : PLAINROOT_UI_BUTTON_STYLE_FLAT;
+  return plainroot_ui_widget_set_text_v1(button, text, length(text)) ==
+             PLAINROOT_UI_RESULT_OK &&
+         plainroot_ui_widget_set_enabled_v1(button, active ? 1 : 0) ==
+             PLAINROOT_UI_RESULT_OK &&
+         plainroot_ui_button_set_style_v1(button, style) ==
+             PLAINROOT_UI_RESULT_OK;
 }
 
 }  // namespace
@@ -79,8 +92,7 @@ void LeagueUi::refresh_views() {
     values.push_back(std::to_string(standing.wins));
     values.push_back(std::to_string(standing.draws));
     values.push_back(std::to_string(standing.losses));
-    values.push_back((difference > 0 ? "+" : "") +
-                     std::to_string(difference));
+    values.push_back((difference > 0 ? "+" : "") + std::to_string(difference));
   }
   std::vector<plainroot_ui_table_cell_v1> cells;
   cells.reserve(values.size());
@@ -93,8 +105,8 @@ void LeagueUi::refresh_views() {
   }
   if (plainroot_ui_table_set_rows_v1(
           standings_table_, cells.data(),
-          static_cast<std::uint32_t>(standings.size()), column_count) !=
-          PLAINROOT_UI_RESULT_OK)
+          static_cast<std::uint32_t>(standings.size()),
+          column_count) != PLAINROOT_UI_RESULT_OK)
     set_status(_("Unable to refresh league standings."));
 }
 
@@ -112,7 +124,7 @@ void LeagueUi::refresh_rounds(const std::vector<Player>& players,
     (void)plainroot_ui_widget_set_text_v1(rounds_status_, "", 0);
   }
 
-  matches_source_.reset(players, matches, racks_per_match_);
+  matches_source_.reset(players, matches);
   if (matches_source_.page_count() >
       std::numeric_limits<std::uint32_t>::max()) {
     set_status(_("Unable to refresh match rounds."));
@@ -140,8 +152,7 @@ void LeagueUi::refresh_rounds(const std::vector<Player>& players,
 bool LeagueUi::ensure_match_row(std::size_t index) {
   if (index < match_rows_.size()) return true;
   MatchRowWidgets row;
-  auto* layout =
-      plainroot_ui_grid_create_v1(context_, 3, 8.0F, 0.0F, 0.0F);
+  auto* layout = plainroot_ui_grid_create_v1(context_, 3, 8.0F, 0.0F, 0.0F);
   auto* player_a_group = plainroot_ui_box_create_v1(
       context_, PLAINROOT_UI_AXIS_HORIZONTAL, 8.0F, 0.0F);
   auto* score_alignment = plainroot_ui_alignment_create_v1(
@@ -154,20 +165,25 @@ bool LeagueUi::ensure_match_row(std::size_t index) {
       context_, "", 0, PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, 0.0F);
   row.player_a = plainroot_ui_label_create_v1(
       context_, "", 0, PLAINROOT_UI_COLOR_ON_SURFACE_V3, 1.0F);
+  row.add_rack_a =
+      plainroot_ui_button_create_v1(context_, "+", 1, 0.0F, on_add_rack, this);
   row.score_a = plainroot_ui_label_create_v1(
       context_, "", 0, PLAINROOT_UI_COLOR_PRIMARY_V3, 0.0F);
   row.versus = plainroot_ui_label_create_v1(
       context_, "", 0, PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, 0.0F);
   row.score_b = plainroot_ui_label_create_v1(
       context_, "", 0, PLAINROOT_UI_COLOR_PRIMARY_V3, 0.0F);
+  row.add_rack_b =
+      plainroot_ui_button_create_v1(context_, "+", 1, 0.0F, on_add_rack, this);
   row.player_b = plainroot_ui_label_create_v1(
       context_, "", 0, PLAINROOT_UI_COLOR_ON_SURFACE_V3, 0.0F);
   std::string error;
   if (layout == nullptr || player_a_group == nullptr ||
       score_alignment == nullptr || score_group == nullptr ||
       player_b_alignment == nullptr || row.number == nullptr ||
-      row.player_a == nullptr || row.score_a == nullptr ||
-      row.versus == nullptr || row.score_b == nullptr ||
+      row.player_a == nullptr || row.add_rack_a == nullptr ||
+      row.score_a == nullptr || row.versus == nullptr ||
+      row.score_b == nullptr || row.add_rack_b == nullptr ||
       row.player_b == nullptr || !append(rounds_list_, layout, &error) ||
       !append(layout, player_a_group, &error) ||
       !append(layout, score_alignment, &error) ||
@@ -175,13 +191,17 @@ bool LeagueUi::ensure_match_row(std::size_t index) {
       !append(player_a_group, row.number, &error) ||
       !append(player_a_group, row.player_a, &error) ||
       !append(score_alignment, score_group, &error) ||
+      !append(score_group, row.add_rack_a, &error) ||
       !append(score_group, row.score_a, &error) ||
       !append(score_group, row.versus, &error) ||
       !append(score_group, row.score_b, &error) ||
+      !append(score_group, row.add_rack_b, &error) ||
       !append(player_b_alignment, row.player_b, &error)) {
     set_status(error.empty() ? _("Unable to refresh match rounds.") : error);
     return false;
   }
+  (void)set_rack_button(row.add_rack_a, false);
+  (void)set_rack_button(row.add_rack_b, false);
   match_rows_.push_back(row);
   return true;
 }
@@ -194,22 +214,25 @@ void LeagueUi::show_round_page(std::uint32_t page_index) {
            PLAINROOT_UI_RESULT_OK;
   };
   const bool has_page = page_index < matches_source_.page_count();
-  const auto title = has_page
-                         ? format_round(_F("Round %zu"),
-                                        matches_source_.round_number(page_index))
-                         : std::string();
+  const auto title =
+      has_page ? format_round(_F("Round %zu"),
+                              matches_source_.round_number(page_index))
+               : std::string();
   if (!set_text(rounds_title_, title)) {
     set_status(_("Unable to refresh match rounds."));
     return;
   }
 
-  for (const auto& row : match_rows_) {
+  for (auto& row : match_rows_) {
     if (!set_text(row.number, "") || !set_text(row.player_a, "") ||
         !set_text(row.score_a, "") || !set_text(row.versus, "") ||
-        !set_text(row.score_b, "") || !set_text(row.player_b, "")) {
+        !set_text(row.score_b, "") || !set_text(row.player_b, "") ||
+        !set_rack_button(row.add_rack_a, false) ||
+        !set_rack_button(row.add_rack_b, false)) {
       set_status(_("Unable to refresh match rounds."));
       return;
     }
+    row.match_number = 0;
   }
 
   if (!has_page) return;
@@ -218,20 +241,22 @@ void LeagueUi::show_round_page(std::uint32_t page_index) {
   std::size_t index = 0;
   while (iterator.next(&item)) {
     if (!ensure_match_row(index)) return;
-    const auto& row = match_rows_[index++];
-    const std::string number = item->bye
-                                   ? std::string()
-                                   : "#" + std::to_string(item->number);
+    auto& row = match_rows_[index++];
+    const std::string number =
+        item->bye ? std::string() : "#" + std::to_string(item->number);
     const std::string score_a =
         item->score_a.has_value() ? std::to_string(*item->score_a) : "—";
     const std::string score_b =
         item->score_b.has_value() ? std::to_string(*item->score_b) : "—";
+    row.match_number = item->bye ? 0 : item->number;
     if (!set_text(row.number, number) ||
         !set_text(row.player_a, item->player_a) ||
         !set_text(row.score_a, item->bye ? "" : score_a) ||
         !set_text(row.versus, item->bye ? _("Bye") : _("vs")) ||
         !set_text(row.score_b, item->bye ? "" : score_b) ||
-        !set_text(row.player_b, item->player_b)) {
+        !set_text(row.player_b, item->player_b) ||
+        !set_rack_button(row.add_rack_a, !item->bye && !item->finished) ||
+        !set_rack_button(row.add_rack_b, !item->bye && !item->finished)) {
       set_status(_("Unable to refresh match rounds."));
       return;
     }

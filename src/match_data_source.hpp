@@ -1,12 +1,12 @@
 #pragma once
 
-#include "league.hpp"
-
 #include <cstddef>
 #include <cstdint>
 #include <optional>
 #include <string>
 #include <vector>
+
+#include "league.hpp"
 
 namespace plainroot::billiards {
 
@@ -17,6 +17,7 @@ struct MatchDataItem {
   std::optional<int> score_a;
   std::optional<int> score_b;
   bool bye = false;
+  bool finished = false;
 };
 
 class DataSource;
@@ -40,8 +41,7 @@ class DataSourceIterator final {
 class DataSource final {
  public:
   void reset(const std::vector<Player>& players,
-             const std::vector<Match>& matches,
-             std::uint32_t racks_per_match);
+             const std::vector<Match>& matches);
 
   std::size_t page_count() const noexcept;
   std::size_t round_number(std::size_t page_index) const noexcept;

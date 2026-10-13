@@ -1,5 +1,3 @@
-#include "league_ui.hpp"
-
 #include <plainroot/i18n/i18n.h>
 
 #include <algorithm>
@@ -10,6 +8,8 @@
 #include <unordered_set>
 #include <utility>
 #include <vector>
+
+#include "league_ui.hpp"
 
 namespace plainroot::billiards {
 namespace {
@@ -52,9 +52,12 @@ void LeagueUi::on_record_result(void* data, plainroot_ui_widget*) {
   static_cast<LeagueUi*>(data)->record_result();
 }
 
+void LeagueUi::on_add_rack(void* data, plainroot_ui_widget* button) {
+  static_cast<LeagueUi*>(data)->add_rack(button);
+}
+
 void LeagueUi::on_round_page_changed(void* data, plainroot_ui_widget*,
-                                     std::uint32_t page_index,
-                                     std::uint32_t) {
+                                     std::uint32_t page_index, std::uint32_t) {
   static_cast<LeagueUi*>(data)->show_round_page(page_index);
 }
 
@@ -93,16 +96,15 @@ void LeagueUi::save_league() {
           PLAINROOT_UI_RESULT_OK ||
       racks_per_match < 1 || racks_per_match > 99 ||
       !valid_rack_count(static_cast<std::uint32_t>(racks_per_match))) {
-    set_status(_("Choose an odd rack count from 1 to 99."));
+    set_status(_("Choose a rack count from 1 to 99."));
     return;
   }
   std::string error;
   const auto rack_count = static_cast<std::uint32_t>(racks_per_match);
   if (!store_->replace_players(names, rack_count, &error)) {
-    if (error == "Choose an odd rack count from 1 to 99.")
-      set_status(_("Choose an odd rack count from 1 to 99."));
-    else
-    set_storage_error(error);
+    if (error == "Choose a rack count from 1 to 99.")
+      set_status(_("Choose a rack count from 1 to 99."));
+    else set_storage_error(error);
     return;
   }
   racks_per_match_ = rack_count;
@@ -121,8 +123,7 @@ void LeagueUi::generate_schedule() {
   if (!store_->generate_schedule(&error)) {
     if (error == "At least two players are required.")
       set_status(_("Save at least two players first."));
-    else
-      set_storage_error(error);
+    else set_storage_error(error);
     return;
   }
   refresh_views();
@@ -151,12 +152,31 @@ void LeagueUi::record_result() {
     else if (error ==
              "The score does not complete the configured match format.")
       set_status(_("This score does not complete the saved best-of format."));
-    else
-      set_storage_error(error);
+    else set_storage_error(error);
     return;
   }
   refresh_views();
   set_status(_("Match score saved."));
+}
+
+void LeagueUi::add_rack(plainroot_ui_widget* button) {
+  for (const auto& row : match_rows_) {
+    if (button != row.add_rack_a && button != row.add_rack_b) continue;
+    if (row.match_number == 0) return;
+    std::string error;
+    if (!store_->add_rack(row.match_number, button == row.add_rack_a, &error)) {
+      if (error == "The match has already ended.")
+        set_status(_("This match has already ended."));
+      else if (error == "No match has that number.")
+        set_status(_("No scheduled match has that number."));
+      else set_storage_error(error);
+      refresh_views();
+      return;
+    }
+    refresh_views();
+    set_status(_("Rack added to the match."));
+    return;
+  }
 }
 
 void LeagueUi::set_status(const std::string& message) {

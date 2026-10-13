@@ -13,23 +13,23 @@ std::int64_t rack_difference(const Standing& standing) {
 }  // namespace
 
 bool valid_rack_count(std::uint32_t racks_per_match) {
-  return racks_per_match >= 1 && racks_per_match <= 99 &&
-         racks_per_match % 2 == 1;
+  return racks_per_match >= 1 && racks_per_match <= 99;
 }
 
 bool score_completes_match(int score_a, int score_b,
                            std::uint32_t racks_per_match) {
   if (!valid_rack_count(racks_per_match) || score_a < 0 || score_b < 0)
     return false;
-  if (score_a == score_b)
-    return score_a <= static_cast<int>(racks_per_match / 2);
+  const auto racks_played = static_cast<std::int64_t>(score_a) + score_b;
+  if (racks_played > racks_per_match) return false;
+  if (score_a == score_b) return racks_played == racks_per_match;
   const auto target = static_cast<int>(racks_per_match / 2 + 1);
   return (score_a == target && score_b < target) ||
          (score_b == target && score_a < target);
 }
 
 bool match_has_valid_result(const Match& match, std::uint32_t racks_per_match) {
-  return match.score_a && match.score_b &&
+  return match.result_finalized && match.score_a && match.score_b &&
          score_completes_match(*match.score_a, *match.score_b, racks_per_match);
 }
 
@@ -76,12 +76,12 @@ std::vector<Standing> calculate_standings(const std::vector<Player>& players,
 
   std::sort(result.begin(), result.end(),
             [](const Standing& a, const Standing& b) {
-    if (a.points != b.points) return a.points > b.points;
-    if (rack_difference(a) != rack_difference(b))
-      return rack_difference(a) > rack_difference(b);
-    if (a.racks_for != b.racks_for) return a.racks_for > b.racks_for;
-    return a.name < b.name;
-  });
+              if (a.points != b.points) return a.points > b.points;
+              if (rack_difference(a) != rack_difference(b))
+                return rack_difference(a) > rack_difference(b);
+              if (a.racks_for != b.racks_for) return a.racks_for > b.racks_for;
+              return a.name < b.name;
+            });
   return result;
 }
 

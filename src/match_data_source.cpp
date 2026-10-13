@@ -20,8 +20,7 @@ bool DataSourceIterator::next(const MatchDataItem** item) noexcept {
 }
 
 void DataSource::reset(const std::vector<Player>& players,
-                       const std::vector<Match>& matches,
-                       std::uint32_t racks_per_match) {
+                       const std::vector<Match>& matches) {
   std::map<std::size_t, std::vector<MatchDataItem>> grouped_matches;
   std::map<std::size_t, std::unordered_set<std::int64_t>> playing_by_round;
   for (const auto& match : matches) {
@@ -34,10 +33,9 @@ void DataSource::reset(const std::vector<Player>& players,
     item.number = match.number;
     item.player_a = match.player_a;
     item.player_b = match.player_b;
-    if (match_has_valid_result(match, racks_per_match)) {
-      item.score_a = match.score_a;
-      item.score_b = match.score_b;
-    }
+    item.score_a = match.score_a;
+    item.score_b = match.score_b;
+    item.finished = match.result_finalized;
     item_list.push_back(std::move(item));
   }
 
@@ -47,9 +45,8 @@ void DataSource::reset(const std::vector<Player>& players,
     if (players.size() % 2 != 0) {
       const auto& playing = playing_by_round[round];
       const auto bye = std::find_if(
-          players.begin(), players.end(), [&](const Player& player) {
-            return !playing.contains(player.id);
-          });
+          players.begin(), players.end(),
+          [&](const Player& player) { return !playing.contains(player.id); });
       if (bye != players.end()) {
         MatchDataItem item;
         item.player_a = bye->name;

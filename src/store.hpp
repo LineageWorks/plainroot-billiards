@@ -1,11 +1,11 @@
 #pragma once
 
-#include "league.hpp"
-
 #include <sqlite3.h>
 
 #include <string>
 #include <vector>
+
+#include "league.hpp"
 
 namespace plainroot::billiards {
 
@@ -25,6 +25,7 @@ class Store final {
   bool generate_schedule(std::string* error);
   bool record_result(std::size_t match_number, int score_a, int score_b,
                      std::string* error);
+  bool add_rack(std::size_t match_number, bool player_a, std::string* error);
 
  private:
   bool execute(const char* sql, std::string* error) const;

@@ -24,6 +24,7 @@ struct Match {
   std::string player_b;
   std::optional<int> score_a;
   std::optional<int> score_b;
+  bool result_finalized = false;
 };
 
 struct LeagueSettings {

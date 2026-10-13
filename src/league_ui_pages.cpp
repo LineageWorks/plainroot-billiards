@@ -1,10 +1,10 @@
-#include "league_ui.hpp"
-
 #include <plainroot/i18n/i18n.h>
 
 #include <iterator>
 #include <string>
 #include <string_view>
+
+#include "league_ui.hpp"
 
 namespace plainroot::billiards {
 namespace {
@@ -32,14 +32,13 @@ bool LeagueUi::build_setup_page(plainroot_ui_widget* parent,
       context_, "", 0, _("One player per line"),
       length(_("One player per line")), 0, 6, 0.0F, on_setup_changed, this);
   if (!append(parent, roster_, error) ||
-      !add_label(
-          parent,
-          _("Racks per match (best of). Choose an odd number from 1 to 99."),
-          PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, error))
+      !add_label(parent,
+                 _("Racks per match (best of). Choose a count from 1 to 99."),
+                 PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, error))
     return false;
 
   racks_per_match_selector_ = plainroot_ui_number_stepper_create_v1(
-      context_, _("Racks per match"), length(_("Racks per match")), 1, 99, 2, 1,
+      context_, _("Racks per match"), length(_("Racks per match")), 1, 99, 1, 1,
       0.0F, on_setup_changed, this);
   if (!append(parent, racks_per_match_selector_, error)) return false;
 
@@ -68,8 +67,8 @@ bool LeagueUi::build_matches_page(plainroot_ui_widget* parent,
       context_, PLAINROOT_UI_AXIS_VERTICAL, 0.0F, 0.0F);
   rounds_pagination_ = plainroot_ui_pagination_create_v1(
       context_, _("Previous"), length(_("Previous")), _("Next"),
-      length(_("Next")), _("Round navigation"),
-      length(_("Round navigation")), 0.0F, on_round_page_changed, this);
+      length(_("Next")), _("Round navigation"), length(_("Round navigation")),
+      0.0F, on_round_page_changed, this);
   if (!append(parent, generate, error) ||
       !append(parent, rounds_status_, error) ||
       !append(parent, rounds_title_, error) ||
@@ -84,7 +83,9 @@ bool LeagueUi::build_matches_page(plainroot_ui_widget* parent,
       length(_("Save league setup to configure match length.")),
       PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, 0.0F);
   if (!append(parent, match_format_, error) ||
-      !add_label(parent, _("An equal score within the match limit is a draw."),
+      !add_label(parent,
+                 _("Odd rack counts produce a winner. Even counts draw only "
+                   "when all racks are played and the score is tied."),
                  PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, error))
     return false;
 
@@ -122,8 +123,8 @@ bool LeagueUi::build_standings_page(plainroot_ui_widget* parent,
                  PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, error))
     return false;
   const char* headers[] = {
-      _("Rank"), _("Player"), _("Points"), _("Wins"), _("Draws"),
-      _("Losses"), _("Rack difference"),
+      _("Rank"),  _("Player"), _("Points"),          _("Wins"),
+      _("Draws"), _("Losses"), _("Rack difference"),
   };
   const float weights[] = {0.6F, 2.0F, 0.75F, 0.65F, 0.65F, 0.85F, 1.2F};
   plainroot_ui_table_column_v1 columns[std::size(headers)]{};
