@@ -74,11 +74,11 @@ bool LeagueUi::initialize(const std::string& font_path,
   base.struct_size = sizeof(base);
   base.font_data = font_data_.data();
   base.font_data_size = font_data_.size();
-  const std::string_view tag = language_tag == nullptr ? "" : language_tag;
-  const auto language = tag.substr(0, tag.find_first_of("-_"));
-  base.text_direction = language == "ar" || language == "he"
-                            ? PLAINROOT_UI_TEXT_RTL
-                            : PLAINROOT_UI_TEXT_LTR;
+  base.text_direction =
+      plainroot_i18n_get_layout_direction_for_tag_v1(language_tag) ==
+              PLAINROOT_I18N_LAYOUT_DIRECTION_RTL
+          ? PLAINROOT_UI_TEXT_RTL
+          : PLAINROOT_UI_TEXT_LTR;
   base.language = language_tag;
   plainroot_ui_context_options_v2 v2{};
   v2.struct_size = sizeof(v2);
