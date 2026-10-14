@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-billiards 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-13 22:24+0300\n"
+"POT-Creation-Date: 2026-10-14 21:40+0300\n"
 "PO-Revision-Date: 2026-10-12 22:07+0300\n"
 "Last-Translator: PlainrootDE contributors\n"
 "Language-Team: Arabic\n"
@@ -13,105 +13,96 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
-#: src/main.cpp:62
-msgid "Usage: plainroot-billiards [--font FONT_PATH] [--data-dir PATH]"
-msgstr "الاستخدام: plainroot-billiards [--font مسار_الخط] [--data-dir المسار]"
+#: src/main.cpp:49
+msgid "Usage: plainroot-billiards [--data-dir PATH] [--font FONT_PATH]"
+msgstr "الاستخدام: plainroot-billiards [--data-dir المسار] [--font مسار_الخط]"
 
-#: src/main.cpp:95
+#: src/main.cpp:82
 msgid "No home directory is available for billiards data."
 msgstr "لا يتوفر مجلد المنزل لحفظ بيانات البلياردو."
 
-#: src/main.cpp:117
-msgid "No supported system font found; pass --font FONT_PATH."
-msgstr "لم يُعثر على خط نظام مدعوم؛ حدّد --font مسار_الخط."
-
-#: src/main.cpp:159 src/league_ui.cpp:138
+#: src/main.cpp:140 src/league_ui.cpp:117
 msgid "Billiards Manager"
 msgstr "إدارة البلياردو"
 
-#: src/league_ui.cpp:56
-#, c-format
-msgid "Unable to open UI font: %s"
-msgstr "تعذّر فتح خط الواجهة: %s"
-
-#: src/league_ui.cpp:62
-msgid "The UI font file is empty."
-msgstr "ملف خط الواجهة فارغ."
-
-#: src/league_ui.cpp:70
+#: src/league_ui.cpp:38
 msgid "Unable to load the default UI theme."
 msgstr "تعذّر تحميل سمة الواجهة الافتراضية."
 
-#: src/league_ui.cpp:96
+#: src/league_ui.cpp:66
+msgid "Unable to resolve system fonts for the active language."
+msgstr "تعذّر تحديد خطوط النظام للغة النشطة."
+
+#: src/league_ui.cpp:75
 msgid "Unable to create the billiards manager interface."
 msgstr "تعذر إنشاء واجهة إدارة البلياردو."
 
-#: src/league_ui.cpp:107
+#: src/league_ui.cpp:86
 msgid "Unable to assemble the league view."
 msgstr "تعذّر تجهيز عرض الدوري."
 
-#: src/league_ui.cpp:142
+#: src/league_ui.cpp:121
 msgid "Choose a league or tournament, then manage players and results."
 msgstr "اختر دوريًا أو بطولة لإدارة اللاعبين والنتائج."
 
-#: src/league_ui.cpp:148
+#: src/league_ui.cpp:127
 msgid "Home"
 msgstr "الرئيسية"
 
-#: src/league_ui.cpp:150 src/league_ui.cpp:176 src/league_ui.cpp:204
+#: src/league_ui.cpp:129 src/league_ui.cpp:155 src/league_ui.cpp:183
 msgid "League"
 msgstr "الدوري"
 
-#: src/league_ui.cpp:152 src/league_ui.cpp:182
+#: src/league_ui.cpp:131 src/league_ui.cpp:161
 msgid "Tournament"
 msgstr "البطولة"
 
-#: src/league_ui.cpp:160
+#: src/league_ui.cpp:139
 msgid "Choose a game mode"
 msgstr "اختر نمط اللعب"
 
-#: src/league_ui.cpp:163
+#: src/league_ui.cpp:142
 msgid "Keep your round-robin league and knockout tournaments separate."
 msgstr ""
 "تُحفظ بيانات الدوري بنظام المواجهات الدورية والبطولات الإقصائية بشكل منفصل."
 
-#: src/league_ui.cpp:179
+#: src/league_ui.cpp:158
 msgid "Schedule a round robin and follow standings across the season."
 msgstr "أنشئ جدول دوري المواجهات الدورية وتابع الترتيب طوال الموسم."
 
-#: src/league_ui.cpp:185
+#: src/league_ui.cpp:164
 msgid "Create a single-elimination bracket and advance winners round by round."
 msgstr "أنشئ جدول بطولة إقصائية وانقل الفائزين إلى الأدوار التالية."
 
-#: src/league_ui.cpp:190
+#: src/league_ui.cpp:169
 msgid "Open league"
 msgstr "فتح الدوري"
 
-#: src/league_ui.cpp:193
+#: src/league_ui.cpp:172
 msgid "Open tournament"
 msgstr "فتح البطولة"
 
-#: src/league_ui.cpp:206
+#: src/league_ui.cpp:185
 msgid "Matches"
 msgstr "المباريات"
 
-#: src/league_ui.cpp:207 src/league_ui.cpp:208 src/league_ui_pages.cpp:115
+#: src/league_ui.cpp:186 src/league_ui.cpp:187 src/league_ui_pages.cpp:115
 msgid "Standings"
 msgstr "الترتيب"
 
-#: src/league_ui.cpp:228 src/tournament_ui.cpp:110
+#: src/league_ui.cpp:207 src/tournament_ui.cpp:110
 msgid "Ready"
 msgstr "جاهز"
 
-#: src/league_ui.cpp:233
+#: src/league_ui.cpp:212
 msgid "Unable to set the billiards manager view as window content."
 msgstr "تعذر تعيين شاشة إدارة البلياردو كمحتوى للنافذة."
 
-#: src/league_ui.cpp:261
+#: src/league_ui.cpp:240
 msgid "Unable to load the saved league settings."
 msgstr "تعذّر تحميل إعدادات الدوري المحفوظة."
 
-#: src/league_ui.cpp:270
+#: src/league_ui.cpp:249
 msgid "Unable to load the saved player list."
 msgstr "تعذّر تحميل قائمة اللاعبين المحفوظة."
 
@@ -127,7 +118,7 @@ msgstr ""
 "أضف اللاعبين واختر عدد الأشواط بنظام الأفضل من. يؤدي حفظ الدوري إلى إعادة "
 "ضبط الجدول والنتائج."
 
-#: src/league_ui_pages.cpp:28 src/player_roster.cpp:72
+#: src/league_ui_pages.cpp:28 src/player_roster.cpp:74
 #: src/tournament_ui.cpp:126
 msgid "Players"
 msgstr "اللاعبون"
@@ -242,65 +233,65 @@ msgstr "فرق الأشواط"
 msgid "League standings"
 msgstr "ترتيب الدوري"
 
-#: src/league_ui_actions.cpp:72 src/player_roster.cpp:165
+#: src/league_ui_actions.cpp:63 src/player_roster.cpp:167
 #: src/tournament_ui.cpp:227
 msgid "Player names must be 128 UTF-8 bytes or shorter."
 msgstr "يجب ألا يتجاوز اسم اللاعب 128 بايت بترميز UTF-8."
 
-#: src/league_ui_actions.cpp:76 src/player_roster.cpp:172
+#: src/league_ui_actions.cpp:67 src/player_roster.cpp:174
 #: src/tournament_ui.cpp:231
 msgid "Player names must be unique."
 msgstr "يجب أن تكون أسماء اللاعبين فريدة."
 
-#: src/league_ui_actions.cpp:81
+#: src/league_ui_actions.cpp:72
 msgid "Add at least two players before saving the roster."
 msgstr "أضف لاعبين اثنين على الأقل قبل حفظ القائمة."
 
-#: src/league_ui_actions.cpp:90 src/league_ui_actions.cpp:97
+#: src/league_ui_actions.cpp:81 src/league_ui_actions.cpp:88
 msgid "Choose a rack count from 1 to 99."
 msgstr "اختر عدد الأشواط من 1 إلى 99."
 
-#: src/league_ui_actions.cpp:105
+#: src/league_ui_actions.cpp:96
 msgid "League saved. The previous schedule and results were cleared."
 msgstr "حُفظ الدوري ومُسح الجدول السابق والنتائج."
 
-#: src/league_ui_actions.cpp:110
+#: src/league_ui_actions.cpp:101
 msgid "Save the league setup before generating a schedule."
 msgstr "احفظ إعدادات الدوري قبل إنشاء الجدول."
 
-#: src/league_ui_actions.cpp:116
+#: src/league_ui_actions.cpp:107
 msgid "Save at least two players first."
 msgstr "احفظ لاعبين اثنين على الأقل أولاً."
 
-#: src/league_ui_actions.cpp:121
+#: src/league_ui_actions.cpp:112
 msgid "Round-robin schedule generated."
 msgstr "أُنشئ جدول الدور الواحد."
 
-#: src/league_ui_actions.cpp:134
+#: src/league_ui_actions.cpp:125
 msgid "Could not read the score fields."
 msgstr "تعذّرت قراءة حقول النتيجة."
 
-#: src/league_ui_actions.cpp:142 src/league_ui_actions.cpp:162
+#: src/league_ui_actions.cpp:133 src/league_ui_actions.cpp:153
 msgid "No scheduled match has that number."
 msgstr "لا توجد مباراة مجدولة بهذا الرقم."
 
-#: src/league_ui_actions.cpp:145
+#: src/league_ui_actions.cpp:136
 msgid "This score does not complete the saved best-of format."
 msgstr "هذه النتيجة لا تحسم المباراة وفق نظام الأفضل من المحفوظ."
 
-#: src/league_ui_actions.cpp:150
+#: src/league_ui_actions.cpp:141
 msgid "Match score saved."
 msgstr "حُفظت نتيجة المباراة."
 
-#: src/league_ui_actions.cpp:160
+#: src/league_ui_actions.cpp:151
 msgid "This match has already ended."
 msgstr "انتهت هذه المباراة بالفعل."
 
-#: src/league_ui_actions.cpp:168
+#: src/league_ui_actions.cpp:159
 msgid "Rack added to the match."
 msgstr "أُضيف شوط إلى المباراة."
 
-#: src/league_ui_actions.cpp:179 src/tournament_ui.cpp:367
+#: src/league_ui_actions.cpp:170 src/tournament_ui.cpp:367
 #, c-format
 msgid "Storage error: %s"
 msgstr "خطأ في التخزين: %s"
@@ -338,37 +329,37 @@ msgstr "إعفاء"
 msgid "vs"
 msgstr "ضد"
 
-#: src/player_roster.cpp:44 src/player_roster.cpp:82 src/player_roster.cpp:104
-#: src/player_roster.cpp:120 src/player_roster.cpp:139
-#: src/player_roster.cpp:195 src/player_roster.cpp:206
+#: src/player_roster.cpp:46 src/player_roster.cpp:84 src/player_roster.cpp:106
+#: src/player_roster.cpp:122 src/player_roster.cpp:141
+#: src/player_roster.cpp:197 src/player_roster.cpp:208
 msgid "Unable to create or update the player list."
 msgstr "تعذّر إنشاء قائمة اللاعبين أو تحديثها."
 
-#: src/player_roster.cpp:61
+#: src/player_roster.cpp:63
 msgid "Player name"
 msgstr "اسم اللاعب"
 
-#: src/player_roster.cpp:64
+#: src/player_roster.cpp:66
 msgid "Add player"
 msgstr "إضافة لاعب"
 
-#: src/player_roster.cpp:68
+#: src/player_roster.cpp:70
 msgid "Clear list"
 msgstr "مسح القائمة"
 
-#: src/player_roster.cpp:97
+#: src/player_roster.cpp:99
 msgid "Remove player"
 msgstr "إزالة اللاعب"
 
-#: src/player_roster.cpp:156
+#: src/player_roster.cpp:158
 msgid "Could not read the player name."
 msgstr "تعذّرت قراءة اسم اللاعب."
 
-#: src/player_roster.cpp:161
+#: src/player_roster.cpp:163
 msgid "Enter a player name before adding."
 msgstr "أدخل اسم اللاعب أولًا."
 
-#: src/player_roster.cpp:176
+#: src/player_roster.cpp:178
 msgid "A roster can have at most 256 players."
 msgstr "يمكن أن تضم القائمة 256 لاعبًا كحد أقصى."
 
@@ -594,6 +585,16 @@ msgstr "قراءة نتيجة الشوط"
 #: src/store.cpp:484
 msgid "save match rack"
 msgstr "حفظ نتيجة الشوط"
+
+#~ msgid "No supported system font found; pass --font FONT_PATH."
+#~ msgstr "لم يُعثر على خط نظام مدعوم؛ حدّد --font مسار_الخط."
+
+#, c-format
+#~ msgid "Unable to open UI font: %s"
+#~ msgstr "تعذّر فتح خط الواجهة: %s"
+
+#~ msgid "The UI font file is empty."
+#~ msgstr "ملف خط الواجهة فارغ."
 
 #~ msgid "One player per line"
 #~ msgstr "لاعب واحد في كل سطر"

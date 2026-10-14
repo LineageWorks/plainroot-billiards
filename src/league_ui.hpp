@@ -77,7 +77,6 @@ class LeagueUi final {
   Store* store_ = nullptr;
   TournamentStore* tournament_store_ = nullptr;
   plainroot_ui_context* context_ = nullptr;
-  std::vector<char> font_data_;
   plainroot_ui_widget* tabs_ = nullptr;
   plainroot_ui_widget* league_tabs_ = nullptr;
   PlayerRoster roster_;

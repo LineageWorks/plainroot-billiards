@@ -1,19 +1,15 @@
 #include "league_ui.hpp"
 
 #include <plainroot/i18n/i18n.h>
+#include <plainroot/toolkit/toolkit.h>
 #include <plainroot/ui/theme.h>
 
-#include <cstdio>
-#include <fstream>
-#include <iterator>
 #include <string_view>
-#include <vector>
 
 namespace plainroot::billiards {
 namespace {
 
 #define _(message) plainroot_i18n_gettext_v1("plainroot-billiards", message)
-#define _F(message) plainroot_i18n_gettext_v1("plainroot-billiards", message)
 
 std::uint32_t length(const char* text) {
   return static_cast<std::uint32_t>(std::string_view(text).size());
@@ -21,22 +17,6 @@ std::uint32_t length(const char* text) {
 
 void set_error(std::string* error, const char* message) {
   if (error != nullptr) *error = _(message);
-}
-
-void set_error_with_argument(std::string* error, const char* format,
-                             const std::string& argument) {
-  if (error == nullptr) return;
-  const auto* localized_format = _F(format);
-  const int size =
-      std::snprintf(nullptr, 0, localized_format, argument.c_str());
-  if (size < 0) {
-    *error = localized_format;
-    return;
-  }
-  std::vector<char> buffer(static_cast<std::size_t>(size) + 1);
-  std::snprintf(buffer.data(), buffer.size(), localized_format,
-                argument.c_str());
-  error->assign(buffer.data(), static_cast<std::size_t>(size));
 }
 
 }  // namespace
@@ -51,18 +31,6 @@ bool LeagueUi::initialize(const std::string& font_path,
                           std::string* error) {
   store_ = store;
   tournament_store_ = tournament_store;
-  std::ifstream font(font_path, std::ios::binary);
-  if (!font) {
-    set_error_with_argument(error, "Unable to open UI font: %s", font_path);
-    return false;
-  }
-  font_data_.assign(std::istreambuf_iterator<char>(font),
-                    std::istreambuf_iterator<char>());
-  if (font_data_.empty()) {
-    set_error(error, "The UI font file is empty.");
-    return false;
-  }
-
   plainroot_ui_theme_v3 theme{};
   theme.struct_size = sizeof(theme);
   if (plainroot_ui_theme_default_v3(PLAINROOT_UI_THEME_DARK, &theme) !=
@@ -72,8 +40,6 @@ bool LeagueUi::initialize(const std::string& font_path,
   }
   plainroot_ui_context_options_v1 base{};
   base.struct_size = sizeof(base);
-  base.font_data = font_data_.data();
-  base.font_data_size = font_data_.size();
   base.text_direction =
       plainroot_i18n_get_layout_direction_for_tag_v1(language_tag) ==
               PLAINROOT_I18N_LAYOUT_DIRECTION_RTL
@@ -91,7 +57,20 @@ bool LeagueUi::initialize(const std::string& font_path,
   v4.struct_size = sizeof(v4);
   v4.base = v3;
   v4.theme = &theme;
-  context_ = plainroot_ui_context_create_v4(&v4);
+  plainroot_toolkit_font_resolver_options_v1 font_options{};
+  font_options.struct_size = sizeof(font_options);
+  font_options.language = language_tag;
+  font_options.font_file_utf8 = font_path.empty() ? nullptr : font_path.c_str();
+  auto* fonts = plainroot_toolkit_font_set_create_v1(&font_options);
+  if (fonts == nullptr) {
+    set_error(error, "Unable to resolve system fonts for the active language.");
+    return false;
+  }
+  plainroot_ui_context_options_v5 v5{};
+  v5.struct_size = sizeof(v5);
+  v5.base = v4;
+  context_ = plainroot_toolkit_ui_context_create_with_fonts_v1(fonts, &v5);
+  plainroot_toolkit_font_set_destroy(fonts);
   if (context_ == nullptr) {
     set_error(error, "Unable to create the billiards manager interface.");
     return false;

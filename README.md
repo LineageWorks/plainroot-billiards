@@ -56,12 +56,14 @@ By default, league data is stored in
 `$XDG_DATA_HOME/plainroot/billiards/league.sqlite3` and tournament data in
 `$XDG_DATA_HOME/plainroot/billiards/tournament.sqlite3`. When `XDG_DATA_HOME`
 is not set, both are stored under `~/.local/share/plainroot/billiards/`. Pass
-`--data-dir PATH` to choose another directory and `--font PATH` to select a
-font explicitly.
+`--data-dir PATH` to choose another directory. The toolkit automatically
+resolves installed system fonts and adds script-specific fallback fonts for the
+active locale. Pass `--font PATH` to prefer a particular font while keeping
+those fallbacks available.
 
 The toolkit receives the active language tag and RTL direction for Arabic and
-Hebrew. Its text renderer currently has a single-font, single-script run
-contract; mixed-script text layout and wrapping remain toolkit limitations.
+Hebrew. Its text renderer currently lays out one script per run; mixed-script
+ordering and wrapping remain toolkit limitations.
 
 ## Dependencies
 

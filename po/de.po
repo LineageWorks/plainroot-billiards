@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-billiards 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-13 22:24+0300\n"
+"POT-Creation-Date: 2026-10-14 21:40+0300\n"
 "PO-Revision-Date: 2026-10-12 22:07+0300\n"
 "Last-Translator: PlainrootDE contributors\n"
 "Language-Team: German\n"
@@ -12,111 +12,101 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/main.cpp:62
-msgid "Usage: plainroot-billiards [--font FONT_PATH] [--data-dir PATH]"
-msgstr "Aufruf: plainroot-billiards [--font SCHRIFT_PFAD] [--data-dir PFAD]"
+#: src/main.cpp:49
+msgid "Usage: plainroot-billiards [--data-dir PATH] [--font FONT_PATH]"
+msgstr "Aufruf: plainroot-billiards [--data-dir PFAD] [--font SCHRIFT_PFAD]"
 
-#: src/main.cpp:95
+#: src/main.cpp:82
 msgid "No home directory is available for billiards data."
 msgstr "Für die Billarddaten ist kein Benutzerverzeichnis verfügbar."
 
-#: src/main.cpp:117
-msgid "No supported system font found; pass --font FONT_PATH."
-msgstr ""
-"Keine unterstützte Systemschrift gefunden; geben Sie --font SCHRIFT_PFAD an."
-
-#: src/main.cpp:159 src/league_ui.cpp:138
+#: src/main.cpp:140 src/league_ui.cpp:117
 msgid "Billiards Manager"
 msgstr "Billardverwaltung"
 
-#: src/league_ui.cpp:56
-#, c-format
-msgid "Unable to open UI font: %s"
-msgstr "Die UI-Schriftdatei kann nicht geöffnet werden: %s"
-
-#: src/league_ui.cpp:62
-msgid "The UI font file is empty."
-msgstr "Die Schriftdatei der Benutzeroberfläche ist leer."
-
-#: src/league_ui.cpp:70
+#: src/league_ui.cpp:38
 msgid "Unable to load the default UI theme."
 msgstr "Das Standarddesign der Benutzeroberfläche kann nicht geladen werden."
 
-#: src/league_ui.cpp:96
+#: src/league_ui.cpp:66
+msgid "Unable to resolve system fonts for the active language."
+msgstr "Systemschriften für die aktive Sprache können nicht ermittelt werden."
+
+#: src/league_ui.cpp:75
 msgid "Unable to create the billiards manager interface."
 msgstr "Die Oberfläche der Billardverwaltung kann nicht erstellt werden."
 
-#: src/league_ui.cpp:107
+#: src/league_ui.cpp:86
 msgid "Unable to assemble the league view."
 msgstr "Die Ligaansicht kann nicht zusammengesetzt werden."
 
-#: src/league_ui.cpp:142
+#: src/league_ui.cpp:121
 msgid "Choose a league or tournament, then manage players and results."
 msgstr ""
 "Wählen Sie eine Liga oder ein Turnier, um Spieler und Ergebnisse zu "
 "verwalten."
 
-#: src/league_ui.cpp:148
+#: src/league_ui.cpp:127
 msgid "Home"
 msgstr "Start"
 
-#: src/league_ui.cpp:150 src/league_ui.cpp:176 src/league_ui.cpp:204
+#: src/league_ui.cpp:129 src/league_ui.cpp:155 src/league_ui.cpp:183
 msgid "League"
 msgstr "Liga"
 
-#: src/league_ui.cpp:152 src/league_ui.cpp:182
+#: src/league_ui.cpp:131 src/league_ui.cpp:161
 msgid "Tournament"
 msgstr "Turnier"
 
-#: src/league_ui.cpp:160
+#: src/league_ui.cpp:139
 msgid "Choose a game mode"
 msgstr "Spielmodus auswählen"
 
-#: src/league_ui.cpp:163
+#: src/league_ui.cpp:142
 msgid "Keep your round-robin league and knockout tournaments separate."
 msgstr "Rundenturnier und K.-o.-Turnier bleiben voneinander getrennt."
 
-#: src/league_ui.cpp:179
+#: src/league_ui.cpp:158
 msgid "Schedule a round robin and follow standings across the season."
 msgstr ""
 "Erstellen Sie einen Rundenturnier-Spielplan und verfolgen Sie die Tabelle "
 "während der Saison."
 
-#: src/league_ui.cpp:185
+#: src/league_ui.cpp:164
 msgid "Create a single-elimination bracket and advance winners round by round."
 msgstr ""
 "Erstellen Sie ein K.-o.-Turnier und bringen Sie Gewinner Runde für Runde "
 "weiter."
 
-#: src/league_ui.cpp:190
+#: src/league_ui.cpp:169
 msgid "Open league"
 msgstr "Liga öffnen"
 
-#: src/league_ui.cpp:193
+#: src/league_ui.cpp:172
 msgid "Open tournament"
 msgstr "Turnier öffnen"
 
-#: src/league_ui.cpp:206
+#: src/league_ui.cpp:185
 msgid "Matches"
 msgstr "Spiele"
 
-#: src/league_ui.cpp:207 src/league_ui.cpp:208 src/league_ui_pages.cpp:115
+#: src/league_ui.cpp:186 src/league_ui.cpp:187 src/league_ui_pages.cpp:115
 msgid "Standings"
 msgstr "Tabelle"
 
-#: src/league_ui.cpp:228 src/tournament_ui.cpp:110
+#: src/league_ui.cpp:207 src/tournament_ui.cpp:110
 msgid "Ready"
 msgstr "Bereit"
 
-#: src/league_ui.cpp:233
+#: src/league_ui.cpp:212
 msgid "Unable to set the billiards manager view as window content."
 msgstr "Die Billardansicht kann nicht als Fensterinhalt festgelegt werden."
 
-#: src/league_ui.cpp:261
+#: src/league_ui.cpp:240
 msgid "Unable to load the saved league settings."
 msgstr "Die gespeicherten Ligaeinstellungen können nicht geladen werden."
 
-#: src/league_ui.cpp:270
+#: src/league_ui.cpp:249
 msgid "Unable to load the saved player list."
 msgstr "Die gespeicherte Spielerliste kann nicht geladen werden."
 
@@ -132,7 +122,7 @@ msgstr ""
 "Fügen Sie Spieler hinzu und legen Sie die Anzahl der Partien im Best-of-"
 "Format fest. Beim Speichern werden Spielplan und Ergebnisse zurückgesetzt."
 
-#: src/league_ui_pages.cpp:28 src/player_roster.cpp:72
+#: src/league_ui_pages.cpp:28 src/player_roster.cpp:74
 #: src/tournament_ui.cpp:126
 msgid "Players"
 msgstr "Spieler"
@@ -249,69 +239,69 @@ msgstr "Rack-Differenz"
 msgid "League standings"
 msgstr "Ligatabelle"
 
-#: src/league_ui_actions.cpp:72 src/player_roster.cpp:165
+#: src/league_ui_actions.cpp:63 src/player_roster.cpp:167
 #: src/tournament_ui.cpp:227
 msgid "Player names must be 128 UTF-8 bytes or shorter."
 msgstr "Spielernamen dürfen höchstens 128 UTF-8-Bytes lang sein."
 
-#: src/league_ui_actions.cpp:76 src/player_roster.cpp:172
+#: src/league_ui_actions.cpp:67 src/player_roster.cpp:174
 #: src/tournament_ui.cpp:231
 msgid "Player names must be unique."
 msgstr "Spielernamen müssen eindeutig sein."
 
-#: src/league_ui_actions.cpp:81
+#: src/league_ui_actions.cpp:72
 msgid "Add at least two players before saving the roster."
 msgstr ""
 "Fügen Sie mindestens zwei Spieler hinzu, bevor Sie den Kader speichern."
 
-#: src/league_ui_actions.cpp:90 src/league_ui_actions.cpp:97
+#: src/league_ui_actions.cpp:81 src/league_ui_actions.cpp:88
 msgid "Choose a rack count from 1 to 99."
 msgstr "Wählen Sie eine Rackzahl von 1 bis 99."
 
-#: src/league_ui_actions.cpp:105
+#: src/league_ui_actions.cpp:96
 msgid "League saved. The previous schedule and results were cleared."
 msgstr ""
 "Liga gespeichert. Der vorherige Spielplan und alle Ergebnisse wurden "
 "gelöscht."
 
-#: src/league_ui_actions.cpp:110
+#: src/league_ui_actions.cpp:101
 msgid "Save the league setup before generating a schedule."
 msgstr "Speichern Sie die Liga, bevor Sie einen Spielplan erstellen."
 
-#: src/league_ui_actions.cpp:116
+#: src/league_ui_actions.cpp:107
 msgid "Save at least two players first."
 msgstr "Speichern Sie zuerst mindestens zwei Spieler."
 
-#: src/league_ui_actions.cpp:121
+#: src/league_ui_actions.cpp:112
 msgid "Round-robin schedule generated."
 msgstr "Der Jeder-gegen-jeden-Spielplan wurde erstellt."
 
-#: src/league_ui_actions.cpp:134
+#: src/league_ui_actions.cpp:125
 msgid "Could not read the score fields."
 msgstr "Die Ergebnisfelder konnten nicht gelesen werden."
 
-#: src/league_ui_actions.cpp:142 src/league_ui_actions.cpp:162
+#: src/league_ui_actions.cpp:133 src/league_ui_actions.cpp:153
 msgid "No scheduled match has that number."
 msgstr "Es gibt kein angesetztes Spiel mit dieser Nummer."
 
-#: src/league_ui_actions.cpp:145
+#: src/league_ui_actions.cpp:136
 msgid "This score does not complete the saved best-of format."
 msgstr ""
 "Dieses Ergebnis entscheidet das Match nicht im gespeicherten Best-of-Format."
 
-#: src/league_ui_actions.cpp:150
+#: src/league_ui_actions.cpp:141
 msgid "Match score saved."
 msgstr "Spielergebnis gespeichert."
 
-#: src/league_ui_actions.cpp:160
+#: src/league_ui_actions.cpp:151
 msgid "This match has already ended."
 msgstr "Dieses Match ist bereits beendet."
 
-#: src/league_ui_actions.cpp:168
+#: src/league_ui_actions.cpp:159
 msgid "Rack added to the match."
 msgstr "Rack zum Match hinzugefügt."
 
-#: src/league_ui_actions.cpp:179 src/tournament_ui.cpp:367
+#: src/league_ui_actions.cpp:170 src/tournament_ui.cpp:367
 #, c-format
 msgid "Storage error: %s"
 msgstr "Speicherfehler: %s"
@@ -349,37 +339,37 @@ msgstr "Spielfrei"
 msgid "vs"
 msgstr "gegen"
 
-#: src/player_roster.cpp:44 src/player_roster.cpp:82 src/player_roster.cpp:104
-#: src/player_roster.cpp:120 src/player_roster.cpp:139
-#: src/player_roster.cpp:195 src/player_roster.cpp:206
+#: src/player_roster.cpp:46 src/player_roster.cpp:84 src/player_roster.cpp:106
+#: src/player_roster.cpp:122 src/player_roster.cpp:141
+#: src/player_roster.cpp:197 src/player_roster.cpp:208
 msgid "Unable to create or update the player list."
 msgstr "Die Spielerliste kann nicht erstellt oder aktualisiert werden."
 
-#: src/player_roster.cpp:61
+#: src/player_roster.cpp:63
 msgid "Player name"
 msgstr "Spielername"
 
-#: src/player_roster.cpp:64
+#: src/player_roster.cpp:66
 msgid "Add player"
 msgstr "Spieler hinzufügen"
 
-#: src/player_roster.cpp:68
+#: src/player_roster.cpp:70
 msgid "Clear list"
 msgstr "Liste leeren"
 
-#: src/player_roster.cpp:97
+#: src/player_roster.cpp:99
 msgid "Remove player"
 msgstr "Spieler entfernen"
 
-#: src/player_roster.cpp:156
+#: src/player_roster.cpp:158
 msgid "Could not read the player name."
 msgstr "Der Spielername konnte nicht gelesen werden."
 
-#: src/player_roster.cpp:161
+#: src/player_roster.cpp:163
 msgid "Enter a player name before adding."
 msgstr "Geben Sie zuerst einen Spielernamen ein."
 
-#: src/player_roster.cpp:176
+#: src/player_roster.cpp:178
 msgid "A roster can have at most 256 players."
 msgstr "Eine Spielerliste kann höchstens 256 Spieler enthalten."
 
@@ -612,6 +602,18 @@ msgstr "Rack-Ergebnis lesen"
 #: src/store.cpp:484
 msgid "save match rack"
 msgstr "Rack-Ergebnis speichern"
+
+#~ msgid "No supported system font found; pass --font FONT_PATH."
+#~ msgstr ""
+#~ "Keine unterstützte Systemschrift gefunden; geben Sie --font SCHRIFT_PFAD "
+#~ "an."
+
+#, c-format
+#~ msgid "Unable to open UI font: %s"
+#~ msgstr "Die UI-Schriftdatei kann nicht geöffnet werden: %s"
+
+#~ msgid "The UI font file is empty."
+#~ msgstr "Die Schriftdatei der Benutzeroberfläche ist leer."
 
 #~ msgid "One player per line"
 #~ msgstr "Ein Spieler pro Zeile"

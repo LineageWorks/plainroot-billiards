@@ -35,19 +35,6 @@ void log(plainroot_log_level_v1 level, std::string_view component,
   (void)plainroot::core::logging::write(level, component, message);
 }
 
-std::string default_font_path() {
-  constexpr std::array candidates{
-      "/usr/share/fonts/TTF/DejaVuSans.ttf",
-      "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-      "/usr/share/fonts/DejaVuSans.ttf",
-      "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
-      "/usr/share/fonts/liberation/LiberationSans-Regular.ttf",
-  };
-  for (const char* path : candidates)
-    if (std::filesystem::is_regular_file(path)) return path;
-  return {};
-}
-
 std::filesystem::path default_data_directory() {
   if (const char* xdg = std::getenv("XDG_DATA_HOME"); xdg != nullptr &&
       std::filesystem::path(xdg).is_absolute())
@@ -59,7 +46,7 @@ std::filesystem::path default_data_directory() {
 }
 
 void usage() {
-  std::puts(_("Usage: plainroot-billiards [--font FONT_PATH] [--data-dir PATH]"));
+  std::puts(_("Usage: plainroot-billiards [--data-dir PATH] [--font FONT_PATH]"));
 }
 
 }  // namespace
@@ -88,7 +75,7 @@ int main(int argc, char** argv) {
     return 1;
   }
 
-  std::string font_path = default_font_path();
+  std::string font_path;
   auto data_directory = default_data_directory();
   if (data_directory.empty()) {
     std::fprintf(stderr, "%s\n",
@@ -112,12 +99,6 @@ int main(int argc, char** argv) {
     usage();
     return 2;
   }
-  if (font_path.empty()) {
-    std::fprintf(stderr, "%s\n",
-                 _("No supported system font found; pass --font FONT_PATH."));
-    return 1;
-  }
-
   std::error_code filesystem_error;
   std::filesystem::create_directories(data_directory, filesystem_error);
   if (filesystem_error) {

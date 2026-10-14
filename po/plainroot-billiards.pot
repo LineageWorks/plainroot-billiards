@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-13 22:24+0300\n"
+"POT-Creation-Date: 2026-10-14 21:40+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,104 +17,95 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/main.cpp:62
-msgid "Usage: plainroot-billiards [--font FONT_PATH] [--data-dir PATH]"
+#: src/main.cpp:49
+msgid "Usage: plainroot-billiards [--data-dir PATH] [--font FONT_PATH]"
 msgstr ""
 
-#: src/main.cpp:95
+#: src/main.cpp:82
 msgid "No home directory is available for billiards data."
 msgstr ""
 
-#: src/main.cpp:117
-msgid "No supported system font found; pass --font FONT_PATH."
-msgstr ""
-
-#: src/main.cpp:159 src/league_ui.cpp:138
+#: src/main.cpp:140 src/league_ui.cpp:117
 msgid "Billiards Manager"
 msgstr ""
 
-#: src/league_ui.cpp:56
-#, c-format
-msgid "Unable to open UI font: %s"
-msgstr ""
-
-#: src/league_ui.cpp:62
-msgid "The UI font file is empty."
-msgstr ""
-
-#: src/league_ui.cpp:70
+#: src/league_ui.cpp:38
 msgid "Unable to load the default UI theme."
 msgstr ""
 
-#: src/league_ui.cpp:96
+#: src/league_ui.cpp:66
+msgid "Unable to resolve system fonts for the active language."
+msgstr ""
+
+#: src/league_ui.cpp:75
 msgid "Unable to create the billiards manager interface."
 msgstr ""
 
-#: src/league_ui.cpp:107
+#: src/league_ui.cpp:86
 msgid "Unable to assemble the league view."
 msgstr ""
 
-#: src/league_ui.cpp:142
+#: src/league_ui.cpp:121
 msgid "Choose a league or tournament, then manage players and results."
 msgstr ""
 
-#: src/league_ui.cpp:148
+#: src/league_ui.cpp:127
 msgid "Home"
 msgstr ""
 
-#: src/league_ui.cpp:150 src/league_ui.cpp:176 src/league_ui.cpp:204
+#: src/league_ui.cpp:129 src/league_ui.cpp:155 src/league_ui.cpp:183
 msgid "League"
 msgstr ""
 
-#: src/league_ui.cpp:152 src/league_ui.cpp:182
+#: src/league_ui.cpp:131 src/league_ui.cpp:161
 msgid "Tournament"
 msgstr ""
 
-#: src/league_ui.cpp:160
+#: src/league_ui.cpp:139
 msgid "Choose a game mode"
 msgstr ""
 
-#: src/league_ui.cpp:163
+#: src/league_ui.cpp:142
 msgid "Keep your round-robin league and knockout tournaments separate."
 msgstr ""
 
-#: src/league_ui.cpp:179
+#: src/league_ui.cpp:158
 msgid "Schedule a round robin and follow standings across the season."
 msgstr ""
 
-#: src/league_ui.cpp:185
+#: src/league_ui.cpp:164
 msgid "Create a single-elimination bracket and advance winners round by round."
 msgstr ""
 
-#: src/league_ui.cpp:190
+#: src/league_ui.cpp:169
 msgid "Open league"
 msgstr ""
 
-#: src/league_ui.cpp:193
+#: src/league_ui.cpp:172
 msgid "Open tournament"
 msgstr ""
 
-#: src/league_ui.cpp:206
+#: src/league_ui.cpp:185
 msgid "Matches"
 msgstr ""
 
-#: src/league_ui.cpp:207 src/league_ui.cpp:208 src/league_ui_pages.cpp:115
+#: src/league_ui.cpp:186 src/league_ui.cpp:187 src/league_ui_pages.cpp:115
 msgid "Standings"
 msgstr ""
 
-#: src/league_ui.cpp:228 src/tournament_ui.cpp:110
+#: src/league_ui.cpp:207 src/tournament_ui.cpp:110
 msgid "Ready"
 msgstr ""
 
-#: src/league_ui.cpp:233
+#: src/league_ui.cpp:212
 msgid "Unable to set the billiards manager view as window content."
 msgstr ""
 
-#: src/league_ui.cpp:261
+#: src/league_ui.cpp:240
 msgid "Unable to load the saved league settings."
 msgstr ""
 
-#: src/league_ui.cpp:270
+#: src/league_ui.cpp:249
 msgid "Unable to load the saved player list."
 msgstr ""
 
@@ -128,7 +119,7 @@ msgid ""
 "schedule and results."
 msgstr ""
 
-#: src/league_ui_pages.cpp:28 src/player_roster.cpp:72
+#: src/league_ui_pages.cpp:28 src/player_roster.cpp:74
 #: src/tournament_ui.cpp:126
 msgid "Players"
 msgstr ""
@@ -239,65 +230,65 @@ msgstr ""
 msgid "League standings"
 msgstr ""
 
-#: src/league_ui_actions.cpp:72 src/player_roster.cpp:165
+#: src/league_ui_actions.cpp:63 src/player_roster.cpp:167
 #: src/tournament_ui.cpp:227
 msgid "Player names must be 128 UTF-8 bytes or shorter."
 msgstr ""
 
-#: src/league_ui_actions.cpp:76 src/player_roster.cpp:172
+#: src/league_ui_actions.cpp:67 src/player_roster.cpp:174
 #: src/tournament_ui.cpp:231
 msgid "Player names must be unique."
 msgstr ""
 
-#: src/league_ui_actions.cpp:81
+#: src/league_ui_actions.cpp:72
 msgid "Add at least two players before saving the roster."
 msgstr ""
 
-#: src/league_ui_actions.cpp:90 src/league_ui_actions.cpp:97
+#: src/league_ui_actions.cpp:81 src/league_ui_actions.cpp:88
 msgid "Choose a rack count from 1 to 99."
 msgstr ""
 
-#: src/league_ui_actions.cpp:105
+#: src/league_ui_actions.cpp:96
 msgid "League saved. The previous schedule and results were cleared."
 msgstr ""
 
-#: src/league_ui_actions.cpp:110
+#: src/league_ui_actions.cpp:101
 msgid "Save the league setup before generating a schedule."
 msgstr ""
 
-#: src/league_ui_actions.cpp:116
+#: src/league_ui_actions.cpp:107
 msgid "Save at least two players first."
 msgstr ""
 
-#: src/league_ui_actions.cpp:121
+#: src/league_ui_actions.cpp:112
 msgid "Round-robin schedule generated."
 msgstr ""
 
-#: src/league_ui_actions.cpp:134
+#: src/league_ui_actions.cpp:125
 msgid "Could not read the score fields."
 msgstr ""
 
-#: src/league_ui_actions.cpp:142 src/league_ui_actions.cpp:162
+#: src/league_ui_actions.cpp:133 src/league_ui_actions.cpp:153
 msgid "No scheduled match has that number."
 msgstr ""
 
-#: src/league_ui_actions.cpp:145
+#: src/league_ui_actions.cpp:136
 msgid "This score does not complete the saved best-of format."
 msgstr ""
 
-#: src/league_ui_actions.cpp:150
+#: src/league_ui_actions.cpp:141
 msgid "Match score saved."
 msgstr ""
 
-#: src/league_ui_actions.cpp:160
+#: src/league_ui_actions.cpp:151
 msgid "This match has already ended."
 msgstr ""
 
-#: src/league_ui_actions.cpp:168
+#: src/league_ui_actions.cpp:159
 msgid "Rack added to the match."
 msgstr ""
 
-#: src/league_ui_actions.cpp:179 src/tournament_ui.cpp:367
+#: src/league_ui_actions.cpp:170 src/tournament_ui.cpp:367
 #, c-format
 msgid "Storage error: %s"
 msgstr ""
@@ -335,37 +326,37 @@ msgstr ""
 msgid "vs"
 msgstr ""
 
-#: src/player_roster.cpp:44 src/player_roster.cpp:82 src/player_roster.cpp:104
-#: src/player_roster.cpp:120 src/player_roster.cpp:139
-#: src/player_roster.cpp:195 src/player_roster.cpp:206
+#: src/player_roster.cpp:46 src/player_roster.cpp:84 src/player_roster.cpp:106
+#: src/player_roster.cpp:122 src/player_roster.cpp:141
+#: src/player_roster.cpp:197 src/player_roster.cpp:208
 msgid "Unable to create or update the player list."
 msgstr ""
 
-#: src/player_roster.cpp:61
+#: src/player_roster.cpp:63
 msgid "Player name"
 msgstr ""
 
-#: src/player_roster.cpp:64
+#: src/player_roster.cpp:66
 msgid "Add player"
 msgstr ""
 
-#: src/player_roster.cpp:68
+#: src/player_roster.cpp:70
 msgid "Clear list"
 msgstr ""
 
-#: src/player_roster.cpp:97
+#: src/player_roster.cpp:99
 msgid "Remove player"
 msgstr ""
 
-#: src/player_roster.cpp:156
+#: src/player_roster.cpp:158
 msgid "Could not read the player name."
 msgstr ""
 
-#: src/player_roster.cpp:161
+#: src/player_roster.cpp:163
 msgid "Enter a player name before adding."
 msgstr ""
 
-#: src/player_roster.cpp:176
+#: src/player_roster.cpp:178
 msgid "A roster can have at most 256 players."
 msgstr ""
 
