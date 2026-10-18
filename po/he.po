@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-billiards 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-14 21:40+0300\n"
+"POT-Creation-Date: 2026-10-18 19:24+0300\n"
 "PO-Revision-Date: 2026-10-12 22:07+0300\n"
 "Last-Translator: PlainrootDE contributors\n"
 "Language-Team: Hebrew\n"
@@ -12,103 +12,113 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/main.cpp:49
+#: src/main.cpp:50
 msgid "Usage: plainroot-billiards [--data-dir PATH] [--font FONT_PATH]"
 msgstr "שימוש: plainroot-billiards [--data-dir נתיב] [--font נתיב_גופן]"
 
-#: src/main.cpp:82
+#: src/main.cpp:83
 msgid "No home directory is available for billiards data."
 msgstr "לא זמינה תיקיית בית לשמירת נתוני הביליארד."
 
-#: src/main.cpp:140 src/league_ui.cpp:117
+#: src/main.cpp:141 src/league_ui.cpp:126
 msgid "Billiards Manager"
 msgstr "ניהול ביליארד"
 
-#: src/league_ui.cpp:38
+#: src/league_ui.cpp:44
 msgid "Unable to load the default UI theme."
 msgstr "לא ניתן לטעון את ערכת הנושא של הממשק."
 
-#: src/league_ui.cpp:66
+#: src/league_ui.cpp:72
 msgid "Unable to resolve system fonts for the active language."
 msgstr "לא ניתן לאתר גופני מערכת עבור השפה הפעילה."
 
-#: src/league_ui.cpp:75
+#: src/league_ui.cpp:82
 msgid "Unable to create the billiards manager interface."
 msgstr "לא ניתן ליצור את ממשק ניהול הביליארד."
 
-#: src/league_ui.cpp:86
+#: src/league_ui.cpp:93 src/league_ui.cpp:105 src/league_ui.cpp:131
+#: src/league_ui.cpp:142 src/league_ui.cpp:189 src/league_ui.cpp:233
+#: src/league_ui_pages.cpp:52
 msgid "Unable to assemble the league view."
 msgstr "לא ניתן להרכיב את תצוגת הליגה."
 
-#: src/league_ui.cpp:121
-msgid "Choose a league or tournament, then manage players and results."
-msgstr "בחרו ליגה או טורניר כדי לנהל שחקנים ותוצאות."
+#: src/league_ui.cpp:136
+msgid "Open navigation"
+msgstr "פתיחת הניווט"
 
-#: src/league_ui.cpp:127
-msgid "Home"
-msgstr "ראשי"
+#: src/league_ui.cpp:138
+msgid "Close navigation"
+msgstr "סגירת הניווט"
 
-#: src/league_ui.cpp:129 src/league_ui.cpp:155 src/league_ui.cpp:183
-msgid "League"
-msgstr "ליגה"
-
-#: src/league_ui.cpp:131 src/league_ui.cpp:161
-msgid "Tournament"
-msgstr "טורניר"
-
-#: src/league_ui.cpp:139
+#: src/league_ui.cpp:149
 msgid "Choose a game mode"
 msgstr "בחירת מצב משחק"
 
-#: src/league_ui.cpp:142
-msgid "Keep your round-robin league and knockout tournaments separate."
-msgstr "נתוני ליגה בשיטת כולם נגד כולם ונתוני טורניר הדחה נשמרים בנפרד."
+#: src/league_ui.cpp:152
+msgid "Leagues and tournaments, in one place."
+msgstr "ליגות וטורנירים במקום אחד."
 
-#: src/league_ui.cpp:158
-msgid "Schedule a round robin and follow standings across the season."
-msgstr "צרו לוח משחקים בשיטת כולם נגד כולם ועקבו אחר הדירוג לאורך העונה."
+#: src/league_ui.cpp:165 src/league_ui.cpp:237
+msgid "League"
+msgstr "ליגה"
 
-#: src/league_ui.cpp:164
-msgid "Create a single-elimination bracket and advance winners round by round."
-msgstr "צרו עץ טורניר בשיטת הדחה והעבירו את המנצחים בין הסיבובים."
+#: src/league_ui.cpp:167
+msgid "Schedule and standings."
+msgstr "לוח משחקים ודירוג."
 
-#: src/league_ui.cpp:169
+#: src/league_ui.cpp:170 src/league_ui.cpp:238
+msgid "Tournament"
+msgstr "טורניר"
+
+#: src/league_ui.cpp:173
+msgid "Knockout bracket."
+msgstr "טבלת נוקאאוט."
+
+#: src/league_ui.cpp:178
 msgid "Open league"
 msgstr "פתיחת ליגה"
 
-#: src/league_ui.cpp:172
+#: src/league_ui.cpp:181
 msgid "Open tournament"
 msgstr "פתיחת טורניר"
 
-#: src/league_ui.cpp:185
+#: src/league_ui.cpp:203
+msgid "Setup"
+msgstr "הגדרה"
+
+#: src/league_ui.cpp:205
 msgid "Matches"
 msgstr "משחקים"
 
-#: src/league_ui.cpp:186 src/league_ui.cpp:187 src/league_ui_pages.cpp:115
+#: src/league_ui.cpp:206 src/league_ui.cpp:207 src/league_ui_pages.cpp:153
 msgid "Standings"
 msgstr "דירוג"
 
-#: src/league_ui.cpp:207 src/tournament_ui.cpp:110
+#: src/league_ui.cpp:236
+msgid "Home"
+msgstr "ראשי"
+
+#: src/league_ui.cpp:243 src/tournament_ui_pages.cpp:86
 msgid "Ready"
 msgstr "מוכן"
 
-#: src/league_ui.cpp:212
+#: src/league_ui.cpp:254
 msgid "Unable to set the billiards manager view as window content."
 msgstr "לא ניתן להגדיר את תצוגת ניהול הביליארד כתוכן החלון."
 
-#: src/league_ui.cpp:240
+#: src/league_ui.cpp:284
 msgid "Unable to load the saved league settings."
 msgstr "לא ניתן לטעון את הגדרות הליגה השמורות."
 
-#: src/league_ui.cpp:249
+#: src/league_ui.cpp:293
 msgid "Unable to load the saved player list."
 msgstr "לא ניתן לטעון את רשימת השחקנים השמורה."
 
-#: src/league_ui_pages.cpp:22
+#: src/league_ui_pages.cpp:25
 msgid "League setup"
 msgstr "הגדרת הליגה"
 
-#: src/league_ui_pages.cpp:25
+#: src/league_ui_pages.cpp:28
 msgid ""
 "Add players and choose the best-of rack count. Saving the league resets its "
 "schedule and results."
@@ -116,58 +126,66 @@ msgstr ""
 "הוסיפו שחקנים ובחרו את מספר המשחקונים בשיטת הטוב מ־. שמירת הליגה מאפסת את "
 "לוח המשחקים ואת התוצאות."
 
-#: src/league_ui_pages.cpp:28 src/player_roster.cpp:74
-#: src/tournament_ui.cpp:126
+#: src/league_ui_pages.cpp:31 src/player_roster.cpp:74
+#: src/tournament_ui_pages.cpp:109
 msgid "Players"
 msgstr "שחקנים"
 
-#: src/league_ui_pages.cpp:34
+#: src/league_ui_pages.cpp:38
 msgid "Racks per match (best of). Choose a count from 1 to 99."
 msgstr "מספר המשחקונים במשחק (הטוב מ־). יש לבחור מספר בין 1 ל־99."
 
-#: src/league_ui_pages.cpp:39 src/tournament_ui.cpp:137
+#: src/league_ui_pages.cpp:43 src/tournament_ui_pages.cpp:120
 msgid "Racks per match"
 msgstr "משחקונים למשחק"
 
-#: src/league_ui_pages.cpp:43 src/league_ui_pages.cpp:44
+#: src/league_ui_pages.cpp:47 src/league_ui_pages.cpp:48
 msgid "Save league setup"
 msgstr "שמירת הגדרות הליגה"
 
-#: src/league_ui_pages.cpp:51
+#: src/league_ui_pages.cpp:63
 msgid "Schedule"
 msgstr "לוח משחקים"
 
-#: src/league_ui_pages.cpp:55 src/league_ui_pages.cpp:56
+#: src/league_ui_pages.cpp:67
+msgid "Create a round-robin schedule for the saved roster."
+msgstr "יצירת לוח משחקי ליגה לסגל השמור."
+
+#: src/league_ui_pages.cpp:71 src/league_ui_pages.cpp:72
 msgid "Generate round-robin schedule"
 msgstr "יצירת לוח משחקים בשיטת סיבוב יחיד"
 
-#: src/league_ui_pages.cpp:59 src/league_ui_pages.cpp:60
-#: src/league_ui_views.cpp:108
+#: src/league_ui_pages.cpp:75 src/league_ui_pages.cpp:76
+#: src/league_ui_views.cpp:103
 msgid "Save at least two players to begin."
 msgstr "יש לשמור לפחות שני שחקנים כדי להתחיל."
 
-#: src/league_ui_pages.cpp:67 src/tournament_ui.cpp:169
+#: src/league_ui_pages.cpp:85 src/tournament_ui_pages.cpp:168
 msgid "Previous"
 msgstr "הקודם"
 
-#: src/league_ui_pages.cpp:67 src/league_ui_pages.cpp:68
-#: src/tournament_ui.cpp:169 src/tournament_ui.cpp:170
+#: src/league_ui_pages.cpp:85 src/league_ui_pages.cpp:86
+#: src/tournament_ui_pages.cpp:168 src/tournament_ui_pages.cpp:169
 msgid "Next"
 msgstr "הבא"
 
-#: src/league_ui_pages.cpp:68
+#: src/league_ui_pages.cpp:86
 msgid "Round navigation"
 msgstr "ניווט בין סיבובים"
 
-#: src/league_ui_pages.cpp:75
+#: src/league_ui_pages.cpp:97
+msgid "Rounds"
+msgstr "סיבובים"
+
+#: src/league_ui_pages.cpp:107
 msgid "Record a result"
 msgstr "רישום תוצאה"
 
-#: src/league_ui_pages.cpp:80 src/league_ui_pages.cpp:81
+#: src/league_ui_pages.cpp:113 src/league_ui_pages.cpp:114
 msgid "Save league setup to configure match length."
 msgstr "שמרו את הגדרות הליגה כדי לקבוע את אורך המשחק."
 
-#: src/league_ui_pages.cpp:85
+#: src/league_ui_pages.cpp:118
 msgid ""
 "Odd rack counts produce a winner. Even counts draw only when all racks are "
 "played and the score is tied."
@@ -175,23 +193,23 @@ msgstr ""
 "במספר אי־זוגי של משחקונים נקבע מנצח. במספר זוגי ייתכן תיקו רק לאחר שכל "
 "המשחקונים שוחקו והתוצאה שווה."
 
-#: src/league_ui_pages.cpp:94
+#: src/league_ui_pages.cpp:127
 msgid "Match number"
 msgstr "מספר משחק"
 
-#: src/league_ui_pages.cpp:97
+#: src/league_ui_pages.cpp:130
 msgid "Player A racks"
 msgstr "משחקונים לשחקן א׳"
 
-#: src/league_ui_pages.cpp:100
+#: src/league_ui_pages.cpp:133
 msgid "Player B racks"
 msgstr "משחקונים לשחקן ב׳"
 
-#: src/league_ui_pages.cpp:107 src/league_ui_pages.cpp:108
+#: src/league_ui_pages.cpp:140 src/league_ui_pages.cpp:141
 msgid "Save match score"
 msgstr "שמירת תוצאת המשחק"
 
-#: src/league_ui_pages.cpp:118
+#: src/league_ui_pages.cpp:156
 msgid ""
 "Wins earn 3 points, draws earn 1, and losses earn 0. Rankings use points, "
 "rack difference, racks won, and player name."
@@ -199,45 +217,45 @@ msgstr ""
 "ניצחון מזכה ב־3 נקודות, תיקו בנקודה אחת והפסד ב־0 נקודות. הדירוג נקבע לפי "
 "נקודות, הפרש המשחקונים, מספר המשחקונים שנוצחו ושם השחקן."
 
-#: src/league_ui_pages.cpp:124
+#: src/league_ui_pages.cpp:162
 msgid "Rank"
 msgstr "דירוג"
 
-#: src/league_ui_pages.cpp:124
+#: src/league_ui_pages.cpp:162
 msgid "Player"
 msgstr "שחקן"
 
-#: src/league_ui_pages.cpp:124
+#: src/league_ui_pages.cpp:162
 msgid "Points"
 msgstr "נקודות"
 
-#: src/league_ui_pages.cpp:124
+#: src/league_ui_pages.cpp:162
 msgid "Wins"
 msgstr "ניצחונות"
 
-#: src/league_ui_pages.cpp:125
+#: src/league_ui_pages.cpp:163
 msgid "Draws"
 msgstr "תיקו"
 
-#: src/league_ui_pages.cpp:125
+#: src/league_ui_pages.cpp:163
 msgid "Losses"
 msgstr "הפסדים"
 
-#: src/league_ui_pages.cpp:125
+#: src/league_ui_pages.cpp:163
 msgid "Rack difference"
 msgstr "הפרש משחקונים"
 
-#: src/league_ui_pages.cpp:137
+#: src/league_ui_pages.cpp:175
 msgid "League standings"
 msgstr "טבלת הליגה"
 
 #: src/league_ui_actions.cpp:63 src/player_roster.cpp:167
-#: src/tournament_ui.cpp:227
+#: src/tournament_ui.cpp:85
 msgid "Player names must be 128 UTF-8 bytes or shorter."
 msgstr "שמות השחקנים צריכים להיות באורך של עד 128 בתים בקידוד UTF-8."
 
 #: src/league_ui_actions.cpp:67 src/player_roster.cpp:174
-#: src/tournament_ui.cpp:231
+#: src/tournament_ui.cpp:89
 msgid "Player names must be unique."
 msgstr "שמות השחקנים חייבים להיות ייחודיים."
 
@@ -289,41 +307,51 @@ msgstr "המשחק הזה כבר הסתיים."
 msgid "Rack added to the match."
 msgstr "נוסף משחקון למשחק."
 
-#: src/league_ui_actions.cpp:170 src/tournament_ui.cpp:367
+#: src/league_ui_actions.cpp:170 src/tournament_ui.cpp:225
 #, c-format
 msgid "Storage error: %s"
 msgstr "שגיאת אחסון: %s"
 
-#: src/league_ui_views.cpp:66
+#: src/league_ui_views.cpp:61
 #, c-format
 msgid "Maximum racks: %u; racks needed to win: %u."
 msgstr "מספר המשחקונים המרבי: %u; לניצחון נדרשים %u."
 
-#: src/league_ui_views.cpp:72 src/league_ui_views.cpp:102
+#: src/league_ui_views.cpp:67 src/league_ui_views.cpp:97
 msgid "Unable to refresh league standings."
 msgstr "לא ניתן לעדכן את טבלת הליגה."
 
-#: src/league_ui_views.cpp:112
+#: src/league_ui_views.cpp:107
 msgid "Generate a schedule to see the match list."
 msgstr "יש ליצור לוח משחקים כדי לראות את רשימת המשחקים."
 
-#: src/league_ui_views.cpp:122 src/league_ui_views.cpp:129
-#: src/league_ui_views.cpp:138 src/league_ui_views.cpp:192
-#: src/league_ui_views.cpp:214 src/league_ui_views.cpp:224
-#: src/league_ui_views.cpp:252
+#: src/league_ui_views.cpp:117 src/league_ui_views.cpp:124
+#: src/league_ui_views.cpp:133 src/league_ui_views.cpp:194
+#: src/league_ui_views.cpp:223 src/league_ui_views.cpp:235
+#: src/league_ui_views.cpp:263 src/league_ui_views.cpp:268
 msgid "Unable to refresh match rounds."
 msgstr "לא ניתן לעדכן את סיבובי המשחקים."
 
-#: src/league_ui_views.cpp:210
+#: src/league_ui_views.cpp:159 src/league_ui_views.cpp:160
+#: src/tournament_ui_views.cpp:61 src/tournament_ui_views.cpp:62
+msgid "Add a rack to player A"
+msgstr "הוספת משחקון לשחקן A"
+
+#: src/league_ui_views.cpp:168 src/league_ui_views.cpp:169
+#: src/tournament_ui_views.cpp:70 src/tournament_ui_views.cpp:71
+msgid "Add a rack to player B"
+msgstr "הוספת משחקון לשחקן B"
+
+#: src/league_ui_views.cpp:219
 #, c-format
 msgid "Round %zu"
 msgstr "סיבוב %zu"
 
-#: src/league_ui_views.cpp:247 src/tournament_ui_views.cpp:158
+#: src/league_ui_views.cpp:258 src/tournament_ui_views.cpp:160
 msgid "Bye"
 msgstr "חופשי"
 
-#: src/league_ui_views.cpp:247 src/tournament_ui_views.cpp:158
+#: src/league_ui_views.cpp:258 src/tournament_ui_views.cpp:160
 msgid "vs"
 msgstr "נגד"
 
@@ -360,140 +388,6 @@ msgstr "יש להזין שם שחקן לפני ההוספה."
 #: src/player_roster.cpp:178
 msgid "A roster can have at most 256 players."
 msgstr "הרשימה יכולה להכיל עד 256 שחקנים."
-
-#: src/tournament_ui.cpp:52
-msgid "Unable to assemble the tournament view."
-msgstr "לא ניתן להרכיב את תצוגת הטורניר."
-
-#: src/tournament_ui.cpp:74
-msgid "Single-elimination tournament"
-msgstr "טורניר בשיטת הדחה"
-
-#: src/tournament_ui.cpp:77
-msgid ""
-"Set up an independent roster, choose match length, and play through a "
-"bracket."
-msgstr "הגדירו רשימת שחקנים נפרדת, בחרו את אורך המשחק והתקדמו בעץ הטורניר."
-
-#: src/tournament_ui.cpp:84
-msgid "Tournament settings"
-msgstr "הגדרות טורניר"
-
-#: src/tournament_ui.cpp:86 src/tournament_ui.cpp:155
-msgid "Bracket"
-msgstr "עץ הטורניר"
-
-#: src/tournament_ui.cpp:119 src/tournament_ui.cpp:123
-msgid "Tournament name"
-msgstr "שם הטורניר"
-
-#: src/tournament_ui.cpp:132
-msgid "Choose an odd best-of rack count so every match has a winner."
-msgstr "בחרו מספר אי־זוגי של משחקונים כדי שבכל משחק יהיה מנצח."
-
-#: src/tournament_ui.cpp:141 src/tournament_ui.cpp:142
-msgid "Save tournament settings"
-msgstr "שמירת הגדרות הטורניר"
-
-#: src/tournament_ui.cpp:144 src/tournament_ui.cpp:145
-msgid "Generate or restart bracket"
-msgstr "יצירה או איפוס של עץ הטורניר"
-
-#: src/tournament_ui.cpp:148
-msgid ""
-"Saving settings clears this tournament's bracket. The league roster and "
-"results remain separate."
-msgstr ""
-"שמירת ההגדרות מאפסת את עץ הטורניר. רשימת השחקנים ותוצאות הליגה נשארות נפרדות."
-
-#: src/tournament_ui.cpp:161 src/tournament_ui.cpp:162
-#: src/tournament_ui.cpp:329
-msgid "Save tournament settings, then generate a bracket."
-msgstr "שמרו את הגדרות הטורניר ולאחר מכן צרו עץ טורניר."
-
-#: src/tournament_ui.cpp:170 src/tournament_ui.cpp:171
-msgid "Tournament round navigation"
-msgstr "ניווט בסיבובי הטורניר"
-
-#: src/tournament_ui.cpp:215
-msgid "Could not read tournament settings."
-msgstr "לא ניתן לקרוא את הגדרות הטורניר."
-
-#: src/tournament_ui.cpp:220 src/tournament_store.cpp:218
-msgid "Tournament names must be from 1 to 128 UTF-8 bytes."
-msgstr "שם הטורניר צריך להכיל בין 1 ל־128 בתי UTF-8."
-
-#: src/tournament_ui.cpp:236 src/tournament_store.cpp:222
-msgid "Add at least two tournament players."
-msgstr "הוסיפו לפחות שני שחקנים לטורניר."
-
-#: src/tournament_ui.cpp:240 src/tournament_store.cpp:226
-#: src/tournament_store.cpp:295
-msgid "A tournament can have at most 256 players."
-msgstr "בטורניר יכולים להשתתף עד 256 שחקנים."
-
-#: src/tournament_ui.cpp:244
-msgid "Tournament matches need an odd best-of rack count."
-msgstr "מספר המשחקונים במשחקי טורניר חייב להיות אי־זוגי."
-
-#: src/tournament_ui.cpp:254
-msgid "Tournament settings saved. The old bracket was cleared."
-msgstr "הגדרות הטורניר נשמרו ועץ הטורניר הקודם נמחק."
-
-#: src/tournament_ui.cpp:260
-msgid "Save tournament settings before generating the bracket."
-msgstr "שמרו את הגדרות הטורניר לפני יצירת העץ."
-
-#: src/tournament_ui.cpp:270 src/tournament_store.cpp:291
-msgid "Add and save at least two players first."
-msgstr "הוסיפו ושמרו תחילה לפחות שני שחקנים."
-
-#: src/tournament_ui.cpp:278
-msgid "Tournament bracket generated."
-msgstr "עץ הטורניר נוצר."
-
-#: src/tournament_ui.cpp:292
-msgid "Rack added to the tournament match."
-msgstr "נוסף משחקון למשחק בטורניר."
-
-#: src/tournament_ui.cpp:348
-#, c-format
-msgid "Champion: %s"
-msgstr "אלוף: %s"
-
-#: src/tournament_ui_views.cpp:22
-#, c-format
-msgid "Round %u"
-msgstr "סיבוב %u"
-
-#: src/tournament_ui_views.cpp:98 src/tournament_ui_views.cpp:121
-#: src/tournament_ui_views.cpp:130 src/tournament_ui_views.cpp:164
-msgid "Unable to refresh the tournament bracket."
-msgstr "לא ניתן לרענן את עץ הטורניר."
-
-#: src/tournament_ui_views.cpp:145 src/tournament_ui_views.cpp:148
-msgid "TBD"
-msgstr "ממתין"
-
-#: src/tournament_store.cpp:96
-msgid "Tournament storage operation failed"
-msgstr "פעולת שמירת הטורניר נכשלה"
-
-#: src/tournament_store.cpp:230
-msgid "Tournament matches require an odd rack count from 1 to 99."
-msgstr "במשחקי הטורניר נדרש מספר אי־זוגי של משחקונים, בין 1 ל־99."
-
-#: src/tournament_store.cpp:460 src/tournament_store.cpp:482
-msgid "This tournament match is not available."
-msgstr "משחק הטורניר הזה אינו זמין."
-
-#: src/tournament_store.cpp:500
-msgid "This tournament match is not ready for scoring."
-msgstr "משחק הטורניר הזה עדיין אינו מוכן להזנת תוצאה."
-
-#: src/tournament_store.cpp:508
-msgid "This tournament match has already ended."
-msgstr "משחק הטורניר הזה כבר הסתיים."
 
 #: src/store.cpp:36
 msgid "open database"
@@ -582,6 +476,155 @@ msgstr "קריאת תוצאת המשחקון"
 #: src/store.cpp:484
 msgid "save match rack"
 msgstr "שמירת תוצאת המשחקון"
+
+#: src/tournament_store.cpp:96
+msgid "Tournament storage operation failed"
+msgstr "פעולת שמירת הטורניר נכשלה"
+
+#: src/tournament_store.cpp:218 src/tournament_ui.cpp:78
+msgid "Tournament names must be from 1 to 128 UTF-8 bytes."
+msgstr "שם הטורניר צריך להכיל בין 1 ל־128 בתי UTF-8."
+
+#: src/tournament_store.cpp:222 src/tournament_ui.cpp:94
+msgid "Add at least two tournament players."
+msgstr "הוסיפו לפחות שני שחקנים לטורניר."
+
+#: src/tournament_store.cpp:226 src/tournament_store.cpp:295
+#: src/tournament_ui.cpp:98
+msgid "A tournament can have at most 256 players."
+msgstr "בטורניר יכולים להשתתף עד 256 שחקנים."
+
+#: src/tournament_store.cpp:230
+msgid "Tournament matches require an odd rack count from 1 to 99."
+msgstr "במשחקי הטורניר נדרש מספר אי־זוגי של משחקונים, בין 1 ל־99."
+
+#: src/tournament_store.cpp:291 src/tournament_ui.cpp:128
+msgid "Add and save at least two players first."
+msgstr "הוסיפו ושמרו תחילה לפחות שני שחקנים."
+
+#: src/tournament_store.cpp:460 src/tournament_store.cpp:482
+msgid "This tournament match is not available."
+msgstr "משחק הטורניר הזה אינו זמין."
+
+#: src/tournament_store.cpp:500
+msgid "This tournament match is not ready for scoring."
+msgstr "משחק הטורניר הזה עדיין אינו מוכן להזנת תוצאה."
+
+#: src/tournament_store.cpp:508
+msgid "This tournament match has already ended."
+msgstr "משחק הטורניר הזה כבר הסתיים."
+
+#: src/tournament_ui.cpp:73
+msgid "Could not read tournament settings."
+msgstr "לא ניתן לקרוא את הגדרות הטורניר."
+
+#: src/tournament_ui.cpp:102
+msgid "Tournament matches need an odd best-of rack count."
+msgstr "מספר המשחקונים במשחקי טורניר חייב להיות אי־זוגי."
+
+#: src/tournament_ui.cpp:112
+msgid "Tournament settings saved. The old bracket was cleared."
+msgstr "הגדרות הטורניר נשמרו ועץ הטורניר הקודם נמחק."
+
+#: src/tournament_ui.cpp:118
+msgid "Save tournament settings before generating the bracket."
+msgstr "שמרו את הגדרות הטורניר לפני יצירת העץ."
+
+#: src/tournament_ui.cpp:136
+msgid "Tournament bracket generated."
+msgstr "עץ הטורניר נוצר."
+
+#: src/tournament_ui.cpp:150
+msgid "Rack added to the tournament match."
+msgstr "נוסף משחקון למשחק בטורניר."
+
+#: src/tournament_ui.cpp:187 src/tournament_ui_pages.cpp:158
+#: src/tournament_ui_pages.cpp:159
+msgid "Save tournament settings, then generate a bracket."
+msgstr "שמרו את הגדרות הטורניר ולאחר מכן צרו עץ טורניר."
+
+#: src/tournament_ui.cpp:206
+#, c-format
+msgid "Champion: %s"
+msgstr "אלוף: %s"
+
+#: src/tournament_ui_pages.cpp:28 src/tournament_ui_pages.cpp:40
+#: src/tournament_ui_pages.cpp:134
+msgid "Unable to assemble the tournament view."
+msgstr "לא ניתן להרכיב את תצוגת הטורניר."
+
+#: src/tournament_ui_pages.cpp:50
+msgid "Single-elimination tournament"
+msgstr "טורניר בשיטת הדחה"
+
+#: src/tournament_ui_pages.cpp:54
+msgid ""
+"Set up an independent roster, choose match length, and play through a "
+"bracket."
+msgstr "הגדירו רשימת שחקנים נפרדת, בחרו את אורך המשחק והתקדמו בעץ הטורניר."
+
+#: src/tournament_ui_pages.cpp:61 src/tournament_ui_pages.cpp:98
+msgid "Tournament settings"
+msgstr "הגדרות טורניר"
+
+#: src/tournament_ui_pages.cpp:63 src/tournament_ui_pages.cpp:149
+msgid "Bracket"
+msgstr "עץ הטורניר"
+
+#: src/tournament_ui_pages.cpp:101 src/tournament_ui_pages.cpp:106
+msgid "Tournament name"
+msgstr "שם הטורניר"
+
+#: src/tournament_ui_pages.cpp:115
+msgid "Choose an odd best-of rack count so every match has a winner."
+msgstr "בחרו מספר אי־זוגי של משחקונים כדי שבכל משחק יהיה מנצח."
+
+#: src/tournament_ui_pages.cpp:124 src/tournament_ui_pages.cpp:125
+msgid "Save tournament settings"
+msgstr "שמירת הגדרות הטורניר"
+
+#: src/tournament_ui_pages.cpp:127 src/tournament_ui_pages.cpp:128
+msgid "Generate or restart bracket"
+msgstr "יצירה או איפוס של עץ הטורניר"
+
+#: src/tournament_ui_pages.cpp:139
+msgid ""
+"Saving settings clears this tournament's bracket. The league roster and "
+"results remain separate."
+msgstr ""
+"שמירת ההגדרות מאפסת את עץ הטורניר. רשימת השחקנים ותוצאות הליגה נשארות נפרדות."
+
+#: src/tournament_ui_pages.cpp:169 src/tournament_ui_pages.cpp:170
+msgid "Tournament round navigation"
+msgstr "ניווט בסיבובי הטורניר"
+
+#: src/tournament_ui_views.cpp:22
+#, c-format
+msgid "Round %u"
+msgstr "סיבוב %u"
+
+#: src/tournament_ui_views.cpp:91 src/tournament_ui_views.cpp:121
+#: src/tournament_ui_views.cpp:132 src/tournament_ui_views.cpp:166
+#: src/tournament_ui_views.cpp:171
+msgid "Unable to refresh the tournament bracket."
+msgstr "לא ניתן לרענן את עץ הטורניר."
+
+#: src/tournament_ui_views.cpp:147 src/tournament_ui_views.cpp:150
+msgid "TBD"
+msgstr "ממתין"
+
+#~ msgid "Choose a league or tournament, then manage players and results."
+#~ msgstr "בחרו ליגה או טורניר כדי לנהל שחקנים ותוצאות."
+
+#~ msgid "Keep your round-robin league and knockout tournaments separate."
+#~ msgstr "נתוני ליגה בשיטת כולם נגד כולם ונתוני טורניר הדחה נשמרים בנפרד."
+
+#~ msgid "Schedule a round robin and follow standings across the season."
+#~ msgstr "צרו לוח משחקים בשיטת כולם נגד כולם ועקבו אחר הדירוג לאורך העונה."
+
+#~ msgid ""
+#~ "Create a single-elimination bracket and advance winners round by round."
+#~ msgstr "צרו עץ טורניר בשיטת הדחה והעבירו את המנצחים בין הסיבובים."
 
 #~ msgid "No supported system font found; pass --font FONT_PATH."
 #~ msgstr "לא נמצא גופן מערכת נתמך; יש לציין --font נתיב_גופן."

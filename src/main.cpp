@@ -4,6 +4,7 @@
 #include <plainroot/core/log.hpp>
 #include <plainroot/i18n/i18n.h>
 #include <plainroot/toolkit/toolkit.h>
+#include <plainroot/ui/theme.h>
 
 #include <array>
 #include <cstdio>
@@ -139,17 +140,21 @@ int main(int argc, char** argv) {
   window_options.struct_size = sizeof(window_options);
   window_options.title = _("Billiards Manager");
   window_options.app_id = "org.plainroot.Billiards";
-  window_options.initial_width = 980;
-  window_options.initial_height = 900;
+  window_options.initial_width = 1180;
+  window_options.initial_height = 820;
   window_options.minimum_width = 680;
   window_options.minimum_height = 600;
   window_options.maximum_width = 1440;
-  window_options.maximum_height = 1400;
-  window_options.content_max_width = 1120;
+  window_options.maximum_height = 1200;
+  window_options.content_max_width = 0.0F;
   window_options.ui_context = ui.context();
-  window_options.clear_color[0] = 0.055F;
-  window_options.clear_color[1] = 0.065F;
-  window_options.clear_color[2] = 0.085F;
+  if (plainroot_ui_context_theme_color_v3(
+          ui.context(), PLAINROOT_UI_COLOR_SURFACE_V3,
+          window_options.clear_color) != PLAINROOT_UI_RESULT_OK) {
+    log(PLAINROOT_LOG_LEVEL_ERROR, "window", "Unable to read the UI surface color.");
+    plainroot_toolkit_application_destroy(application);
+    return 1;
+  }
   window_options.clear_color[3] = 1.0F;
 
   WindowBinding binding;
@@ -162,6 +167,14 @@ int main(int argc, char** argv) {
     return 1;
   }
   binding.window = window;
+  if (plainroot_toolkit_navigation_host_attach_window_v1(
+          ui.navigation_host(), window) != PLAINROOT_TOOLKIT_RESULT_OK) {
+    log(PLAINROOT_LOG_LEVEL_ERROR, "window",
+        "Unable to attach the adaptive navigation host.");
+    (void)plainroot_toolkit_window_destroy(window);
+    plainroot_toolkit_application_destroy(application);
+    return 1;
+  }
 
   log(PLAINROOT_LOG_LEVEL_INFO, "startup",
       "starting Billiards Manager");

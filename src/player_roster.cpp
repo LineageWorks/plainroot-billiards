@@ -72,7 +72,7 @@ bool PlayerRoster::build(plainroot_ui_context* context,
       scroll == nullptr || list_ == nullptr || clear == nullptr ||
       plainroot_ui_widget_set_accessible_name_v1(
           scroll, _("Players"), length(_("Players"))) != PLAINROOT_UI_RESULT_OK ||
-      plainroot_ui_button_set_style_v1(add, PLAINROOT_UI_BUTTON_STYLE_FLAT) !=
+      plainroot_ui_button_set_style_v1(add, PLAINROOT_UI_BUTTON_STYLE_FILLED) !=
           PLAINROOT_UI_RESULT_OK ||
       plainroot_ui_button_set_style_v1(clear, PLAINROOT_UI_BUTTON_STYLE_FLAT) !=
           PLAINROOT_UI_RESULT_OK ||

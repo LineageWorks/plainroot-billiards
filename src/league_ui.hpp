@@ -1,5 +1,6 @@
 #pragma once
 
+#include <plainroot/toolkit/toolkit.h>
 #include <plainroot/ui/widgets.h>
 
 #include <cstdint>
@@ -25,18 +26,22 @@ class LeagueUi final {
                   Store* store, TournamentStore* tournament_store,
                   std::string* error);
   plainroot_ui_context* context() const noexcept { return context_; }
+  plainroot_toolkit_navigation_host* navigation_host() const noexcept {
+    return navigation_host_;
+  }
 
  private:
   bool build(std::string* error);
   bool build_setup_page(plainroot_ui_widget* parent, std::string* error);
   bool build_matches_page(plainroot_ui_widget* parent, std::string* error);
   bool build_standings_page(plainroot_ui_widget* parent, std::string* error);
-  plainroot_ui_widget* create_page(plainroot_ui_widget* tab,
-                                   std::string* error);
+  plainroot_ui_widget* create_tab_page(plainroot_ui_widget* tab,
+                                       std::string* error);
   bool append(plainroot_ui_widget* parent, plainroot_ui_widget* child,
               std::string* error);
   bool add_label(plainroot_ui_widget* parent, const char* text,
-                 std::uint32_t color_role, std::string* error);
+                 std::uint32_t color_role, std::string* error,
+                 std::uint32_t typography = PLAINROOT_UI_LABEL_BODY);
   bool load_league_setup(std::string* error);
   void save_league();
   void generate_schedule();
@@ -63,6 +68,7 @@ class LeagueUi final {
   static void on_open_tournament(void* data, plainroot_ui_widget* button);
 
   struct MatchRowWidgets {
+    plainroot_ui_widget* layout = nullptr;
     plainroot_ui_widget* number = nullptr;
     plainroot_ui_widget* player_a = nullptr;
     plainroot_ui_widget* add_rack_a = nullptr;
@@ -77,7 +83,7 @@ class LeagueUi final {
   Store* store_ = nullptr;
   TournamentStore* tournament_store_ = nullptr;
   plainroot_ui_context* context_ = nullptr;
-  plainroot_ui_widget* tabs_ = nullptr;
+  plainroot_toolkit_navigation_host* navigation_host_ = nullptr;
   plainroot_ui_widget* league_tabs_ = nullptr;
   PlayerRoster roster_;
   plainroot_ui_widget* racks_per_match_selector_ = nullptr;

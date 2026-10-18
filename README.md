@@ -5,12 +5,14 @@ and single-elimination tournaments.
 
 ## Current features
 
-- Set up and save a roster with one player name per line, and choose a
-  best-of rack count from 1 to 99. Saving the league setup resets its schedule
-  and results.
+- Add and remove players in a roster, and choose a best-of rack count from 1
+  to 99. Saving the league setup resets its schedule and results.
 - Generate a single round-robin schedule. Odd-sized leagues include one bye
   per round.
-- Switch between the League, Matches, and Standings views.
+- Navigate between Home, League, and Tournament with the toolkit's adaptive
+  navigation. League and tournament workflows keep their own tabs.
+- Follow Material Design 3 foundations with semantic theme colors, adaptive
+  navigation, typography roles, content cards, and list rows.
 - Review ranked results in a scrollable table with points, wins, draws, losses,
   and rack difference.
 - Award a rack to either player directly from a round row. Scores save as racks

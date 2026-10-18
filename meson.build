@@ -12,8 +12,8 @@ project(
   ],
 )
 
-toolkit_dep = dependency('plainroot-toolkit', version: '>= 0.2.0')
-ui_dep = dependency('plainroot-ui', version: '>= 0.6.0')
+toolkit_dep = dependency('plainroot-toolkit', version: '>= 0.14.0')
+ui_dep = dependency('plainroot-ui', version: '>= 0.21.0')
 core_dep = dependency('plainroot-core', version: '>= 0.1.0')
 i18n_dep = dependency('plainroot-i18n', version: '>= 0.1.0')
 sqlite_dep = dependency('sqlite3')
@@ -35,6 +35,7 @@ executable(
     'src/standings.cpp',
     'src/tournament_store.cpp',
     'src/tournament_ui.cpp',
+    'src/tournament_ui_pages.cpp',
     'src/tournament_ui_views.cpp',
   ],
   include_directories: include_directories('src'),

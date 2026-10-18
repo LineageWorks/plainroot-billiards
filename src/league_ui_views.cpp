@@ -39,14 +39,9 @@ std::string format_match_rules(const char* translated_format,
 }
 
 bool set_rack_button(plainroot_ui_widget* button, bool active) {
-  const char* text = active ? "+" : "";
-  const auto style = active ? PLAINROOT_UI_BUTTON_STYLE_OUTLINED
-                            : PLAINROOT_UI_BUTTON_STYLE_FLAT;
-  return plainroot_ui_widget_set_text_v1(button, text, length(text)) ==
+  return plainroot_ui_widget_set_visible_v1(button, active ? 1 : 0) ==
              PLAINROOT_UI_RESULT_OK &&
          plainroot_ui_widget_set_enabled_v1(button, active ? 1 : 0) ==
-             PLAINROOT_UI_RESULT_OK &&
-         plainroot_ui_button_set_style_v1(button, style) ==
              PLAINROOT_UI_RESULT_OK;
 }
 
@@ -144,42 +139,49 @@ void LeagueUi::refresh_rounds(const std::vector<Player>& players,
 bool LeagueUi::ensure_match_row(std::size_t index) {
   if (index < match_rows_.size()) return true;
   MatchRowWidgets row;
-  auto* layout = plainroot_ui_grid_create_v1(context_, 3, 8.0F, 0.0F, 0.0F);
-  auto* player_a_group = plainroot_ui_box_create_v1(
-      context_, PLAINROOT_UI_AXIS_HORIZONTAL, 8.0F, 0.0F);
+  auto* layout = plainroot_ui_list_item_create_v1(context_, 0.0F);
+  row.layout = layout;
+  auto* player_a_alignment = plainroot_ui_alignment_create_v1(
+      context_, PLAINROOT_UI_ALIGN_START, PLAINROOT_UI_ALIGN_STRETCH, 1.0F);
   auto* score_alignment = plainroot_ui_alignment_create_v1(
       context_, PLAINROOT_UI_ALIGN_CENTER, PLAINROOT_UI_ALIGN_STRETCH, 0.0F);
   auto* score_group = plainroot_ui_box_create_v1(
       context_, PLAINROOT_UI_AXIS_HORIZONTAL, 8.0F, 0.0F);
   auto* player_b_alignment = plainroot_ui_alignment_create_v1(
-      context_, PLAINROOT_UI_ALIGN_END, PLAINROOT_UI_ALIGN_STRETCH, 0.0F);
+      context_, PLAINROOT_UI_ALIGN_END, PLAINROOT_UI_ALIGN_STRETCH, 1.0F);
+  auto* player_a_group = plainroot_ui_box_create_v1(
+      context_, PLAINROOT_UI_AXIS_HORIZONTAL, 8.0F, 1.0F);
   row.number = plainroot_ui_label_create_v1(
       context_, "", 0, PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, 0.0F);
   row.player_a = plainroot_ui_label_create_v1(
       context_, "", 0, PLAINROOT_UI_COLOR_ON_SURFACE_V3, 1.0F);
-  row.add_rack_a =
-      plainroot_ui_button_create_v1(context_, "+", 1, 0.0F, on_add_rack, this);
+  row.add_rack_a = plainroot_ui_icon_button_create_v1(
+      context_, PLAINROOT_UI_ICON_ADD, _("Add a rack to player A"),
+      length(_("Add a rack to player A")), 0.0F, on_add_rack, this);
   row.score_a = plainroot_ui_label_create_v1(
       context_, "", 0, PLAINROOT_UI_COLOR_PRIMARY_V3, 0.0F);
   row.versus = plainroot_ui_label_create_v1(
       context_, "", 0, PLAINROOT_UI_COLOR_ON_SURFACE_VARIANT_V3, 0.0F);
   row.score_b = plainroot_ui_label_create_v1(
       context_, "", 0, PLAINROOT_UI_COLOR_PRIMARY_V3, 0.0F);
-  row.add_rack_b =
-      plainroot_ui_button_create_v1(context_, "+", 1, 0.0F, on_add_rack, this);
+  row.add_rack_b = plainroot_ui_icon_button_create_v1(
+      context_, PLAINROOT_UI_ICON_ADD, _("Add a rack to player B"),
+      length(_("Add a rack to player B")), 0.0F, on_add_rack, this);
   row.player_b = plainroot_ui_label_create_v1(
-      context_, "", 0, PLAINROOT_UI_COLOR_ON_SURFACE_V3, 0.0F);
+      context_, "", 0, PLAINROOT_UI_COLOR_ON_SURFACE_V3, 1.0F);
   std::string error;
-  if (layout == nullptr || player_a_group == nullptr ||
+  if (layout == nullptr || player_a_alignment == nullptr ||
+      player_a_group == nullptr ||
       score_alignment == nullptr || score_group == nullptr ||
       player_b_alignment == nullptr || row.number == nullptr ||
       row.player_a == nullptr || row.add_rack_a == nullptr ||
       row.score_a == nullptr || row.versus == nullptr ||
       row.score_b == nullptr || row.add_rack_b == nullptr ||
       row.player_b == nullptr || !append(rounds_list_, layout, &error) ||
-      !append(layout, player_a_group, &error) ||
+      !append(layout, player_a_alignment, &error) ||
       !append(layout, score_alignment, &error) ||
       !append(layout, player_b_alignment, &error) ||
+      !append(player_a_alignment, player_a_group, &error) ||
       !append(player_a_group, row.number, &error) ||
       !append(player_a_group, row.player_a, &error) ||
       !append(score_alignment, score_group, &error) ||
@@ -192,6 +194,13 @@ bool LeagueUi::ensure_match_row(std::size_t index) {
     set_status(error.empty() ? _("Unable to refresh match rounds.") : error);
     return false;
   }
+  (void)plainroot_ui_widget_set_visible_v1(layout, 0);
+  (void)plainroot_ui_label_set_typography_v1(
+      row.score_a, PLAINROOT_UI_LABEL_TITLE_LARGE);
+  (void)plainroot_ui_label_set_typography_v1(
+      row.versus, PLAINROOT_UI_LABEL_LABEL_LARGE);
+  (void)plainroot_ui_label_set_typography_v1(
+      row.score_b, PLAINROOT_UI_LABEL_TITLE_LARGE);
   (void)set_rack_button(row.add_rack_a, false);
   (void)set_rack_button(row.add_rack_b, false);
   match_rows_.push_back(row);
@@ -216,7 +225,9 @@ void LeagueUi::show_round_page(std::uint32_t page_index) {
   }
 
   for (auto& row : match_rows_) {
-    if (!set_text(row.number, "") || !set_text(row.player_a, "") ||
+    if (plainroot_ui_widget_set_visible_v1(row.layout, 0) !=
+            PLAINROOT_UI_RESULT_OK ||
+        !set_text(row.number, "") || !set_text(row.player_a, "") ||
         !set_text(row.score_a, "") || !set_text(row.versus, "") ||
         !set_text(row.score_b, "") || !set_text(row.player_b, "") ||
         !set_rack_button(row.add_rack_a, false) ||
@@ -249,6 +260,11 @@ void LeagueUi::show_round_page(std::uint32_t page_index) {
         !set_text(row.player_b, item->player_b) ||
         !set_rack_button(row.add_rack_a, !item->bye && !item->finished) ||
         !set_rack_button(row.add_rack_b, !item->bye && !item->finished)) {
+      set_status(_("Unable to refresh match rounds."));
+      return;
+    }
+    if (plainroot_ui_widget_set_visible_v1(row.layout, 1) !=
+        PLAINROOT_UI_RESULT_OK) {
       set_status(_("Unable to refresh match rounds."));
       return;
     }

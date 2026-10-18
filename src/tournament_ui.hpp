@@ -23,7 +23,8 @@ class TournamentUi final {
   bool append(plainroot_ui_widget* parent, plainroot_ui_widget* child,
               std::string* error);
   bool add_label(plainroot_ui_widget* parent, const char* text,
-                 std::uint32_t color, std::string* error);
+                 std::uint32_t color, std::string* error,
+                 std::uint32_t typography = PLAINROOT_UI_LABEL_BODY);
   bool ensure_match_row(std::size_t index);
   void save_setup();
   void generate_bracket();
@@ -42,6 +43,7 @@ class TournamentUi final {
                               std::uint32_t page_count);
 
   struct MatchRow {
+    plainroot_ui_widget* layout = nullptr;
     plainroot_ui_widget* player_a = nullptr;
     plainroot_ui_widget* add_rack_a = nullptr;
     plainroot_ui_widget* score_a = nullptr;
