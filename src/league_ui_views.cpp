@@ -141,14 +141,16 @@ bool LeagueUi::ensure_match_row(std::size_t index) {
   MatchRowWidgets row;
   auto* layout = plainroot_ui_list_item_create_v1(context_, 0.0F);
   row.layout = layout;
+  auto* columns =
+      plainroot_ui_grid_create_v1(context_, 3, 0.0F, 0.0F, 1.0F);
   auto* player_a_alignment = plainroot_ui_alignment_create_v1(
-      context_, PLAINROOT_UI_ALIGN_START, PLAINROOT_UI_ALIGN_STRETCH, 1.0F);
+      context_, PLAINROOT_UI_ALIGN_START, PLAINROOT_UI_ALIGN_STRETCH, 0.0F);
   auto* score_alignment = plainroot_ui_alignment_create_v1(
       context_, PLAINROOT_UI_ALIGN_CENTER, PLAINROOT_UI_ALIGN_STRETCH, 0.0F);
   auto* score_group = plainroot_ui_box_create_v1(
       context_, PLAINROOT_UI_AXIS_HORIZONTAL, 8.0F, 0.0F);
   auto* player_b_alignment = plainroot_ui_alignment_create_v1(
-      context_, PLAINROOT_UI_ALIGN_END, PLAINROOT_UI_ALIGN_STRETCH, 1.0F);
+      context_, PLAINROOT_UI_ALIGN_END, PLAINROOT_UI_ALIGN_STRETCH, 0.0F);
   auto* player_a_group = plainroot_ui_box_create_v1(
       context_, PLAINROOT_UI_AXIS_HORIZONTAL, 8.0F, 1.0F);
   row.number = plainroot_ui_label_create_v1(
@@ -170,7 +172,7 @@ bool LeagueUi::ensure_match_row(std::size_t index) {
   row.player_b = plainroot_ui_label_create_v1(
       context_, "", 0, PLAINROOT_UI_COLOR_ON_SURFACE_V3, 1.0F);
   std::string error;
-  if (layout == nullptr || player_a_alignment == nullptr ||
+  if (layout == nullptr || columns == nullptr || player_a_alignment == nullptr ||
       player_a_group == nullptr ||
       score_alignment == nullptr || score_group == nullptr ||
       player_b_alignment == nullptr || row.number == nullptr ||
@@ -178,9 +180,10 @@ bool LeagueUi::ensure_match_row(std::size_t index) {
       row.score_a == nullptr || row.versus == nullptr ||
       row.score_b == nullptr || row.add_rack_b == nullptr ||
       row.player_b == nullptr || !append(rounds_list_, layout, &error) ||
-      !append(layout, player_a_alignment, &error) ||
-      !append(layout, score_alignment, &error) ||
-      !append(layout, player_b_alignment, &error) ||
+      !append(layout, columns, &error) ||
+      !append(columns, player_a_alignment, &error) ||
+      !append(columns, score_alignment, &error) ||
+      !append(columns, player_b_alignment, &error) ||
       !append(player_a_alignment, player_a_group, &error) ||
       !append(player_a_group, row.number, &error) ||
       !append(player_a_group, row.player_a, &error) ||
