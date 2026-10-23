@@ -42,13 +42,18 @@ void BilliardsApplication::add_league_player() {
                translated("Player names must be unique."));
     return;
   }
-  league_players_.push_back(std::move(name));
-  league_setup_dirty_ = true;
+  if (!reset_view_validation(View::league_setup)) {
+    set_status(StateKey::league_players_status,
+               translated("Unable to validate the form."));
+    return;
+  }
   std::array<char, 256> error{};
   (void)plainroot_toolkit_lua_view_reset_binding_v1(
       views_[static_cast<std::size_t>(View::league_setup)],
       "league_player_name", sizeof("league_player_name") - 1, error.data(),
       error.size());
+  league_players_.push_back(std::move(name));
+  league_setup_dirty_ = true;
   update_league_players();
   set_status(StateKey::league_players_status,
              league_players_.size() < 2

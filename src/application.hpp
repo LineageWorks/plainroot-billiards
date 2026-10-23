@@ -126,6 +126,7 @@ class BilliardsApplication final {
   bool get_state_text(StateKey key, std::string* value) const;
   bool get_state_number(StateKey key, double* value) const;
   bool reset_view_form(View view);
+  bool reset_view_validation(View view);
   bool accept_view_form(View view);
   bool validate_view(View view);
   bool get_view_text(View view, std::string_view binding,

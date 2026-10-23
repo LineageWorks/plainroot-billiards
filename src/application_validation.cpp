@@ -68,6 +68,15 @@ bool BilliardsApplication::reset_view_form(View view) {
          PLAINROOT_TOOLKIT_LUA_RESULT_OK;
 }
 
+bool BilliardsApplication::reset_view_validation(View view) {
+  const auto index = static_cast<std::size_t>(view);
+  if (views_[index] == nullptr) return false;
+  std::array<char, 512> error{};
+  return plainroot_toolkit_lua_view_reset_validation_v1(
+             views_[index], error.data(), error.size()) ==
+         PLAINROOT_TOOLKIT_LUA_RESULT_OK;
+}
+
 bool BilliardsApplication::accept_view_form(View view) {
   const auto index = static_cast<std::size_t>(view);
   if (views_[index] == nullptr) return false;
