@@ -24,6 +24,7 @@ constexpr float kContentMaximumWidth = 960.0F;
 constexpr size_t kMaximumStylesheetBytes = 256 * 1024;
 
 std::string_view translated(std::string_view message) {
+  if (message.empty()) return {};
   const std::string source(message);
   const char* result =
       plainroot_i18n_gettext_v1("plainroot-billiards", source.c_str());

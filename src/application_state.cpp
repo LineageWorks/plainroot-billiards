@@ -24,6 +24,7 @@ constexpr std::array<const char*, 13> kStateNames{{"league.racks",
                  "tournament.champion"}};
 
 std::string_view translated(const char* message) {
+  if (message == nullptr || message[0] == '\0') return {};
   const char* result =
       plainroot_i18n_gettext_v1("plainroot-billiards", message);
   return result == nullptr || result == message ? std::string_view(message)

@@ -16,6 +16,7 @@ billiards_action_definitions(uint32_t* count);
 namespace {
 
 std::string_view translated(std::string_view message) {
+  if (message.empty()) return {};
   const std::string source(message);
   const char* result =
       plainroot_i18n_gettext_v1("plainroot-billiards", source.c_str());
@@ -195,6 +196,9 @@ bool BilliardsApplication::create_view(
       *error = translated("Unable to create a Lua billiards view.");
       error->append(": ");
       error->append(message.data());
+      error->append(" (");
+      error->append(file_name);
+      error->append(")");
     }
     return false;
   }
@@ -220,6 +224,11 @@ const char* BilliardsApplication::translate_lua_message(
   if (message == nullptr || translated_length == nullptr) return nullptr;
   try {
     thread_local std::string translated_message;
+    if (message_length == 0) {
+      translated_message.clear();
+      *translated_length = 0;
+      return translated_message.c_str();
+    }
     const std::string source(message, message_length);
     const char* result =
         plainroot_i18n_gettext_v1("plainroot-billiards", source.c_str());
