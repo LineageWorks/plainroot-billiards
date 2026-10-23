@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-billiards 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 22:45+0300\n"
+"POT-Creation-Date: 2026-10-23 22:56+0300\n"
 "PO-Revision-Date: 2026-10-12 22:07+0300\n"
 "Last-Translator: PlainrootDE contributors\n"
 "Language-Team: Russian\n"
@@ -13,12 +13,12 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 
-#: src/main.cpp:47 src/translation_strings.cpp:105
+#: src/main.cpp:47 src/translation_strings.cpp:113
 msgid "Usage: plainroot-billiards [--data-dir PATH] [--font FONT_PATH]"
 msgstr ""
 "Использование: plainroot-billiards [--data-dir ПУТЬ] [--font ПУТЬ_К_ШРИФТУ]"
 
-#: src/main.cpp:80 src/translation_strings.cpp:106
+#: src/main.cpp:80 src/translation_strings.cpp:114
 msgid "No home directory is available for billiards data."
 msgstr "Для данных бильярда недоступен домашний каталог."
 
@@ -70,7 +70,7 @@ msgstr "Настройка лиги"
 msgid "Matches"
 msgstr "Матчи"
 
-#: src/translation_strings.cpp:18
+#: src/translation_strings.cpp:18 src/translation_strings.cpp:73
 msgid "Standings"
 msgstr "Турнирная таблица"
 
@@ -264,16 +264,16 @@ msgstr "Не удалось создать экран бильярдного п�
 msgid "Unable to observe billiards form changes."
 msgstr "Не удалось отслеживать изменения формы бильярдного приложения."
 
-#: src/translation_strings.cpp:65 src/translation_strings.cpp:88
+#: src/translation_strings.cpp:65 src/translation_strings.cpp:96
 msgid "Unable to validate the form."
 msgstr "Не удалось проверить форму."
 
-#: src/translation_strings.cpp:66 src/translation_strings.cpp:80
-#: src/translation_strings.cpp:81
+#: src/translation_strings.cpp:66 src/translation_strings.cpp:88
+#: src/translation_strings.cpp:89
 msgid "Unable to read the player name."
 msgstr "Не удалось прочитать имя игрока."
 
-#: src/translation_strings.cpp:67 src/translation_strings.cpp:82
+#: src/translation_strings.cpp:67 src/translation_strings.cpp:90
 msgid "A billiards roster can have at most 256 players."
 msgstr "В списке игроков может быть не более 256 участников."
 
@@ -297,120 +297,144 @@ msgstr "Не удалось обновить сетку турнира."
 msgid "vs"
 msgstr "против"
 
-#: src/translation_strings.cpp:73
-msgid ""
-"Played: %1 · Wins: %2 · Draws: %3 · Losses: %4 · Points: %5 · Rack "
-"difference: %6"
-msgstr ""
-"Матчи: %1 · Победы: %2 · Ничьи: %3 · Поражения: %4 · Очки: %5 · Разница "
-"партий: %6"
-
 #: src/translation_strings.cpp:74
+msgid "Rank"
+msgstr "Место"
+
+#: src/translation_strings.cpp:75
+msgid "Player"
+msgstr "Игрок"
+
+#: src/translation_strings.cpp:76
+msgid "Played"
+msgstr "Сыграно"
+
+#: src/translation_strings.cpp:77
+msgid "Wins"
+msgstr "Победы"
+
+#: src/translation_strings.cpp:78
+msgid "Draws"
+msgstr "Ничьи"
+
+#: src/translation_strings.cpp:79
+msgid "Losses"
+msgstr "Поражения"
+
+#: src/translation_strings.cpp:80
+msgid "Rack difference"
+msgstr "Разница партий"
+
+#: src/translation_strings.cpp:81
+msgid "Points"
+msgstr "Очки"
+
+#: src/translation_strings.cpp:82
 msgid "Winner: %1"
 msgstr "Победитель: %1"
 
-#: src/translation_strings.cpp:75
+#: src/translation_strings.cpp:83
 msgid "Bye"
 msgstr "Пропуск тура"
 
-#: src/translation_strings.cpp:76
+#: src/translation_strings.cpp:84
 msgid "TBD"
 msgstr "Ожидается"
 
-#: src/translation_strings.cpp:77
+#: src/translation_strings.cpp:85
 msgid "Unable to queue the requested action."
 msgstr "Не удалось поставить действие в очередь."
 
-#: src/translation_strings.cpp:78
+#: src/translation_strings.cpp:86
 msgid "The requested action could not be completed."
 msgstr "Не удалось выполнить запрошенное действие."
 
-#: src/translation_strings.cpp:79
+#: src/translation_strings.cpp:87
 msgid "Unable to read tournament settings."
 msgstr "Не удалось прочитать настройки турнира."
 
-#: src/translation_strings.cpp:83
+#: src/translation_strings.cpp:91
 msgid "Player names must be unique."
 msgstr "Имена игроков должны быть уникальными."
 
-#: src/translation_strings.cpp:84
+#: src/translation_strings.cpp:92
 msgid "Add at least two players before saving the roster."
 msgstr "Добавьте не менее двух игроков, прежде чем сохранять список."
 
-#: src/translation_strings.cpp:85 src/tournament_store.cpp:223
+#: src/translation_strings.cpp:93 src/tournament_store.cpp:223
 msgid "Add at least two tournament players."
 msgstr "Добавьте не менее двух игроков турнира."
 
-#: src/translation_strings.cpp:86
+#: src/translation_strings.cpp:94
 msgid "Choose a rack count from 1 to 99."
 msgstr "Выберите число партий от 1 до 99."
 
-#: src/translation_strings.cpp:87 src/tournament_store.cpp:231
+#: src/translation_strings.cpp:95 src/tournament_store.cpp:231
 msgid "Tournament matches require an odd rack count from 1 to 99."
 msgstr "Для матчей турнира нужно нечётное число партий от 1 до 99."
 
-#: src/translation_strings.cpp:89
+#: src/translation_strings.cpp:97
 msgid "Save at least two players first."
 msgstr "Сначала сохраните не менее двух игроков."
 
-#: src/translation_strings.cpp:90
+#: src/translation_strings.cpp:98
 msgid "Generate a schedule to see standings."
 msgstr "Создайте расписание, чтобы увидеть турнирную таблицу."
 
-#: src/translation_strings.cpp:91
+#: src/translation_strings.cpp:99
 msgid "Save the league setup before generating a schedule."
 msgstr "Сохраните настройки лиги перед созданием расписания."
 
-#: src/translation_strings.cpp:92
+#: src/translation_strings.cpp:100
 msgid "Save tournament settings, then generate a bracket."
 msgstr "Сохраните настройки турнира, затем создайте сетку."
 
-#: src/translation_strings.cpp:93
+#: src/translation_strings.cpp:101
 msgid "Save tournament settings before generating the bracket."
 msgstr "Сначала сохраните настройки турнира, затем создайте сетку."
 
-#: src/translation_strings.cpp:94 src/tournament_store.cpp:292
+#: src/translation_strings.cpp:102 src/tournament_store.cpp:292
 msgid "Add and save at least two players first."
 msgstr "Сначала добавьте и сохраните не менее двух игроков."
 
-#: src/translation_strings.cpp:95
+#: src/translation_strings.cpp:103
 msgid "League saved. The previous schedule and results were cleared."
 msgstr "Лига сохранена. Предыдущее расписание и результаты удалены."
 
-#: src/translation_strings.cpp:96
+#: src/translation_strings.cpp:104
 msgid "Round-robin schedule generated."
 msgstr "Расписание по круговой системе составлено."
 
-#: src/translation_strings.cpp:97
+#: src/translation_strings.cpp:105
 msgid "Tournament settings saved. The old bracket was cleared."
 msgstr "Настройки турнира сохранены. Предыдущая сетка очищена."
 
-#: src/translation_strings.cpp:98
+#: src/translation_strings.cpp:106
 msgid "Tournament bracket generated."
 msgstr "Сетка турнира создана."
 
-#: src/translation_strings.cpp:99
+#: src/translation_strings.cpp:107
 msgid "This match has already ended."
 msgstr "Этот матч уже завершён."
 
-#: src/translation_strings.cpp:100
+#: src/translation_strings.cpp:108
 msgid "Rack added to the match."
 msgstr "Партия добавлена в матч."
 
-#: src/translation_strings.cpp:101
+#: src/translation_strings.cpp:109
 msgid "Rack added to the tournament match."
 msgstr "Партия добавлена в матч турнира."
 
-#: src/translation_strings.cpp:102
+#: src/translation_strings.cpp:110
 #, c-format
 msgid "Storage error: %s"
 msgstr "Ошибка хранилища: %s"
 
-#: src/translation_strings.cpp:103
+#: src/translation_strings.cpp:111
 msgid "Unable to create the application state."
 msgstr "Не удалось создать состояние приложения."
 
-#: src/translation_strings.cpp:104
+#: src/translation_strings.cpp:112
 msgid "Unable to create a window."
 msgstr "Не удалось создать окно."
 
@@ -522,6 +546,13 @@ msgstr "Прочитать счёт партии"
 msgid "save match rack"
 msgstr "Сохранить результат партии"
 
+#~ msgid ""
+#~ "Played: %1 · Wins: %2 · Draws: %3 · Losses: %4 · Points: %5 · Rack "
+#~ "difference: %6"
+#~ msgstr ""
+#~ "Матчи: %1 · Победы: %2 · Ничьи: %3 · Поражения: %4 · Очки: %5 · Разница "
+#~ "партий: %6"
+
 #~ msgid "Add a rack to player A"
 #~ msgstr "Добавить партию игроку A"
 
@@ -594,27 +625,6 @@ msgstr "Сохранить результат партии"
 
 #~ msgid "Save match score"
 #~ msgstr "Сохранить счёт матча"
-
-#~ msgid "Rank"
-#~ msgstr "Место"
-
-#~ msgid "Player"
-#~ msgstr "Игрок"
-
-#~ msgid "Points"
-#~ msgstr "Очки"
-
-#~ msgid "Wins"
-#~ msgstr "Победы"
-
-#~ msgid "Draws"
-#~ msgstr "Ничьи"
-
-#~ msgid "Losses"
-#~ msgstr "Поражения"
-
-#~ msgid "Rack difference"
-#~ msgstr "Разница партий"
 
 #~ msgid "League standings"
 #~ msgstr "Турнирная таблица"

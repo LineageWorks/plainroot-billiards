@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-billiards 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 22:45+0300\n"
+"POT-Creation-Date: 2026-10-23 22:56+0300\n"
 "PO-Revision-Date: 2026-10-12 22:07+0300\n"
 "Last-Translator: PlainrootDE contributors\n"
 "Language-Team: German\n"
@@ -12,11 +12,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/main.cpp:47 src/translation_strings.cpp:105
+#: src/main.cpp:47 src/translation_strings.cpp:113
 msgid "Usage: plainroot-billiards [--data-dir PATH] [--font FONT_PATH]"
 msgstr "Aufruf: plainroot-billiards [--data-dir PFAD] [--font SCHRIFT_PFAD]"
 
-#: src/main.cpp:80 src/translation_strings.cpp:106
+#: src/main.cpp:80 src/translation_strings.cpp:114
 msgid "No home directory is available for billiards data."
 msgstr "Für die Billarddaten ist kein Benutzerverzeichnis verfügbar."
 
@@ -68,7 +68,7 @@ msgstr "Liga einrichten"
 msgid "Matches"
 msgstr "Spiele"
 
-#: src/translation_strings.cpp:18
+#: src/translation_strings.cpp:18 src/translation_strings.cpp:73
 msgid "Standings"
 msgstr "Tabelle"
 
@@ -263,16 +263,16 @@ msgstr "Die Lua-Ansicht für Billard konnte nicht erstellt werden."
 msgid "Unable to observe billiards form changes."
 msgstr "Änderungen am Billard-Formular konnten nicht beobachtet werden."
 
-#: src/translation_strings.cpp:65 src/translation_strings.cpp:88
+#: src/translation_strings.cpp:65 src/translation_strings.cpp:96
 msgid "Unable to validate the form."
 msgstr "Das Formular konnte nicht überprüft werden."
 
-#: src/translation_strings.cpp:66 src/translation_strings.cpp:80
-#: src/translation_strings.cpp:81
+#: src/translation_strings.cpp:66 src/translation_strings.cpp:88
+#: src/translation_strings.cpp:89
 msgid "Unable to read the player name."
 msgstr "Der Spielername konnte nicht gelesen werden."
 
-#: src/translation_strings.cpp:67 src/translation_strings.cpp:82
+#: src/translation_strings.cpp:67 src/translation_strings.cpp:90
 msgid "A billiards roster can have at most 256 players."
 msgstr "Eine Billard-Spielerliste darf höchstens 256 Spieler enthalten."
 
@@ -296,127 +296,151 @@ msgstr "Der Turnierbaum konnte nicht aktualisiert werden."
 msgid "vs"
 msgstr "gegen"
 
-#: src/translation_strings.cpp:73
-msgid ""
-"Played: %1 · Wins: %2 · Draws: %3 · Losses: %4 · Points: %5 · Rack "
-"difference: %6"
-msgstr ""
-"Spiele: %1 · Siege: %2 · Unentschieden: %3 · Niederlagen: %4 · Punkte: %5 · "
-"Rackdifferenz: %6"
-
 #: src/translation_strings.cpp:74
+msgid "Rank"
+msgstr "Rang"
+
+#: src/translation_strings.cpp:75
+msgid "Player"
+msgstr "Spieler"
+
+#: src/translation_strings.cpp:76
+msgid "Played"
+msgstr "Spiele"
+
+#: src/translation_strings.cpp:77
+msgid "Wins"
+msgstr "Siege"
+
+#: src/translation_strings.cpp:78
+msgid "Draws"
+msgstr "Remis"
+
+#: src/translation_strings.cpp:79
+msgid "Losses"
+msgstr "Niederlagen"
+
+#: src/translation_strings.cpp:80
+msgid "Rack difference"
+msgstr "Rack-Differenz"
+
+#: src/translation_strings.cpp:81
+msgid "Points"
+msgstr "Punkte"
+
+#: src/translation_strings.cpp:82
 msgid "Winner: %1"
 msgstr "Sieger: %1"
 
-#: src/translation_strings.cpp:75
+#: src/translation_strings.cpp:83
 msgid "Bye"
 msgstr "Spielfrei"
 
-#: src/translation_strings.cpp:76
+#: src/translation_strings.cpp:84
 msgid "TBD"
 msgstr "Offen"
 
-#: src/translation_strings.cpp:77
+#: src/translation_strings.cpp:85
 msgid "Unable to queue the requested action."
 msgstr "Die angeforderte Aktion konnte nicht eingereiht werden."
 
-#: src/translation_strings.cpp:78
+#: src/translation_strings.cpp:86
 msgid "The requested action could not be completed."
 msgstr "Die angeforderte Aktion konnte nicht abgeschlossen werden."
 
-#: src/translation_strings.cpp:79
+#: src/translation_strings.cpp:87
 msgid "Unable to read tournament settings."
 msgstr "Die Turniereinstellungen konnten nicht gelesen werden."
 
-#: src/translation_strings.cpp:83
+#: src/translation_strings.cpp:91
 msgid "Player names must be unique."
 msgstr "Spielernamen müssen eindeutig sein."
 
-#: src/translation_strings.cpp:84
+#: src/translation_strings.cpp:92
 msgid "Add at least two players before saving the roster."
 msgstr ""
 "Fügen Sie mindestens zwei Spieler hinzu, bevor Sie den Kader speichern."
 
-#: src/translation_strings.cpp:85 src/tournament_store.cpp:223
+#: src/translation_strings.cpp:93 src/tournament_store.cpp:223
 msgid "Add at least two tournament players."
 msgstr "Fügen Sie mindestens zwei Turnierspieler hinzu."
 
-#: src/translation_strings.cpp:86
+#: src/translation_strings.cpp:94
 msgid "Choose a rack count from 1 to 99."
 msgstr "Wählen Sie eine Rackzahl von 1 bis 99."
 
-#: src/translation_strings.cpp:87 src/tournament_store.cpp:231
+#: src/translation_strings.cpp:95 src/tournament_store.cpp:231
 msgid "Tournament matches require an odd rack count from 1 to 99."
 msgstr "Turnierspiele erfordern eine ungerade Anzahl von 1 bis 99 Partien."
 
-#: src/translation_strings.cpp:89
+#: src/translation_strings.cpp:97
 msgid "Save at least two players first."
 msgstr "Speichern Sie zuerst mindestens zwei Spieler."
 
-#: src/translation_strings.cpp:90
+#: src/translation_strings.cpp:98
 msgid "Generate a schedule to see standings."
 msgstr "Erstelle einen Spielplan, um die Tabelle zu sehen."
 
-#: src/translation_strings.cpp:91
+#: src/translation_strings.cpp:99
 msgid "Save the league setup before generating a schedule."
 msgstr "Speichern Sie die Liga, bevor Sie einen Spielplan erstellen."
 
-#: src/translation_strings.cpp:92
+#: src/translation_strings.cpp:100
 msgid "Save tournament settings, then generate a bracket."
 msgstr ""
 "Speichern Sie die Turniereinstellungen und erstellen Sie anschließend einen "
 "Turnierbaum."
 
-#: src/translation_strings.cpp:93
+#: src/translation_strings.cpp:101
 msgid "Save tournament settings before generating the bracket."
 msgstr ""
 "Speichern Sie die Turniereinstellungen, bevor Sie den Turnierbaum erstellen."
 
-#: src/translation_strings.cpp:94 src/tournament_store.cpp:292
+#: src/translation_strings.cpp:102 src/tournament_store.cpp:292
 msgid "Add and save at least two players first."
 msgstr "Fügen Sie zuerst mindestens zwei Spieler hinzu und speichern Sie sie."
 
-#: src/translation_strings.cpp:95
+#: src/translation_strings.cpp:103
 msgid "League saved. The previous schedule and results were cleared."
 msgstr ""
 "Liga gespeichert. Der vorherige Spielplan und alle Ergebnisse wurden "
 "gelöscht."
 
-#: src/translation_strings.cpp:96
+#: src/translation_strings.cpp:104
 msgid "Round-robin schedule generated."
 msgstr "Der Jeder-gegen-jeden-Spielplan wurde erstellt."
 
-#: src/translation_strings.cpp:97
+#: src/translation_strings.cpp:105
 msgid "Tournament settings saved. The old bracket was cleared."
 msgstr ""
 "Turniereinstellungen gespeichert. Der bisherige Turnierbaum wurde gelöscht."
 
-#: src/translation_strings.cpp:98
+#: src/translation_strings.cpp:106
 msgid "Tournament bracket generated."
 msgstr "Turnierbaum erstellt."
 
-#: src/translation_strings.cpp:99
+#: src/translation_strings.cpp:107
 msgid "This match has already ended."
 msgstr "Dieses Match ist bereits beendet."
 
-#: src/translation_strings.cpp:100
+#: src/translation_strings.cpp:108
 msgid "Rack added to the match."
 msgstr "Rack zum Match hinzugefügt."
 
-#: src/translation_strings.cpp:101
+#: src/translation_strings.cpp:109
 msgid "Rack added to the tournament match."
 msgstr "Partie zum Turnierspiel hinzugefügt."
 
-#: src/translation_strings.cpp:102
+#: src/translation_strings.cpp:110
 #, c-format
 msgid "Storage error: %s"
 msgstr "Speicherfehler: %s"
 
-#: src/translation_strings.cpp:103
+#: src/translation_strings.cpp:111
 msgid "Unable to create the application state."
 msgstr "Der Anwendungszustand konnte nicht erstellt werden."
 
-#: src/translation_strings.cpp:104
+#: src/translation_strings.cpp:112
 msgid "Unable to create a window."
 msgstr "Ein Fenster konnte nicht erstellt werden."
 
@@ -528,6 +552,13 @@ msgstr "Rack-Ergebnis lesen"
 msgid "save match rack"
 msgstr "Rack-Ergebnis speichern"
 
+#~ msgid ""
+#~ "Played: %1 · Wins: %2 · Draws: %3 · Losses: %4 · Points: %5 · Rack "
+#~ "difference: %6"
+#~ msgstr ""
+#~ "Spiele: %1 · Siege: %2 · Unentschieden: %3 · Niederlagen: %4 · Punkte: %5 "
+#~ "· Rackdifferenz: %6"
+
 #~ msgid "Add a rack to player A"
 #~ msgstr "Rack für Spieler A hinzufügen"
 
@@ -603,27 +634,6 @@ msgstr "Rack-Ergebnis speichern"
 
 #~ msgid "Save match score"
 #~ msgstr "Spielergebnis speichern"
-
-#~ msgid "Rank"
-#~ msgstr "Rang"
-
-#~ msgid "Player"
-#~ msgstr "Spieler"
-
-#~ msgid "Points"
-#~ msgstr "Punkte"
-
-#~ msgid "Wins"
-#~ msgstr "Siege"
-
-#~ msgid "Draws"
-#~ msgstr "Remis"
-
-#~ msgid "Losses"
-#~ msgstr "Niederlagen"
-
-#~ msgid "Rack difference"
-#~ msgstr "Rack-Differenz"
 
 #~ msgid "League standings"
 #~ msgstr "Ligatabelle"

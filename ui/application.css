@@ -19,10 +19,3 @@ label.match-score {
 label.match-separator {
   color: var(--plainroot-color-on-surface-variant);
 }
-
-.standings-card {
-  background-color: var(--plainroot-color-surface-container-low);
-  border-color: var(--plainroot-color-outline-variant);
-  border-width: 1px;
-  border-radius: 16px;
-}

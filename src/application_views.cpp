@@ -117,8 +117,9 @@ bool BilliardsApplication::create_page(View view, uint32_t destination_id,
     case View::league_standings:
       initial_collections.emplace_back(
           "league_standings",
-          std::initializer_list<std::string_view>{"rank", "name", "points",
-                                                   "summary"});
+          std::initializer_list<std::string_view>{
+              "rank", "name", "played", "wins", "draws", "losses",
+              "rack_difference", "points"});
       break;
     case View::tournament_setup:
       initial_collections.emplace_back(

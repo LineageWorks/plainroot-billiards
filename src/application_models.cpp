@@ -259,29 +259,34 @@ void BilliardsApplication::update_league_matches() {
 }
 
 void BilliardsApplication::update_standings() {
-  league_standings_ = calculate_standings(league_player_records_, league_matches_,
-                                          league_settings_.racks_per_match);
+  league_standings_ = calculate_standings(
+      league_player_records_, league_matches_,
+      league_settings_.racks_per_match);
   TextCollection collection("league_standings",
-                            {"rank", "name", "points", "summary"});
-  const std::string format(translated(
-      "Played: %1 · Wins: %2 · Draws: %3 · Losses: %4 · Points: %5 · Rack difference: %6"));
+                            {"rank", "name", "played", "wins", "draws",
+                             "losses", "rack_difference", "points"});
   for (std::size_t index = 0; index < league_standings_.size(); ++index) {
     const auto& standing = league_standings_[index];
     const auto difference = standing.racks_for - standing.racks_against;
-    std::vector<std::string> values{
-        format_number(language_tag_.c_str(), static_cast<double>(standing.played)),
-        format_number(language_tag_.c_str(), static_cast<double>(standing.wins)),
-        format_number(language_tag_.c_str(), static_cast<double>(standing.draws)),
-        format_number(language_tag_.c_str(), static_cast<double>(standing.losses)),
-        format_number(language_tag_.c_str(), static_cast<double>(standing.points)),
-        format_number(language_tag_.c_str(), static_cast<double>(difference))};
+    auto formatted_difference = format_number(
+        language_tag_.c_str(), static_cast<double>(difference));
+    if (difference > 0)
+      formatted_difference.insert(formatted_difference.begin(), '+');
     collection.add(static_cast<uint64_t>(standing.player_id),
                    {format_number(language_tag_.c_str(),
                                   static_cast<double>(index + 1)),
                     standing.name,
                     format_number(language_tag_.c_str(),
-                                  static_cast<double>(standing.points)),
-                    replace_number_placeholders(format, values)});
+                                  static_cast<double>(standing.played)),
+                    format_number(language_tag_.c_str(),
+                                  static_cast<double>(standing.wins)),
+                    format_number(language_tag_.c_str(),
+                                  static_cast<double>(standing.draws)),
+                    format_number(language_tag_.c_str(),
+                                  static_cast<double>(standing.losses)),
+                    std::move(formatted_difference),
+                    format_number(language_tag_.c_str(),
+                                  static_cast<double>(standing.points))});
   }
   if (!update_collection(
           views_[static_cast<std::size_t>(View::league_standings)], collection))
