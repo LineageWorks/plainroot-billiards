@@ -79,6 +79,13 @@ std::string score_text(const char* language_tag,
   return format_number(language_tag, score.value_or(0));
 }
 
+uint32_t bounded_round(double selected, uint32_t available_rounds) {
+  const double maximum = static_cast<double>(std::max(1u, available_rounds));
+  const double finite = std::isfinite(selected) ? selected : 1.0;
+  return static_cast<uint32_t>(
+      std::clamp(std::floor(finite), 1.0, maximum));
+}
+
 }  // namespace
 
 bool BilliardsApplication::load_saved_data(std::string* error) {
@@ -219,14 +226,18 @@ void BilliardsApplication::update_tournament_players() {
 }
 
 void BilliardsApplication::update_league_matches() {
-  const auto make = [this](bool completed) {
+  double selected_round = 1.0;
+  (void)get_state_number(StateKey::league_round, &selected_round);
+  const auto round = bounded_round(selected_round, league_round_count_);
+  if (selected_round != static_cast<double>(round))
+    (void)set_state_number(StateKey::league_round,
+                           static_cast<double>(round));
+
+  const auto make = [this, round](bool completed) {
     TextCollection collection(completed ? "league_completed_matches"
                                         : "league_active_matches",
                               {"player_a", "score_a", "separator", "score_b",
                                "player_b"});
-    double selected_round = 1.0;
-    (void)get_state_number(StateKey::league_round, &selected_round);
-    const auto round = static_cast<uint32_t>(std::max(1.0, std::floor(selected_round)));
     for (const auto& match : league_matches_) {
       if (match.round != round || match.result_finalized != completed) continue;
       collection.add(static_cast<uint64_t>(match.id),
@@ -281,7 +292,10 @@ void BilliardsApplication::update_standings() {
 void BilliardsApplication::update_tournament_matches() {
   double selected_round = 1.0;
   (void)get_state_number(StateKey::tournament_round, &selected_round);
-  const auto round = static_cast<uint32_t>(std::max(1.0, std::floor(selected_round)));
+  const auto round = bounded_round(selected_round, tournament_round_count_);
+  if (selected_round != static_cast<double>(round))
+    (void)set_state_number(StateKey::tournament_round,
+                           static_cast<double>(round));
   TextCollection active("tournament_active_matches",
                         {"player_a", "score_a", "separator", "score_b",
                          "player_b"});
