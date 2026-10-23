@@ -5,6 +5,7 @@ i18n.gettext(
   args: [
     '--keyword=_',
     '--keyword=_F',
+    '--keyword=N_:2',
     '--keyword=set_error:2',
     '--keyword=set_error_with_argument:2',
     '--keyword=set_message:2',

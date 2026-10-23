@@ -9,12 +9,16 @@ and single-elimination tournaments.
   to 99. Saving the league setup resets its schedule and results.
 - Generate a randomized round-robin schedule. Each matchup appears once, and
   odd-sized leagues include one randomly assigned bye per round.
-- Navigate between Home, League, and Tournament with the toolkit's adaptive
-  navigation. League and tournament workflows keep their own tabs.
-- Follow Material Design 3 foundations with semantic theme colors, adaptive
-  navigation, typography roles, content cards, and list rows.
-- Review ranked results in a scrollable table with points, wins, draws, losses,
-  and rack difference.
+- Choose League or Tournament from Home, then use the adaptive navigation for
+  setup, matches, standings, and bracket pages.
+- Follow Material Design 3 foundations with semantic theme colors, typography
+  roles, clear page hierarchy, and consistent player and match rows.
+- Reflow the single-column pages as the window changes size. Compact windows use
+  modal navigation, medium windows use a navigation rail, and expanded windows
+  use a persistent drawer. The toolkit centers content up to 960 logical pixels
+  wide and scrolls long pages within the window.
+- Review ranked results in a responsive standings list with points, wins, draws,
+  losses, and rack difference.
 - Award a rack to either player directly from a round row. Scores save as racks
   are awarded, and both plus buttons disappear when the match is complete.
 - Record rack scores and revisit results later. A decisive score must reach the
@@ -68,9 +72,16 @@ The toolkit receives the active language tag and RTL direction for Arabic and
 Hebrew. Its text renderer currently lays out one script per run; mixed-script
 ordering and wrapping remain toolkit limitations.
 
+The adaptive navigation changes with the available window width and continues
+to work when the window is resized. Match rows keep both player names at the
+outer edges and the score group centered. Forms validate names and match
+settings before saving them to the local stores.
+
 ## Dependencies
 
-- `plainroot-toolkit`, `plainroot-ui`, `plainroot-core`, and `plainroot-i18n`
+- `plainroot-toolkit`, `plainroot-toolkit-lua`, `plainroot-ui`,
+  `plainroot-state`, `plainroot-validation`, `plainroot-core`, and
+  `plainroot-i18n`
 - SQLite 3
 - Meson, Ninja, gettext tools, and a Wayland compositor
 

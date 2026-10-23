@@ -1,0 +1,210 @@
+#include "application.hpp"
+
+#include <plainroot/i18n/i18n.h>
+#include <plainroot/toolkit/toolkit.h>
+#include <plainroot/ui/theme.h>
+
+#include <array>
+#include <string_view>
+
+namespace plainroot::billiards {
+namespace {
+
+constexpr uint32_t kInitialWindowWidth = 1160;
+constexpr uint32_t kInitialWindowHeight = 800;
+constexpr uint32_t kMinimumWindowWidth = 320;
+constexpr uint32_t kMinimumWindowHeight = 320;
+constexpr uint32_t kMaximumWindowWidth = 1600;
+constexpr uint32_t kMaximumWindowHeight = 1200;
+constexpr float kContentMaximumWidth = 960.0F;
+
+std::string_view translated(std::string_view message) {
+  const std::string source(message);
+  const char* result =
+      plainroot_i18n_gettext_v1("plainroot-billiards", source.c_str());
+  return result == nullptr ? message : std::string_view(result);
+}
+
+void assign_error(std::string* error, std::string_view message) {
+  if (error != nullptr) error->assign(translated(message));
+}
+
+}  // namespace
+
+BilliardsApplication::BilliardsApplication(
+    Store* league_store, TournamentStore* tournament_store,
+    std::filesystem::path ui_directory, std::string font_path,
+    std::string language_tag)
+    : league_store_(league_store),
+      tournament_store_(tournament_store),
+      ui_directory_(std::move(ui_directory)),
+      font_path_(std::move(font_path)),
+      language_tag_(std::move(language_tag)) {}
+
+BilliardsApplication::~BilliardsApplication() {
+  if (window_ != nullptr) {
+    (void)plainroot_toolkit_window_destroy(window_);
+    window_ = nullptr;
+  }
+  for (auto*& view : views_) {
+    if (view == nullptr) continue;
+    std::array<char, 512> error{};
+    (void)plainroot_toolkit_lua_view_destroy_v1(view, error.data(),
+                                                error.size());
+    view = nullptr;
+  }
+  if (navigation_host_ != nullptr) {
+    plainroot_toolkit_navigation_host_destroy(navigation_host_);
+    navigation_host_ = nullptr;
+  }
+  if (application_ != nullptr && state_store_ != nullptr)
+    (void)plainroot_toolkit_application_detach_state_store_v1(
+        application_, state_store_);
+  if (state_store_ != nullptr) {
+    (void)plainroot_state_store_close_v1(state_store_);
+    plainroot_state_store_release_v1(state_store_);
+    state_store_ = nullptr;
+  }
+  if (application_ != nullptr) {
+    plainroot_toolkit_application_destroy(application_);
+    application_ = nullptr;
+  }
+  if (context_ != nullptr) {
+    plainroot_ui_context_destroy(context_);
+    context_ = nullptr;
+  }
+}
+
+bool BilliardsApplication::initialize(std::string* error) {
+  if (league_store_ == nullptr || tournament_store_ == nullptr ||
+      ui_directory_.empty()) {
+    assign_error(error, "Unable to initialize the billiards application.");
+    return false;
+  }
+  return create_ui_context(error) && create_application(error) &&
+         create_state(error) && load_saved_data(error) && create_views(error) &&
+         create_window(error) && (update_all_views(), true);
+}
+
+int BilliardsApplication::run(std::string* error) {
+  if (application_ == nullptr) {
+    assign_error(error, "The application is not initialized.");
+    return 1;
+  }
+  std::array<char, 512> message{};
+  const auto result = plainroot_toolkit_application_run_v1(
+      application_, message.data(), message.size());
+  if (result != PLAINROOT_TOOLKIT_RESULT_OK) {
+    if (error != nullptr)
+      error->assign(message.data(), std::char_traits<char>::length(message.data()));
+    return 1;
+  }
+  return 0;
+}
+
+bool BilliardsApplication::create_ui_context(std::string* error) {
+  plainroot_ui_theme_v4 theme{};
+  theme.struct_size = sizeof(theme);
+  if (plainroot_ui_theme_default_v4(PLAINROOT_UI_THEME_LIGHT, &theme) !=
+      PLAINROOT_UI_RESULT_OK) {
+    assign_error(error, "Unable to load the default UI theme.");
+    return false;
+  }
+
+  plainroot_ui_context_options_v1 options_v1{};
+  options_v1.struct_size = sizeof(options_v1);
+  options_v1.text_direction =
+      plainroot_i18n_get_layout_direction_for_tag_v1(language_tag_.c_str()) ==
+              PLAINROOT_I18N_LAYOUT_DIRECTION_RTL
+          ? PLAINROOT_UI_TEXT_RTL
+          : PLAINROOT_UI_TEXT_LTR;
+  options_v1.language = language_tag_.c_str();
+  plainroot_ui_context_options_v2 options_v2{};
+  options_v2.struct_size = sizeof(options_v2);
+  options_v2.base = options_v1;
+  plainroot_ui_context_options_v3 options_v3{};
+  options_v3.struct_size = sizeof(options_v3);
+  options_v3.base = options_v2;
+  options_v3.theme = &theme.base.base;
+  plainroot_ui_context_options_v4 options_v4{};
+  options_v4.struct_size = sizeof(options_v4);
+  options_v4.base = options_v3;
+  options_v4.theme = &theme.base;
+
+  plainroot_toolkit_font_resolver_options_v1 font_options{};
+  font_options.struct_size = sizeof(font_options);
+  font_options.language = language_tag_.c_str();
+  font_options.font_file_utf8 = font_path_.empty() ? nullptr : font_path_.c_str();
+  auto* fonts = plainroot_toolkit_font_set_create_v1(&font_options);
+  if (fonts == nullptr || plainroot_toolkit_font_set_face_count(fonts) == 0) {
+    plainroot_toolkit_font_set_destroy(fonts);
+    assign_error(error, "Unable to resolve system fonts for the active language.");
+    return false;
+  }
+  plainroot_ui_context_options_v5 options_v5{};
+  options_v5.struct_size = sizeof(options_v5);
+  options_v5.base = options_v4;
+  context_ = plainroot_toolkit_ui_context_create_with_fonts_v1(fonts,
+                                                               &options_v5);
+  plainroot_toolkit_font_set_destroy(fonts);
+  if (context_ == nullptr) {
+    assign_error(error, "Unable to create the billiards manager interface.");
+    return false;
+  }
+  return true;
+}
+
+bool BilliardsApplication::create_application(std::string* error) {
+  plainroot_toolkit_application_options_v1 options{};
+  options.struct_size = sizeof(options);
+  std::array<char, 512> message{};
+  application_ = plainroot_toolkit_application_create_v1(
+      &options, message.data(), message.size());
+  if (application_ == nullptr) {
+    if (error != nullptr)
+      error->assign(message.data(), std::char_traits<char>::length(message.data()));
+    return false;
+  }
+  (void)plainroot_toolkit_application_follow_active_theme_v1(
+      application_, context_, message.data(), message.size());
+  return true;
+}
+
+bool BilliardsApplication::create_window(std::string* error) {
+  plainroot_toolkit_window_options_v1 options{};
+  options.struct_size = sizeof(options);
+  const auto title = translated("Billiards Manager");
+  options.title = title.data();
+  options.app_id = "org.plainroot.Billiards";
+  options.initial_width = kInitialWindowWidth;
+  options.initial_height = kInitialWindowHeight;
+  options.minimum_width = kMinimumWindowWidth;
+  options.minimum_height = kMinimumWindowHeight;
+  options.maximum_width = kMaximumWindowWidth;
+  options.maximum_height = kMaximumWindowHeight;
+  options.content_max_width = kContentMaximumWidth;
+  options.ui_context = context_;
+  if (plainroot_ui_context_theme_color_v3(
+          context_, PLAINROOT_UI_COLOR_SURFACE_V3, options.clear_color) !=
+      PLAINROOT_UI_RESULT_OK) {
+    assign_error(error, "Unable to load the default UI theme.");
+    return false;
+  }
+  options.clear_color[3] = 1.0F;
+  std::array<char, 512> message{};
+  if (plainroot_toolkit_window_create_v1(
+          application_, &options, nullptr, nullptr, &window_, message.data(),
+          message.size()) != PLAINROOT_TOOLKIT_RESULT_OK) {
+    if (error != nullptr)
+      error->assign(message.data(), std::char_traits<char>::length(message.data()));
+    return false;
+  }
+  if (plainroot_toolkit_navigation_host_attach_window_v1(
+          navigation_host_, window_) != PLAINROOT_TOOLKIT_RESULT_OK) {
+    assign_error(error, "Unable to attach the adaptive navigation host.");
+    return false;
+  }
+  return true;
+}
+
+}  // namespace plainroot::billiards

@@ -1,10 +1,9 @@
-#include "league_ui.hpp"
+#include "application.hpp"
+#include "build_config.hpp"
 #include "store.hpp"
 
 #include <plainroot/core/log.hpp>
 #include <plainroot/i18n/i18n.h>
-#include <plainroot/toolkit/toolkit.h>
-#include <plainroot/ui/theme.h>
 
 #include <array>
 #include <cstdio>
@@ -12,6 +11,7 @@
 #include <filesystem>
 #include <string>
 #include <string_view>
+#include <utility>
 
 namespace {
 
@@ -21,15 +21,6 @@ class LoggingLifetime final {
  public:
   ~LoggingLifetime() { plainroot::core::logging::shutdown(); }
 };
-
-struct WindowBinding {
-  plainroot_toolkit_window* window = nullptr;
-};
-
-int close_window(void* data, plainroot_toolkit_window*) {
-  auto* binding = static_cast<WindowBinding*>(data);
-  return binding->window != nullptr ? 1 : 0;
-}
 
 void log(plainroot_log_level_v1 level, std::string_view component,
          std::string_view message) {
@@ -44,6 +35,12 @@ std::filesystem::path default_data_directory() {
     return std::filesystem::path(home) / ".local" / "share" / "plainroot" /
            "billiards";
   return {};
+}
+
+std::filesystem::path ui_directory() {
+  const std::filesystem::path source(PLAINROOT_BILLIARDS_SOURCE_UI_DIR);
+  if (std::filesystem::is_directory(source)) return source;
+  return std::filesystem::path(PLAINROOT_BILLIARDS_INSTALL_UI_DIR);
 }
 
 void usage() {
@@ -83,14 +80,15 @@ int main(int argc, char** argv) {
                  _("No home directory is available for billiards data."));
     return 1;
   }
-  for (int i = 1; i < argc; ++i) {
-    const std::string_view argument(argv[i]);
+  for (int index = 1; index < argc; ++index) {
+    const std::string_view argument(argv[index]);
     if (argument == "--help" || argument == "-h") {
       usage();
       return 0;
     }
-    if ((argument == "--font" || argument == "--data-dir") && i + 1 < argc) {
-      const std::filesystem::path value(argv[++i]);
+    if ((argument == "--font" || argument == "--data-dir") &&
+        index + 1 < argc) {
+      const std::filesystem::path value(argv[++index]);
       if (argument == "--font")
         font_path = value.string();
       else
@@ -100,92 +98,41 @@ int main(int argc, char** argv) {
     usage();
     return 2;
   }
+
   std::error_code filesystem_error;
   std::filesystem::create_directories(data_directory, filesystem_error);
   if (filesystem_error) {
     log(PLAINROOT_LOG_LEVEL_ERROR, "storage", filesystem_error.message());
     return 1;
   }
-  plainroot::billiards::Store store;
-  const auto database_path = data_directory / "league.sqlite3";
+
+  plainroot::billiards::Store league_store;
+  const auto league_path = data_directory / "league.sqlite3";
   std::string error;
-  if (!store.open(database_path.string(), &error)) {
+  if (!league_store.open(league_path.string(), &error)) {
     log(PLAINROOT_LOG_LEVEL_ERROR, "storage", error);
     return 1;
   }
   plainroot::billiards::TournamentStore tournament_store;
-  const auto tournament_database_path = data_directory / "tournament.sqlite3";
-  if (!tournament_store.open(tournament_database_path.string(), &error)) {
+  const auto tournament_path = data_directory / "tournament.sqlite3";
+  if (!tournament_store.open(tournament_path.string(), &error)) {
     log(PLAINROOT_LOG_LEVEL_ERROR, "storage", error);
     return 1;
   }
 
-  plainroot::billiards::LeagueUi ui;
-  if (!ui.initialize(font_path, plainroot_i18n_language_tag_v1(), &store,
-                     &tournament_store, &error)) {
+  plainroot::billiards::BilliardsApplication application(
+      &league_store, &tournament_store, ui_directory(), std::move(font_path),
+      plainroot_i18n_language_tag_v1());
+  if (!application.initialize(&error)) {
     log(PLAINROOT_LOG_LEVEL_ERROR, "startup", error);
     return 1;
   }
-
-  plainroot_toolkit_application_options_v1 app_options{};
-  app_options.struct_size = sizeof(app_options);
-  auto* application = plainroot_toolkit_application_create_v1(
-      &app_options, message.data(), message.size());
-  if (application == nullptr) {
-    log(PLAINROOT_LOG_LEVEL_ERROR, "application", message.data());
-    return 1;
-  }
-
-  plainroot_toolkit_window_options_v1 window_options{};
-  window_options.struct_size = sizeof(window_options);
-  window_options.title = _("Billiards Manager");
-  window_options.app_id = "org.plainroot.Billiards";
-  window_options.initial_width = 1180;
-  window_options.initial_height = 820;
-  window_options.minimum_width = 680;
-  window_options.minimum_height = 600;
-  window_options.maximum_width = 1440;
-  window_options.maximum_height = 1200;
-  window_options.content_max_width = 0.0F;
-  window_options.ui_context = ui.context();
-  if (plainroot_ui_context_theme_color_v3(
-          ui.context(), PLAINROOT_UI_COLOR_SURFACE_V3,
-          window_options.clear_color) != PLAINROOT_UI_RESULT_OK) {
-    log(PLAINROOT_LOG_LEVEL_ERROR, "window", "Unable to read the UI surface color.");
-    plainroot_toolkit_application_destroy(application);
-    return 1;
-  }
-  window_options.clear_color[3] = 1.0F;
-
-  WindowBinding binding;
-  plainroot_toolkit_window* window = nullptr;
-  if (plainroot_toolkit_window_create_v1(
-          application, &window_options, close_window, &binding, &window,
-          message.data(), message.size()) != PLAINROOT_TOOLKIT_RESULT_OK) {
-    log(PLAINROOT_LOG_LEVEL_ERROR, "window", message.data());
-    plainroot_toolkit_application_destroy(application);
-    return 1;
-  }
-  binding.window = window;
-  if (plainroot_toolkit_navigation_host_attach_window_v1(
-          ui.navigation_host(), window) != PLAINROOT_TOOLKIT_RESULT_OK) {
-    log(PLAINROOT_LOG_LEVEL_ERROR, "window",
-        "Unable to attach the adaptive navigation host.");
-    (void)plainroot_toolkit_window_destroy(window);
-    plainroot_toolkit_application_destroy(application);
-    return 1;
-  }
-
   log(PLAINROOT_LOG_LEVEL_INFO, "startup",
-      "starting Billiards Manager");
-  const auto result = plainroot_toolkit_application_run_v1(
-      application, message.data(), message.size());
-  if (result != PLAINROOT_TOOLKIT_RESULT_OK)
-    log(PLAINROOT_LOG_LEVEL_ERROR, "application", message.data());
+      "starting Billiards League Manager");
+  const int result = application.run(&error);
+  if (result != 0)
+    log(PLAINROOT_LOG_LEVEL_ERROR, "application", error);
   else
     log(PLAINROOT_LOG_LEVEL_INFO, "application", "window closed");
-
-  (void)plainroot_toolkit_window_destroy(window);
-  plainroot_toolkit_application_destroy(application);
-  return result == PLAINROOT_TOOLKIT_RESULT_OK ? 0 : 1;
+  return result;
 }

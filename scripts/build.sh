@@ -42,10 +42,20 @@ fi
 meson compile -C "$BUILD_DIR" -j "${PLAINROOT_BUILD_JOBS:-8}"
 
 dependency_info="$(meson introspect --dependencies "$BUILD_DIR")"
-for dependency in plainroot-toolkit plainroot-ui plainroot-core plainroot-i18n; do
-  if ! grep -Fq "$DESKTOP_DIR/build/$dependency/" <<<"$dependency_info"; then
+for dependency_pair in \
+  plainroot-toolkit:plainroot-toolkit \
+  plainroot-toolkit-lua:plainroot-toolkit \
+  plainroot-ui:plainroot-ui \
+  plainroot-state:plainroot-state \
+  plainroot-validation:plainroot-validation \
+  plainroot-core:plainroot-core \
+  plainroot-i18n:plainroot-i18n; do
+  dependency="${dependency_pair%%:*}"
+  build_project="${dependency_pair#*:}"
+  build_path="$DESKTOP_DIR/build/$build_project"
+  if ! grep -Fq "$build_path/" <<<"$dependency_info"; then
     printf 'error: billiards did not resolve %s from the workspace build at %s\n' \
-      "$dependency" "$DESKTOP_DIR/build/$dependency" >&2
+      "$dependency" "$build_path" >&2
     exit 1
   fi
 done

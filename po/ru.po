@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-billiards 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 19:24+0300\n"
+"POT-Creation-Date: 2026-10-23 21:34+0300\n"
 "PO-Revision-Date: 2026-10-12 22:07+0300\n"
 "Last-Translator: PlainrootDE contributors\n"
 "Language-Team: Russian\n"
@@ -13,114 +13,84 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 
-#: src/main.cpp:50
+#: src/main.cpp:47 src/translation_strings.cpp:107
 msgid "Usage: plainroot-billiards [--data-dir PATH] [--font FONT_PATH]"
 msgstr ""
 "Использование: plainroot-billiards [--data-dir ПУТЬ] [--font ПУТЬ_К_ШРИФТУ]"
 
-#: src/main.cpp:83
+#: src/main.cpp:80 src/translation_strings.cpp:108
 msgid "No home directory is available for billiards data."
 msgstr "Для данных бильярда недоступен домашний каталог."
 
-#: src/main.cpp:141 src/league_ui.cpp:126
+#: src/translation_strings.cpp:6
 msgid "Billiards Manager"
 msgstr "Менеджер бильярда"
 
-#: src/league_ui.cpp:44
-msgid "Unable to load the default UI theme."
-msgstr "Не удалось загрузить стандартную тему интерфейса."
+#: src/translation_strings.cpp:7
+msgid "Billiards League Manager"
+msgstr "Менеджер бильярдной лиги"
 
-#: src/league_ui.cpp:72
-msgid "Unable to resolve system fonts for the active language."
-msgstr "Не удалось подобрать системные шрифты для текущего языка."
-
-#: src/league_ui.cpp:82
-msgid "Unable to create the billiards manager interface."
-msgstr "Не удалось создать интерфейс менеджера бильярда."
-
-#: src/league_ui.cpp:93 src/league_ui.cpp:105 src/league_ui.cpp:131
-#: src/league_ui.cpp:142 src/league_ui.cpp:189 src/league_ui.cpp:233
-#: src/league_ui_pages.cpp:52
-msgid "Unable to assemble the league view."
-msgstr "Не удалось собрать представление лиги."
-
-#: src/league_ui.cpp:136
-msgid "Open navigation"
-msgstr "Открыть навигацию"
-
-#: src/league_ui.cpp:138
-msgid "Close navigation"
-msgstr "Закрыть навигацию"
-
-#: src/league_ui.cpp:149
-msgid "Choose a game mode"
-msgstr "Выберите режим"
-
-#: src/league_ui.cpp:152
+#: src/translation_strings.cpp:8
 msgid "Leagues and tournaments, in one place."
 msgstr "Лиги и турниры в одном месте."
 
-#: src/league_ui.cpp:165 src/league_ui.cpp:237
-msgid "League"
-msgstr "Лига"
-
-#: src/league_ui.cpp:167
+#: src/translation_strings.cpp:9
 msgid "Schedule and standings."
 msgstr "Расписание и таблица."
 
-#: src/league_ui.cpp:170 src/league_ui.cpp:238
-msgid "Tournament"
-msgstr "Турнир"
-
-#: src/league_ui.cpp:173
-msgid "Knockout bracket."
-msgstr "Сетка на выбывание."
-
-#: src/league_ui.cpp:178
+#: src/translation_strings.cpp:10
 msgid "Open league"
 msgstr "Открыть лигу"
 
-#: src/league_ui.cpp:181
+#: src/translation_strings.cpp:11
+msgid "Knockout bracket."
+msgstr "Сетка на выбывание."
+
+#: src/translation_strings.cpp:12
 msgid "Open tournament"
 msgstr "Открыть турнир"
 
-#: src/league_ui.cpp:203
-msgid "Setup"
-msgstr "Настройка"
+#: src/translation_strings.cpp:13
+msgid "Open navigation"
+msgstr "Открыть навигацию"
 
-#: src/league_ui.cpp:205
-msgid "Matches"
-msgstr "Матчи"
+#: src/translation_strings.cpp:14
+msgid "Close navigation"
+msgstr "Закрыть навигацию"
 
-#: src/league_ui.cpp:206 src/league_ui.cpp:207 src/league_ui_pages.cpp:153
-msgid "Standings"
-msgstr "Турнирная таблица"
-
-#: src/league_ui.cpp:236
+#: src/translation_strings.cpp:15
 msgid "Home"
 msgstr "Главная"
 
-#: src/league_ui.cpp:243 src/tournament_ui_pages.cpp:86
-msgid "Ready"
-msgstr "Готово"
-
-#: src/league_ui.cpp:254
-msgid "Unable to set the billiards manager view as window content."
-msgstr "Не удалось установить экран менеджера бильярда как содержимое окна."
-
-#: src/league_ui.cpp:284
-msgid "Unable to load the saved league settings."
-msgstr "Не удалось загрузить сохранённые настройки лиги."
-
-#: src/league_ui.cpp:293
-msgid "Unable to load the saved player list."
-msgstr "Не удалось загрузить сохранённый список игроков."
-
-#: src/league_ui_pages.cpp:25
+#: src/translation_strings.cpp:16
 msgid "League setup"
 msgstr "Настройка лиги"
 
-#: src/league_ui_pages.cpp:28
+#: src/translation_strings.cpp:17 src/translation_strings.cpp:40
+msgid "Matches"
+msgstr "Матчи"
+
+#: src/translation_strings.cpp:18
+msgid "Standings"
+msgstr "Турнирная таблица"
+
+#: src/translation_strings.cpp:19
+msgid "Tournament setup"
+msgstr "Настройка турнира"
+
+#: src/translation_strings.cpp:20
+msgid "Bracket"
+msgstr "Сетка"
+
+#: src/translation_strings.cpp:21
+msgid "League"
+msgstr "Лига"
+
+#: src/translation_strings.cpp:22
+msgid "Tournament"
+msgstr "Турнир"
+
+#: src/translation_strings.cpp:23
 msgid ""
 "Add players and choose the best-of rack count. Saving the league resets its "
 "schedule and results."
@@ -128,90 +98,51 @@ msgstr ""
 "Добавьте игроков и выберите количество партий в формате best-of. Сохранение "
 "лиги сбросит расписание и результаты."
 
-#: src/league_ui_pages.cpp:31 src/player_roster.cpp:74
-#: src/tournament_ui_pages.cpp:109
+#: src/translation_strings.cpp:24
 msgid "Players"
 msgstr "Игроки"
 
-#: src/league_ui_pages.cpp:38
-msgid "Racks per match (best of). Choose a count from 1 to 99."
-msgstr "Число партий в матче (best-of). Выберите число от 1 до 99."
+#: src/translation_strings.cpp:25
+msgid "Player name"
+msgstr "Имя игрока"
 
-#: src/league_ui_pages.cpp:43 src/tournament_ui_pages.cpp:120
-msgid "Racks per match"
-msgstr "Партий в матче"
+#: src/translation_strings.cpp:26
+msgid "Enter one player at a time."
+msgstr "Добавляйте игроков по одному."
 
-#: src/league_ui_pages.cpp:47 src/league_ui_pages.cpp:48
+#: src/translation_strings.cpp:27
+msgid "Enter a player name before adding."
+msgstr "Сначала введите имя игрока."
+
+#: src/translation_strings.cpp:28
+msgid "Player names must be 128 UTF-8 bytes or shorter."
+msgstr "Имя игрока должно занимать не более 128 байт в UTF-8."
+
+#: src/translation_strings.cpp:29
+msgid "Enter a player name"
+msgstr "Введите имя игрока"
+
+#: src/translation_strings.cpp:30
+msgid "Add player"
+msgstr "Добавить игрока"
+
+#: src/translation_strings.cpp:31
+msgid "Clear list"
+msgstr "Очистить список"
+
+#: src/translation_strings.cpp:32
+msgid "Remove player"
+msgstr "Удалить игрока"
+
+#: src/translation_strings.cpp:33
+msgid "Racks per match (best of)"
+msgstr "Количество партий в матче (до)"
+
+#: src/translation_strings.cpp:34
 msgid "Save league setup"
 msgstr "Сохранить настройки лиги"
 
-#: src/league_ui_pages.cpp:63
-msgid "Schedule"
-msgstr "Расписание"
-
-#: src/league_ui_pages.cpp:67
-msgid "Create a round-robin schedule for the saved roster."
-msgstr "Создать круговое расписание для сохранённого списка игроков."
-
-#: src/league_ui_pages.cpp:71 src/league_ui_pages.cpp:72
-msgid "Generate round-robin schedule"
-msgstr "Составить расписание по круговой системе"
-
-#: src/league_ui_pages.cpp:75 src/league_ui_pages.cpp:76
-#: src/league_ui_views.cpp:103
-msgid "Save at least two players to begin."
-msgstr "Чтобы начать, сохраните не менее двух игроков."
-
-#: src/league_ui_pages.cpp:85 src/tournament_ui_pages.cpp:168
-msgid "Previous"
-msgstr "Назад"
-
-#: src/league_ui_pages.cpp:85 src/league_ui_pages.cpp:86
-#: src/tournament_ui_pages.cpp:168 src/tournament_ui_pages.cpp:169
-msgid "Next"
-msgstr "Далее"
-
-#: src/league_ui_pages.cpp:86
-msgid "Round navigation"
-msgstr "Навигация по турам"
-
-#: src/league_ui_pages.cpp:97
-msgid "Rounds"
-msgstr "Раунды"
-
-#: src/league_ui_pages.cpp:107
-msgid "Record a result"
-msgstr "Записать результат"
-
-#: src/league_ui_pages.cpp:113 src/league_ui_pages.cpp:114
-msgid "Save league setup to configure match length."
-msgstr "Сохраните настройки лиги, чтобы задать продолжительность матча."
-
-#: src/league_ui_pages.cpp:118
-msgid ""
-"Odd rack counts produce a winner. Even counts draw only when all racks are "
-"played and the score is tied."
-msgstr ""
-"При нечётном количестве партий определяется победитель. Ничья при чётном "
-"количестве возможна, только если сыграны все партии и счёт равный."
-
-#: src/league_ui_pages.cpp:127
-msgid "Match number"
-msgstr "Номер матча"
-
-#: src/league_ui_pages.cpp:130
-msgid "Player A racks"
-msgstr "Партии игрока А"
-
-#: src/league_ui_pages.cpp:133
-msgid "Player B racks"
-msgstr "Партии игрока Б"
-
-#: src/league_ui_pages.cpp:140 src/league_ui_pages.cpp:141
-msgid "Save match score"
-msgstr "Сохранить счёт матча"
-
-#: src/league_ui_pages.cpp:156
+#: src/translation_strings.cpp:35
 msgid ""
 "Wins earn 3 points, draws earn 1, and losses earn 0. Rankings use points, "
 "rack difference, racks won, and player name."
@@ -219,177 +150,293 @@ msgstr ""
 "За победу начисляется 3 очка, за ничью — 1, за поражение — 0. Рейтинг "
 "учитывает очки, разницу партий, число выигранных партий и имя игрока."
 
-#: src/league_ui_pages.cpp:162
-msgid "Rank"
-msgstr "Место"
+#: src/translation_strings.cpp:36
+msgid "Generate bracket"
+msgstr "Создать сетку турнира"
 
-#: src/league_ui_pages.cpp:162
-msgid "Player"
-msgstr "Игрок"
+#: src/translation_strings.cpp:37
+msgid "Round"
+msgstr "Тур"
 
-#: src/league_ui_pages.cpp:162
-msgid "Points"
-msgstr "Очки"
+#: src/translation_strings.cpp:38
+msgid "Previous"
+msgstr "Назад"
 
-#: src/league_ui_pages.cpp:162
-msgid "Wins"
-msgstr "Победы"
+#: src/translation_strings.cpp:39
+msgid "Next"
+msgstr "Далее"
 
-#: src/league_ui_pages.cpp:163
-msgid "Draws"
-msgstr "Ничьи"
+#: src/translation_strings.cpp:41
+msgid "Add a rack to player A"
+msgstr "Добавить партию игроку A"
 
-#: src/league_ui_pages.cpp:163
-msgid "Losses"
-msgstr "Поражения"
+#: src/translation_strings.cpp:42
+msgid "Add a rack to player B"
+msgstr "Добавить партию игроку B"
 
-#: src/league_ui_pages.cpp:163
-msgid "Rack difference"
-msgstr "Разница партий"
+#: src/translation_strings.cpp:43
+msgid "Completed matches"
+msgstr "Завершённые матчи"
 
-#: src/league_ui_pages.cpp:175
-msgid "League standings"
-msgstr "Турнирная таблица"
+#: src/translation_strings.cpp:44
+msgid "Waiting for previous round"
+msgstr "Ожидание предыдущего тура"
 
-#: src/league_ui_actions.cpp:63 src/player_roster.cpp:167
-#: src/tournament_ui.cpp:85
-msgid "Player names must be 128 UTF-8 bytes or shorter."
-msgstr "Имя игрока должно занимать не более 128 байт в UTF-8."
+#: src/translation_strings.cpp:45
+msgid "Champion"
+msgstr "Чемпион"
 
-#: src/league_ui_actions.cpp:67 src/player_roster.cpp:174
-#: src/tournament_ui.cpp:89
+#: src/translation_strings.cpp:46
+msgid "Create a randomized round-robin schedule for the saved roster."
+msgstr "Создать случайное расписание кругового турнира для сохранённого списка игроков."
+
+#: src/translation_strings.cpp:47
+msgid "Generate round-robin schedule"
+msgstr "Составить расписание по круговой системе"
+
+#: src/translation_strings.cpp:48
+msgid "Tournament settings"
+msgstr "Настройки турнира"
+
+#: src/translation_strings.cpp:49
+msgid "Tournament name"
+msgstr "Название турнира"
+
+#: src/translation_strings.cpp:50 src/tournament_store.cpp:219
+msgid "Tournament names must be from 1 to 128 UTF-8 bytes."
+msgstr "Название турнира должно содержать от 1 до 128 байт UTF-8."
+
+#: src/translation_strings.cpp:51
+msgid "Enter tournament name"
+msgstr "Введите название турнира"
+
+#: src/translation_strings.cpp:52
+msgid "Choose an odd best-of rack count so every match has a winner."
+msgstr "Выберите нечётное число партий, чтобы в каждом матче был победитель."
+
+#: src/translation_strings.cpp:53
+msgid "Save tournament settings"
+msgstr "Сохранить настройки турнира"
+
+#: src/translation_strings.cpp:54
+msgid "Unable to initialize the billiards application."
+msgstr "Не удалось запустить приложение для бильярда."
+
+#: src/translation_strings.cpp:55
+msgid "The application is not initialized."
+msgstr "Приложение не инициализировано."
+
+#: src/translation_strings.cpp:56
+msgid "Unable to load the default UI theme."
+msgstr "Не удалось загрузить стандартную тему интерфейса."
+
+#: src/translation_strings.cpp:57
+msgid "Unable to resolve system fonts for the active language."
+msgstr "Не удалось подобрать системные шрифты для текущего языка."
+
+#: src/translation_strings.cpp:58
+msgid "Unable to create the billiards manager interface."
+msgstr "Не удалось создать интерфейс менеджера бильярда."
+
+#: src/translation_strings.cpp:59
+msgid "Unable to attach the adaptive navigation host."
+msgstr "Не удалось подключить адаптивную навигацию."
+
+#: src/translation_strings.cpp:60
+msgid "Unable to create application state."
+msgstr "Не удалось создать состояние приложения."
+
+#: src/translation_strings.cpp:61
+msgid "Unable to attach application state."
+msgstr "Не удалось подключить состояние приложения."
+
+#: src/translation_strings.cpp:62
+msgid "Unable to assemble the billiards interface."
+msgstr "Не удалось собрать интерфейс бильярдного приложения."
+
+#: src/translation_strings.cpp:63
+msgid "Unable to select the home view."
+msgstr "Не удалось открыть главный экран."
+
+#: src/translation_strings.cpp:64
+msgid "Unable to add a billiards navigation destination."
+msgstr "Не удалось добавить раздел навигации."
+
+#: src/translation_strings.cpp:65
+msgid "Unable to create a Lua billiards view."
+msgstr "Не удалось создать экран бильярдного приложения на Lua."
+
+#: src/translation_strings.cpp:66
+msgid "Unable to observe billiards form changes."
+msgstr "Не удалось отслеживать изменения формы бильярдного приложения."
+
+#: src/translation_strings.cpp:67 src/translation_strings.cpp:90
+msgid "Unable to validate the form."
+msgstr "Не удалось проверить форму."
+
+#: src/translation_strings.cpp:68 src/translation_strings.cpp:82
+#: src/translation_strings.cpp:83
+msgid "Unable to read the player name."
+msgstr "Не удалось прочитать имя игрока."
+
+#: src/translation_strings.cpp:69 src/translation_strings.cpp:84
+msgid "A billiards roster can have at most 256 players."
+msgstr "В списке игроков может быть не более 256 участников."
+
+#: src/translation_strings.cpp:70
+msgid "Unable to update the player list."
+msgstr "Не удалось обновить список игроков."
+
+#: src/translation_strings.cpp:71
+msgid "Unable to update the match list."
+msgstr "Не удалось обновить список матчей."
+
+#: src/translation_strings.cpp:72
+msgid "Unable to update the standings."
+msgstr "Не удалось обновить турнирную таблицу."
+
+#: src/translation_strings.cpp:73
+msgid "Unable to update the tournament bracket."
+msgstr "Не удалось обновить сетку турнира."
+
+#: src/translation_strings.cpp:74
+msgid "vs"
+msgstr "против"
+
+#: src/translation_strings.cpp:75
+msgid ""
+"Played: %1 · Wins: %2 · Draws: %3 · Losses: %4 · Points: %5 · Rack "
+"difference: %6"
+msgstr "Матчи: %1 · Победы: %2 · Ничьи: %3 · Поражения: %4 · Очки: %5 · Разница партий: %6"
+
+#: src/translation_strings.cpp:76
+msgid "Winner: %1"
+msgstr "Победитель: %1"
+
+#: src/translation_strings.cpp:77
+msgid "Bye"
+msgstr "Пропуск тура"
+
+#: src/translation_strings.cpp:78
+msgid "TBD"
+msgstr "Ожидается"
+
+#: src/translation_strings.cpp:79
+msgid "Unable to queue the requested action."
+msgstr "Не удалось поставить действие в очередь."
+
+#: src/translation_strings.cpp:80
+msgid "The requested action could not be completed."
+msgstr "Не удалось выполнить запрошенное действие."
+
+#: src/translation_strings.cpp:81
+msgid "Unable to read tournament settings."
+msgstr "Не удалось прочитать настройки турнира."
+
+#: src/translation_strings.cpp:85
 msgid "Player names must be unique."
 msgstr "Имена игроков должны быть уникальными."
 
-#: src/league_ui_actions.cpp:72
+#: src/translation_strings.cpp:86
 msgid "Add at least two players before saving the roster."
 msgstr "Добавьте не менее двух игроков, прежде чем сохранять список."
 
-#: src/league_ui_actions.cpp:81 src/league_ui_actions.cpp:88
+#: src/translation_strings.cpp:87 src/tournament_store.cpp:223
+msgid "Add at least two tournament players."
+msgstr "Добавьте не менее двух игроков турнира."
+
+#: src/translation_strings.cpp:88
 msgid "Choose a rack count from 1 to 99."
 msgstr "Выберите число партий от 1 до 99."
 
-#: src/league_ui_actions.cpp:96
-msgid "League saved. The previous schedule and results were cleared."
-msgstr "Лига сохранена. Предыдущее расписание и результаты удалены."
+#: src/translation_strings.cpp:89 src/tournament_store.cpp:231
+msgid "Tournament matches require an odd rack count from 1 to 99."
+msgstr "Для матчей турнира нужно нечётное число партий от 1 до 99."
 
-#: src/league_ui_actions.cpp:101
-msgid "Save the league setup before generating a schedule."
-msgstr "Сохраните настройки лиги перед созданием расписания."
-
-#: src/league_ui_actions.cpp:107
+#: src/translation_strings.cpp:91
 msgid "Save at least two players first."
 msgstr "Сначала сохраните не менее двух игроков."
 
-#: src/league_ui_actions.cpp:112
+#: src/translation_strings.cpp:92
+msgid "Generate a schedule to see standings."
+msgstr "Создайте расписание, чтобы увидеть турнирную таблицу."
+
+#: src/translation_strings.cpp:93
+msgid "Save the league setup before generating a schedule."
+msgstr "Сохраните настройки лиги перед созданием расписания."
+
+#: src/translation_strings.cpp:94
+msgid "Save tournament settings, then generate a bracket."
+msgstr "Сохраните настройки турнира, затем создайте сетку."
+
+#: src/translation_strings.cpp:95
+msgid "Save tournament settings before generating the bracket."
+msgstr "Сначала сохраните настройки турнира, затем создайте сетку."
+
+#: src/translation_strings.cpp:96 src/tournament_store.cpp:292
+msgid "Add and save at least two players first."
+msgstr "Сначала добавьте и сохраните не менее двух игроков."
+
+#: src/translation_strings.cpp:97
+msgid "League saved. The previous schedule and results were cleared."
+msgstr "Лига сохранена. Предыдущее расписание и результаты удалены."
+
+#: src/translation_strings.cpp:98
 msgid "Round-robin schedule generated."
 msgstr "Расписание по круговой системе составлено."
 
-#: src/league_ui_actions.cpp:125
-msgid "Could not read the score fields."
-msgstr "Не удалось прочитать поля счёта."
+#: src/translation_strings.cpp:99
+msgid "Tournament settings saved. The old bracket was cleared."
+msgstr "Настройки турнира сохранены. Предыдущая сетка очищена."
 
-#: src/league_ui_actions.cpp:133 src/league_ui_actions.cpp:153
-msgid "No scheduled match has that number."
-msgstr "В расписании нет матча с таким номером."
+#: src/translation_strings.cpp:100
+msgid "Tournament bracket generated."
+msgstr "Сетка турнира создана."
 
-#: src/league_ui_actions.cpp:136
-msgid "This score does not complete the saved best-of format."
-msgstr "Этот счёт не определяет победителя в сохранённом формате best-of."
-
-#: src/league_ui_actions.cpp:141
-msgid "Match score saved."
-msgstr "Счёт матча сохранён."
-
-#: src/league_ui_actions.cpp:151
+#: src/translation_strings.cpp:101
 msgid "This match has already ended."
 msgstr "Этот матч уже завершён."
 
-#: src/league_ui_actions.cpp:159
+#: src/translation_strings.cpp:102
 msgid "Rack added to the match."
 msgstr "Партия добавлена в матч."
 
-#: src/league_ui_actions.cpp:170 src/tournament_ui.cpp:225
+#: src/translation_strings.cpp:103
+msgid "Rack added to the tournament match."
+msgstr "Партия добавлена в матч турнира."
+
+#: src/translation_strings.cpp:104
 #, c-format
 msgid "Storage error: %s"
 msgstr "Ошибка хранилища: %s"
 
-#: src/league_ui_views.cpp:61
-#, c-format
-msgid "Maximum racks: %u; racks needed to win: %u."
-msgstr "Максимум партий: %u; для победы нужно выиграть %u."
+#: src/translation_strings.cpp:105
+msgid "Unable to create the application state."
+msgstr "Не удалось создать состояние приложения."
 
-#: src/league_ui_views.cpp:67 src/league_ui_views.cpp:97
-msgid "Unable to refresh league standings."
-msgstr "Не удалось обновить турнирную таблицу."
+#: src/translation_strings.cpp:106
+msgid "Unable to create a window."
+msgstr "Не удалось создать окно."
 
-#: src/league_ui_views.cpp:107
-msgid "Generate a schedule to see the match list."
-msgstr "Составьте расписание, чтобы увидеть список матчей."
+#: src/tournament_store.cpp:97
+msgid "Tournament storage operation failed"
+msgstr "Не удалось выполнить операцию сохранения турнира"
 
-#: src/league_ui_views.cpp:117 src/league_ui_views.cpp:124
-#: src/league_ui_views.cpp:133 src/league_ui_views.cpp:194
-#: src/league_ui_views.cpp:223 src/league_ui_views.cpp:235
-#: src/league_ui_views.cpp:263 src/league_ui_views.cpp:268
-msgid "Unable to refresh match rounds."
-msgstr "Не удалось обновить расписание матчей."
+#: src/tournament_store.cpp:227 src/tournament_store.cpp:296
+msgid "A tournament can have at most 256 players."
+msgstr "В турнире может участвовать не более 256 игроков."
 
-#: src/league_ui_views.cpp:159 src/league_ui_views.cpp:160
-#: src/tournament_ui_views.cpp:61 src/tournament_ui_views.cpp:62
-msgid "Add a rack to player A"
-msgstr "Добавить партию игроку A"
+#: src/tournament_store.cpp:462 src/tournament_store.cpp:484
+msgid "This tournament match is not available."
+msgstr "Этот матч турнира недоступен."
 
-#: src/league_ui_views.cpp:168 src/league_ui_views.cpp:169
-#: src/tournament_ui_views.cpp:70 src/tournament_ui_views.cpp:71
-msgid "Add a rack to player B"
-msgstr "Добавить партию игроку B"
+#: src/tournament_store.cpp:502
+msgid "This tournament match is not ready for scoring."
+msgstr "Этот матч турнира ещё нельзя оценивать."
 
-#: src/league_ui_views.cpp:219
-#, c-format
-msgid "Round %zu"
-msgstr "Тур %zu"
-
-#: src/league_ui_views.cpp:258 src/tournament_ui_views.cpp:160
-msgid "Bye"
-msgstr "Пропуск тура"
-
-#: src/league_ui_views.cpp:258 src/tournament_ui_views.cpp:160
-msgid "vs"
-msgstr "против"
-
-#: src/player_roster.cpp:46 src/player_roster.cpp:84 src/player_roster.cpp:106
-#: src/player_roster.cpp:122 src/player_roster.cpp:141
-#: src/player_roster.cpp:197 src/player_roster.cpp:208
-msgid "Unable to create or update the player list."
-msgstr "Не удалось создать или обновить список игроков."
-
-#: src/player_roster.cpp:63
-msgid "Player name"
-msgstr "Имя игрока"
-
-#: src/player_roster.cpp:66
-msgid "Add player"
-msgstr "Добавить игрока"
-
-#: src/player_roster.cpp:70
-msgid "Clear list"
-msgstr "Очистить список"
-
-#: src/player_roster.cpp:99
-msgid "Remove player"
-msgstr "Удалить игрока"
-
-#: src/player_roster.cpp:158
-msgid "Could not read the player name."
-msgstr "Не удалось прочитать имя игрока."
-
-#: src/player_roster.cpp:163
-msgid "Enter a player name before adding."
-msgstr "Сначала введите имя игрока."
-
-#: src/player_roster.cpp:178
-msgid "A roster can have at most 256 players."
-msgstr "В списке может быть не более 256 игроков."
+#: src/tournament_store.cpp:510
+msgid "This tournament match has already ended."
+msgstr "Этот матч турнира уже завершён."
 
 #: src/store.cpp:36
 msgid "open database"
@@ -479,144 +526,177 @@ msgstr "Прочитать счёт партии"
 msgid "save match rack"
 msgstr "Сохранить результат партии"
 
-#: src/tournament_store.cpp:96
-msgid "Tournament storage operation failed"
-msgstr "Не удалось выполнить операцию сохранения турнира"
+#~ msgid "Unable to assemble the league view."
+#~ msgstr "Не удалось собрать представление лиги."
 
-#: src/tournament_store.cpp:218 src/tournament_ui.cpp:78
-msgid "Tournament names must be from 1 to 128 UTF-8 bytes."
-msgstr "Название турнира должно содержать от 1 до 128 байт UTF-8."
+#~ msgid "Choose a game mode"
+#~ msgstr "Выберите режим"
 
-#: src/tournament_store.cpp:222 src/tournament_ui.cpp:94
-msgid "Add at least two tournament players."
-msgstr "Добавьте не менее двух игроков турнира."
+#~ msgid "Setup"
+#~ msgstr "Настройка"
 
-#: src/tournament_store.cpp:226 src/tournament_store.cpp:295
-#: src/tournament_ui.cpp:98
-msgid "A tournament can have at most 256 players."
-msgstr "В турнире может участвовать не более 256 игроков."
+#~ msgid "Ready"
+#~ msgstr "Готово"
 
-#: src/tournament_store.cpp:230
-msgid "Tournament matches require an odd rack count from 1 to 99."
-msgstr "Для матчей турнира нужно нечётное число партий от 1 до 99."
+#~ msgid "Unable to set the billiards manager view as window content."
+#~ msgstr "Не удалось установить экран менеджера бильярда как содержимое окна."
 
-#: src/tournament_store.cpp:291 src/tournament_ui.cpp:128
-msgid "Add and save at least two players first."
-msgstr "Сначала добавьте и сохраните не менее двух игроков."
+#~ msgid "Unable to load the saved league settings."
+#~ msgstr "Не удалось загрузить сохранённые настройки лиги."
 
-#: src/tournament_store.cpp:460 src/tournament_store.cpp:482
-msgid "This tournament match is not available."
-msgstr "Этот матч турнира недоступен."
+#~ msgid "Unable to load the saved player list."
+#~ msgstr "Не удалось загрузить сохранённый список игроков."
 
-#: src/tournament_store.cpp:500
-msgid "This tournament match is not ready for scoring."
-msgstr "Этот матч турнира ещё нельзя оценивать."
+#~ msgid "Racks per match (best of). Choose a count from 1 to 99."
+#~ msgstr "Число партий в матче (best-of). Выберите число от 1 до 99."
 
-#: src/tournament_store.cpp:508
-msgid "This tournament match has already ended."
-msgstr "Этот матч турнира уже завершён."
+#~ msgid "Racks per match"
+#~ msgstr "Партий в матче"
 
-#: src/tournament_ui.cpp:73
-msgid "Could not read tournament settings."
-msgstr "Не удалось прочитать настройки турнира."
+#~ msgid "Schedule"
+#~ msgstr "Расписание"
 
-#: src/tournament_ui.cpp:102
-msgid "Tournament matches need an odd best-of rack count."
-msgstr "Для матчей турнира нужно нечётное число партий."
+#~ msgid "Create a round-robin schedule for the saved roster."
+#~ msgstr "Создать круговое расписание для сохранённого списка игроков."
 
-#: src/tournament_ui.cpp:112
-msgid "Tournament settings saved. The old bracket was cleared."
-msgstr "Настройки турнира сохранены. Предыдущая сетка очищена."
+#~ msgid "Save at least two players to begin."
+#~ msgstr "Чтобы начать, сохраните не менее двух игроков."
 
-#: src/tournament_ui.cpp:118
-msgid "Save tournament settings before generating the bracket."
-msgstr "Сначала сохраните настройки турнира, затем создайте сетку."
+#~ msgid "Round navigation"
+#~ msgstr "Навигация по турам"
 
-#: src/tournament_ui.cpp:136
-msgid "Tournament bracket generated."
-msgstr "Сетка турнира создана."
+#~ msgid "Rounds"
+#~ msgstr "Раунды"
 
-#: src/tournament_ui.cpp:150
-msgid "Rack added to the tournament match."
-msgstr "Партия добавлена в матч турнира."
+#~ msgid "Record a result"
+#~ msgstr "Записать результат"
 
-#: src/tournament_ui.cpp:187 src/tournament_ui_pages.cpp:158
-#: src/tournament_ui_pages.cpp:159
-msgid "Save tournament settings, then generate a bracket."
-msgstr "Сохраните настройки турнира, затем создайте сетку."
+#~ msgid "Save league setup to configure match length."
+#~ msgstr "Сохраните настройки лиги, чтобы задать продолжительность матча."
 
-#: src/tournament_ui.cpp:206
+#~ msgid ""
+#~ "Odd rack counts produce a winner. Even counts draw only when all racks "
+#~ "are played and the score is tied."
+#~ msgstr ""
+#~ "При нечётном количестве партий определяется победитель. Ничья при чётном "
+#~ "количестве возможна, только если сыграны все партии и счёт равный."
+
+#~ msgid "Match number"
+#~ msgstr "Номер матча"
+
+#~ msgid "Player A racks"
+#~ msgstr "Партии игрока А"
+
+#~ msgid "Player B racks"
+#~ msgstr "Партии игрока Б"
+
+#~ msgid "Save match score"
+#~ msgstr "Сохранить счёт матча"
+
+#~ msgid "Rank"
+#~ msgstr "Место"
+
+#~ msgid "Player"
+#~ msgstr "Игрок"
+
+#~ msgid "Points"
+#~ msgstr "Очки"
+
+#~ msgid "Wins"
+#~ msgstr "Победы"
+
+#~ msgid "Draws"
+#~ msgstr "Ничьи"
+
+#~ msgid "Losses"
+#~ msgstr "Поражения"
+
+#~ msgid "Rack difference"
+#~ msgstr "Разница партий"
+
+#~ msgid "League standings"
+#~ msgstr "Турнирная таблица"
+
+#~ msgid "Could not read the score fields."
+#~ msgstr "Не удалось прочитать поля счёта."
+
+#~ msgid "No scheduled match has that number."
+#~ msgstr "В расписании нет матча с таким номером."
+
+#~ msgid "This score does not complete the saved best-of format."
+#~ msgstr "Этот счёт не определяет победителя в сохранённом формате best-of."
+
+#~ msgid "Match score saved."
+#~ msgstr "Счёт матча сохранён."
+
 #, c-format
-msgid "Champion: %s"
-msgstr "Победитель: %s"
+#~ msgid "Maximum racks: %u; racks needed to win: %u."
+#~ msgstr "Максимум партий: %u; для победы нужно выиграть %u."
 
-#: src/tournament_ui_pages.cpp:28 src/tournament_ui_pages.cpp:40
-#: src/tournament_ui_pages.cpp:134
-msgid "Unable to assemble the tournament view."
-msgstr "Не удалось собрать экран турнира."
+#~ msgid "Unable to refresh league standings."
+#~ msgstr "Не удалось обновить турнирную таблицу."
 
-#: src/tournament_ui_pages.cpp:50
-msgid "Single-elimination tournament"
-msgstr "Турнир на выбывание"
+#~ msgid "Generate a schedule to see the match list."
+#~ msgstr "Составьте расписание, чтобы увидеть список матчей."
 
-#: src/tournament_ui_pages.cpp:54
-msgid ""
-"Set up an independent roster, choose match length, and play through a "
-"bracket."
-msgstr ""
-"Создайте отдельный список игроков, задайте длину матча и пройдите турнирную "
-"сетку."
+#~ msgid "Unable to refresh match rounds."
+#~ msgstr "Не удалось обновить расписание матчей."
 
-#: src/tournament_ui_pages.cpp:61 src/tournament_ui_pages.cpp:98
-msgid "Tournament settings"
-msgstr "Настройки турнира"
-
-#: src/tournament_ui_pages.cpp:63 src/tournament_ui_pages.cpp:149
-msgid "Bracket"
-msgstr "Сетка"
-
-#: src/tournament_ui_pages.cpp:101 src/tournament_ui_pages.cpp:106
-msgid "Tournament name"
-msgstr "Название турнира"
-
-#: src/tournament_ui_pages.cpp:115
-msgid "Choose an odd best-of rack count so every match has a winner."
-msgstr "Выберите нечётное число партий, чтобы в каждом матче был победитель."
-
-#: src/tournament_ui_pages.cpp:124 src/tournament_ui_pages.cpp:125
-msgid "Save tournament settings"
-msgstr "Сохранить настройки турнира"
-
-#: src/tournament_ui_pages.cpp:127 src/tournament_ui_pages.cpp:128
-msgid "Generate or restart bracket"
-msgstr "Создать или перезапустить сетку"
-
-#: src/tournament_ui_pages.cpp:139
-msgid ""
-"Saving settings clears this tournament's bracket. The league roster and "
-"results remain separate."
-msgstr ""
-"Сохранение настроек очищает сетку турнира. Список игроков и результаты лиги "
-"остаются отдельными."
-
-#: src/tournament_ui_pages.cpp:169 src/tournament_ui_pages.cpp:170
-msgid "Tournament round navigation"
-msgstr "Навигация по раундам турнира"
-
-#: src/tournament_ui_views.cpp:22
 #, c-format
-msgid "Round %u"
-msgstr "Раунд %u"
+#~ msgid "Round %zu"
+#~ msgstr "Тур %zu"
 
-#: src/tournament_ui_views.cpp:91 src/tournament_ui_views.cpp:121
-#: src/tournament_ui_views.cpp:132 src/tournament_ui_views.cpp:166
-#: src/tournament_ui_views.cpp:171
-msgid "Unable to refresh the tournament bracket."
-msgstr "Не удалось обновить сетку турнира."
+#~ msgid "Unable to create or update the player list."
+#~ msgstr "Не удалось создать или обновить список игроков."
 
-#: src/tournament_ui_views.cpp:147 src/tournament_ui_views.cpp:150
-msgid "TBD"
-msgstr "Ожидается"
+#~ msgid "Could not read the player name."
+#~ msgstr "Не удалось прочитать имя игрока."
+
+#~ msgid "A roster can have at most 256 players."
+#~ msgstr "В списке может быть не более 256 игроков."
+
+#~ msgid "Could not read tournament settings."
+#~ msgstr "Не удалось прочитать настройки турнира."
+
+#~ msgid "Tournament matches need an odd best-of rack count."
+#~ msgstr "Для матчей турнира нужно нечётное число партий."
+
+#, c-format
+#~ msgid "Champion: %s"
+#~ msgstr "Победитель: %s"
+
+#~ msgid "Unable to assemble the tournament view."
+#~ msgstr "Не удалось собрать экран турнира."
+
+#~ msgid "Single-elimination tournament"
+#~ msgstr "Турнир на выбывание"
+
+#~ msgid ""
+#~ "Set up an independent roster, choose match length, and play through a "
+#~ "bracket."
+#~ msgstr ""
+#~ "Создайте отдельный список игроков, задайте длину матча и пройдите "
+#~ "турнирную сетку."
+
+#~ msgid "Generate or restart bracket"
+#~ msgstr "Создать или перезапустить сетку"
+
+#~ msgid ""
+#~ "Saving settings clears this tournament's bracket. The league roster and "
+#~ "results remain separate."
+#~ msgstr ""
+#~ "Сохранение настроек очищает сетку турнира. Список игроков и результаты "
+#~ "лиги остаются отдельными."
+
+#~ msgid "Tournament round navigation"
+#~ msgstr "Навигация по раундам турнира"
+
+#, c-format
+#~ msgid "Round %u"
+#~ msgstr "Раунд %u"
+
+#~ msgid "Unable to refresh the tournament bracket."
+#~ msgstr "Не удалось обновить сетку турнира."
 
 #~ msgid "Choose a league or tournament, then manage players and results."
 #~ msgstr "Выберите лигу или турнир, чтобы управлять игроками и результатами."

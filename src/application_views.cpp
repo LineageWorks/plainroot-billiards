@@ -1,0 +1,231 @@
+#include "application.hpp"
+#include "lua_models.hpp"
+
+#include <plainroot/i18n/i18n.h>
+#include <plainroot/ui/widgets.h>
+
+#include <array>
+#include <limits>
+#include <string>
+#include <vector>
+
+namespace plainroot::billiards {
+const plainroot_toolkit_lua_action_definition_v1*
+billiards_action_definitions(uint32_t* count);
+
+namespace {
+
+std::string_view translated(std::string_view message) {
+  const std::string source(message);
+  const char* result =
+      plainroot_i18n_gettext_v1("plainroot-billiards", source.c_str());
+  return result == nullptr ? message : std::string_view(result);
+}
+
+}  // namespace
+
+bool BilliardsApplication::create_views(std::string* error) {
+  plainroot_toolkit_navigation_host_options_v1 host_options{};
+  host_options.struct_size = sizeof(host_options);
+  const auto title = translated("Billiards Manager");
+  host_options.application_title_utf8 = title.data();
+  host_options.application_title_length = static_cast<uint32_t>(title.size());
+  if (plainroot_toolkit_navigation_host_create_v1(
+          context_, &host_options, &navigation_host_) !=
+      PLAINROOT_TOOLKIT_RESULT_OK) {
+    if (error != nullptr)
+      *error = translated("Unable to assemble the billiards interface.");
+    return false;
+  }
+  const auto open_label = translated("Open navigation");
+  const auto close_label = translated("Close navigation");
+  plainroot_toolkit_navigation_adaptive_options_v1 adaptive{};
+  adaptive.struct_size = sizeof(adaptive);
+  adaptive.open_navigation_utf8 = open_label.data();
+  adaptive.open_navigation_length = static_cast<uint32_t>(open_label.size());
+  adaptive.close_navigation_utf8 = close_label.data();
+  adaptive.close_navigation_length = static_cast<uint32_t>(close_label.size());
+  if (plainroot_toolkit_navigation_host_set_adaptive_v1(
+          navigation_host_, &adaptive) != PLAINROOT_TOOLKIT_RESULT_OK) {
+    if (error != nullptr)
+      *error = translated("Unable to assemble the billiards interface.");
+    return false;
+  }
+
+  if (!create_page(View::home, 1, "Home", "home.ui.lua", error) ||
+      !create_page(View::league_setup, 2, "League setup",
+                   "league_setup.ui.lua", error) ||
+      !create_page(View::league_matches, 3, "Matches",
+                   "league_matches.ui.lua", error) ||
+      !create_page(View::league_standings, 4, "Standings",
+                   "league_standings.ui.lua", error) ||
+      !create_page(View::tournament_setup, 5, "Tournament setup",
+                   "tournament_setup.ui.lua", error) ||
+      !create_page(View::tournament_bracket, 6, "Bracket",
+                   "tournament_bracket.ui.lua", error))
+    return false;
+
+  if (plainroot_toolkit_navigation_host_set_active_v1(navigation_host_, 1) !=
+      PLAINROOT_TOOLKIT_RESULT_OK) {
+    if (error != nullptr)
+      *error = translated("Unable to select the home view.");
+    return false;
+  }
+  return true;
+}
+
+bool BilliardsApplication::create_page(View view, uint32_t destination_id,
+                                       const char* destination_label,
+                                       const char* file_name,
+                                       std::string* error) {
+  auto* page = plainroot_ui_box_create_v1(
+      context_, PLAINROOT_UI_AXIS_VERTICAL, 0.0F, 0.0F);
+  if (page == nullptr) {
+    if (error != nullptr)
+      *error = translated("Unable to assemble the billiards interface.");
+    return false;
+  }
+
+  std::vector<TextCollection> initial_collections;
+  switch (view) {
+    case View::league_setup:
+      initial_collections.emplace_back("league_players",
+                                       std::initializer_list<std::string_view>{"name"});
+      break;
+    case View::league_matches:
+      initial_collections.emplace_back(
+          "league_active_matches",
+          std::initializer_list<std::string_view>{"player_a", "score_a",
+                                                   "separator", "score_b",
+                                                   "player_b"});
+      initial_collections.emplace_back(
+          "league_completed_matches",
+          std::initializer_list<std::string_view>{"player_a", "score_a",
+                                                   "separator", "score_b",
+                                                   "player_b"});
+      break;
+    case View::league_standings:
+      initial_collections.emplace_back(
+          "league_standings",
+          std::initializer_list<std::string_view>{"rank", "name", "points",
+                                                   "summary"});
+      break;
+    case View::tournament_setup:
+      initial_collections.emplace_back(
+          "tournament_players",
+          std::initializer_list<std::string_view>{"name"});
+      break;
+    case View::tournament_bracket:
+      initial_collections.emplace_back(
+          "tournament_active_matches",
+          std::initializer_list<std::string_view>{"player_a", "score_a",
+                                                   "separator", "score_b",
+                                                   "player_b"});
+      initial_collections.emplace_back(
+          "tournament_completed_matches",
+          std::initializer_list<std::string_view>{"player_a", "score_a",
+                                                   "separator", "score_b",
+                                                   "player_b", "result"});
+      initial_collections.emplace_back(
+          "tournament_waiting_matches",
+          std::initializer_list<std::string_view>{"player_a", "separator",
+                                                   "player_b"});
+      break;
+    case View::home:
+    case View::count:
+      break;
+  }
+  std::vector<plainroot_toolkit_lua_model_collection_v1> models;
+  models.reserve(initial_collections.size());
+  for (auto& collection : initial_collections)
+    models.push_back(collection.prepare());
+
+  if (!create_view(view, file_name, page, models.data(),
+                   static_cast<uint32_t>(models.size()), error))
+    return false;
+  page_widgets_[static_cast<std::size_t>(view)] = page;
+
+  const auto label = translated(destination_label);
+  if (plainroot_toolkit_navigation_host_add_destination_v1(
+          navigation_host_, destination_id, label.data(),
+          static_cast<uint32_t>(label.size()), page) !=
+      PLAINROOT_TOOLKIT_RESULT_OK) {
+    if (error != nullptr)
+      *error = translated("Unable to add a billiards navigation destination.");
+    return false;
+  }
+  return true;
+}
+
+bool BilliardsApplication::create_view(
+    View view, const char* file_name, plainroot_ui_widget* parent,
+    const plainroot_toolkit_lua_model_collection_v1* models,
+    uint32_t model_count, std::string* error) {
+  const auto path = ui_directory_ / file_name;
+  uint32_t action_count = 0;
+  const auto* actions = billiards_action_definitions(&action_count);
+  plainroot_toolkit_lua_view_options_v1 options{};
+  options.struct_size = sizeof(options);
+  options.translate = translate_lua_message;
+  options.user_data = this;
+  options.application = application_;
+  options.state_store = state_store_;
+  options.action_event = action_event;
+  options.action_definitions = actions;
+  options.action_definition_count = action_count;
+  options.model_collections = models;
+  options.model_collection_count = model_count;
+  const auto index = static_cast<std::size_t>(view);
+  std::array<char, 512> message{};
+  if (plainroot_toolkit_lua_view_create_v1(
+          context_, parent, path.c_str(), &options, &views_[index],
+          message.data(), message.size()) != PLAINROOT_TOOLKIT_LUA_RESULT_OK) {
+    if (error != nullptr) {
+      *error = translated("Unable to create a Lua billiards view.");
+      error->append(": ");
+      error->append(message.data());
+    }
+    return false;
+  }
+  if (plainroot_toolkit_lua_view_set_string_changed_v1(
+          views_[index], string_changed, this, message.data(),
+          message.size()) != PLAINROOT_TOOLKIT_LUA_RESULT_OK ||
+      plainroot_toolkit_lua_view_set_number_changed_v1(
+          views_[index], number_changed, this, message.data(),
+          message.size()) != PLAINROOT_TOOLKIT_LUA_RESULT_OK) {
+    if (error != nullptr) {
+      *error = translated("Unable to observe billiards form changes.");
+      error->append(": ");
+      error->append(message.data());
+    }
+    return false;
+  }
+  return true;
+}
+
+const char* BilliardsApplication::translate_lua_message(
+    void*, const char* message, uint32_t message_length,
+    const char*, uint32_t, uint32_t* translated_length) {
+  if (message == nullptr || translated_length == nullptr) return nullptr;
+  try {
+    thread_local std::string translated_message;
+    const std::string source(message, message_length);
+    const char* result =
+        plainroot_i18n_gettext_v1("plainroot-billiards", source.c_str());
+    translated_message = result == nullptr ? source : result;
+    if (translated_message.size() > std::numeric_limits<uint32_t>::max())
+      return nullptr;
+    *translated_length = static_cast<uint32_t>(translated_message.size());
+    return translated_message.c_str();
+  } catch (...) {
+    return nullptr;
+  }
+}
+
+void BilliardsApplication::activate_view(uint32_t destination) {
+  if (navigation_host_ != nullptr)
+    (void)plainroot_toolkit_navigation_host_set_active_v1(navigation_host_,
+                                                          destination);
+}
+
+}  // namespace plainroot::billiards

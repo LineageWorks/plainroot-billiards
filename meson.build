@@ -12,33 +12,75 @@ project(
   ],
 )
 
-toolkit_dep = dependency('plainroot-toolkit', version: '>= 0.14.0')
-ui_dep = dependency('plainroot-ui', version: '>= 0.21.0')
+toolkit_dep = dependency('plainroot-toolkit', version: '>= 0.17.0')
+toolkit_lua_dep = dependency('plainroot-toolkit-lua', version: '>= 0.2.0')
+ui_dep = dependency('plainroot-ui', version: '>= 0.24.0')
+state_dep = dependency('plainroot-state', version: '>= 0.1.0')
+validation_dep = dependency('plainroot-validation', version: '>= 0.1.0')
 core_dep = dependency('plainroot-core', version: '>= 0.1.0')
 i18n_dep = dependency('plainroot-i18n', version: '>= 0.1.0')
 sqlite_dep = dependency('sqlite3')
 
 subdir('po')
 
+build_config = configuration_data()
+build_config.set_quoted(
+  'PLAINROOT_BILLIARDS_SOURCE_UI_DIR',
+  meson.current_source_dir() / 'ui',
+)
+build_config.set_quoted(
+  'PLAINROOT_BILLIARDS_INSTALL_UI_DIR',
+  join_paths(get_option('prefix'), get_option('datadir'),
+             'plainroot-billiards', 'views'),
+)
+build_config_header = configure_file(
+  output: 'build_config.hpp',
+  configuration: build_config,
+)
+
+ui_documents = files(
+  'ui/home.ui.lua',
+  'ui/league_setup.ui.lua',
+  'ui/league_matches.ui.lua',
+  'ui/league_standings.ui.lua',
+  'ui/tournament_setup.ui.lua',
+  'ui/tournament_bracket.ui.lua',
+)
+install_data(ui_documents,
+  install_dir: join_paths(get_option('datadir'), 'plainroot-billiards', 'views'),
+)
+
 executable(
   'plainroot-billiards',
   [
     'src/main.cpp',
-    'src/league_ui.cpp',
-    'src/league_ui_pages.cpp',
-    'src/league_ui_actions.cpp',
-    'src/league_ui_views.cpp',
-    'src/player_roster.cpp',
-    'src/match_data_source.cpp',
+    'src/application.cpp',
+    'src/application_state.cpp',
+    'src/application_views.cpp',
+    'src/application_models.cpp',
+    'src/application_actions.cpp',
+    'src/application_validation.cpp',
+    'src/application_players.cpp',
+    'src/application_league.cpp',
+    'src/application_tournament.cpp',
+    'src/application_scoring.cpp',
+    'src/translation_strings.cpp',
     'src/store.cpp',
     'src/schedule.cpp',
     'src/standings.cpp',
     'src/tournament_store.cpp',
-    'src/tournament_ui.cpp',
-    'src/tournament_ui_pages.cpp',
-    'src/tournament_ui_views.cpp',
+    build_config_header,
   ],
-  include_directories: include_directories('src'),
-  dependencies: [toolkit_dep, ui_dep, core_dep, i18n_dep, sqlite_dep],
+  include_directories: include_directories('src', '.'),
+  dependencies: [
+    toolkit_dep,
+    toolkit_lua_dep,
+    ui_dep,
+    state_dep,
+    validation_dep,
+    core_dep,
+    i18n_dep,
+    sqlite_dep,
+  ],
   install: true,
 )

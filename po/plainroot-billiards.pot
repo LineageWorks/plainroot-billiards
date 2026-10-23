@@ -6,386 +6,435 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: plainroot-billiards 0.1.0\n"
+"Project-Id-Version: plainroot-billiards\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 19:24+0300\n"
+"POT-Creation-Date: 2026-10-23 21:38+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/main.cpp:50
+#: src/main.cpp:47 src/translation_strings.cpp:107
 msgid "Usage: plainroot-billiards [--data-dir PATH] [--font FONT_PATH]"
 msgstr ""
 
-#: src/main.cpp:83
+#: src/main.cpp:80 src/translation_strings.cpp:108
 msgid "No home directory is available for billiards data."
 msgstr ""
 
-#: src/main.cpp:141 src/league_ui.cpp:126
+#: src/translation_strings.cpp:6
 msgid "Billiards Manager"
 msgstr ""
 
-#: src/league_ui.cpp:44
-msgid "Unable to load the default UI theme."
+#: src/translation_strings.cpp:7
+msgid "Billiards League Manager"
 msgstr ""
 
-#: src/league_ui.cpp:72
-msgid "Unable to resolve system fonts for the active language."
-msgstr ""
-
-#: src/league_ui.cpp:82
-msgid "Unable to create the billiards manager interface."
-msgstr ""
-
-#: src/league_ui.cpp:93 src/league_ui.cpp:105 src/league_ui.cpp:131
-#: src/league_ui.cpp:142 src/league_ui.cpp:189 src/league_ui.cpp:233
-#: src/league_ui_pages.cpp:52
-msgid "Unable to assemble the league view."
-msgstr ""
-
-#: src/league_ui.cpp:136
-msgid "Open navigation"
-msgstr ""
-
-#: src/league_ui.cpp:138
-msgid "Close navigation"
-msgstr ""
-
-#: src/league_ui.cpp:149
-msgid "Choose a game mode"
-msgstr ""
-
-#: src/league_ui.cpp:152
+#: src/translation_strings.cpp:8
 msgid "Leagues and tournaments, in one place."
 msgstr ""
 
-#: src/league_ui.cpp:165 src/league_ui.cpp:237
-msgid "League"
-msgstr ""
-
-#: src/league_ui.cpp:167
+#: src/translation_strings.cpp:9
 msgid "Schedule and standings."
 msgstr ""
 
-#: src/league_ui.cpp:170 src/league_ui.cpp:238
-msgid "Tournament"
-msgstr ""
-
-#: src/league_ui.cpp:173
-msgid "Knockout bracket."
-msgstr ""
-
-#: src/league_ui.cpp:178
+#: src/translation_strings.cpp:10
 msgid "Open league"
 msgstr ""
 
-#: src/league_ui.cpp:181
+#: src/translation_strings.cpp:11
+msgid "Knockout bracket."
+msgstr ""
+
+#: src/translation_strings.cpp:12
 msgid "Open tournament"
 msgstr ""
 
-#: src/league_ui.cpp:203
-msgid "Setup"
+#: src/translation_strings.cpp:13
+msgid "Open navigation"
 msgstr ""
 
-#: src/league_ui.cpp:205
-msgid "Matches"
+#: src/translation_strings.cpp:14
+msgid "Close navigation"
 msgstr ""
 
-#: src/league_ui.cpp:206 src/league_ui.cpp:207 src/league_ui_pages.cpp:153
-msgid "Standings"
-msgstr ""
-
-#: src/league_ui.cpp:236
+#: src/translation_strings.cpp:15
 msgid "Home"
 msgstr ""
 
-#: src/league_ui.cpp:243 src/tournament_ui_pages.cpp:86
-msgid "Ready"
-msgstr ""
-
-#: src/league_ui.cpp:254
-msgid "Unable to set the billiards manager view as window content."
-msgstr ""
-
-#: src/league_ui.cpp:284
-msgid "Unable to load the saved league settings."
-msgstr ""
-
-#: src/league_ui.cpp:293
-msgid "Unable to load the saved player list."
-msgstr ""
-
-#: src/league_ui_pages.cpp:25
+#: src/translation_strings.cpp:16
 msgid "League setup"
 msgstr ""
 
-#: src/league_ui_pages.cpp:28
+#: src/translation_strings.cpp:17 src/translation_strings.cpp:40
+msgid "Matches"
+msgstr ""
+
+#: src/translation_strings.cpp:18
+msgid "Standings"
+msgstr ""
+
+#: src/translation_strings.cpp:19
+msgid "Tournament setup"
+msgstr ""
+
+#: src/translation_strings.cpp:20
+msgid "Bracket"
+msgstr ""
+
+#: src/translation_strings.cpp:21
+msgid "League"
+msgstr ""
+
+#: src/translation_strings.cpp:22
+msgid "Tournament"
+msgstr ""
+
+#: src/translation_strings.cpp:23
 msgid ""
 "Add players and choose the best-of rack count. Saving the league resets its "
 "schedule and results."
 msgstr ""
 
-#: src/league_ui_pages.cpp:31 src/player_roster.cpp:74
-#: src/tournament_ui_pages.cpp:109
+#: src/translation_strings.cpp:24
 msgid "Players"
 msgstr ""
 
-#: src/league_ui_pages.cpp:38
-msgid "Racks per match (best of). Choose a count from 1 to 99."
+#: src/translation_strings.cpp:25
+msgid "Player name"
 msgstr ""
 
-#: src/league_ui_pages.cpp:43 src/tournament_ui_pages.cpp:120
-msgid "Racks per match"
+#: src/translation_strings.cpp:26
+msgid "Enter one player at a time."
 msgstr ""
 
-#: src/league_ui_pages.cpp:47 src/league_ui_pages.cpp:48
+#: src/translation_strings.cpp:27
+msgid "Enter a player name before adding."
+msgstr ""
+
+#: src/translation_strings.cpp:28
+msgid "Player names must be 128 UTF-8 bytes or shorter."
+msgstr ""
+
+#: src/translation_strings.cpp:29
+msgid "Enter a player name"
+msgstr ""
+
+#: src/translation_strings.cpp:30
+msgid "Add player"
+msgstr ""
+
+#: src/translation_strings.cpp:31
+msgid "Clear list"
+msgstr ""
+
+#: src/translation_strings.cpp:32
+msgid "Remove player"
+msgstr ""
+
+#: src/translation_strings.cpp:33
+msgid "Racks per match (best of)"
+msgstr ""
+
+#: src/translation_strings.cpp:34
 msgid "Save league setup"
 msgstr ""
 
-#: src/league_ui_pages.cpp:63
-msgid "Schedule"
-msgstr ""
-
-#: src/league_ui_pages.cpp:67
-msgid "Create a round-robin schedule for the saved roster."
-msgstr ""
-
-#: src/league_ui_pages.cpp:71 src/league_ui_pages.cpp:72
-msgid "Generate round-robin schedule"
-msgstr ""
-
-#: src/league_ui_pages.cpp:75 src/league_ui_pages.cpp:76
-#: src/league_ui_views.cpp:103
-msgid "Save at least two players to begin."
-msgstr ""
-
-#: src/league_ui_pages.cpp:85 src/tournament_ui_pages.cpp:168
-msgid "Previous"
-msgstr ""
-
-#: src/league_ui_pages.cpp:85 src/league_ui_pages.cpp:86
-#: src/tournament_ui_pages.cpp:168 src/tournament_ui_pages.cpp:169
-msgid "Next"
-msgstr ""
-
-#: src/league_ui_pages.cpp:86
-msgid "Round navigation"
-msgstr ""
-
-#: src/league_ui_pages.cpp:97
-msgid "Rounds"
-msgstr ""
-
-#: src/league_ui_pages.cpp:107
-msgid "Record a result"
-msgstr ""
-
-#: src/league_ui_pages.cpp:113 src/league_ui_pages.cpp:114
-msgid "Save league setup to configure match length."
-msgstr ""
-
-#: src/league_ui_pages.cpp:118
-msgid ""
-"Odd rack counts produce a winner. Even counts draw only when all racks are "
-"played and the score is tied."
-msgstr ""
-
-#: src/league_ui_pages.cpp:127
-msgid "Match number"
-msgstr ""
-
-#: src/league_ui_pages.cpp:130
-msgid "Player A racks"
-msgstr ""
-
-#: src/league_ui_pages.cpp:133
-msgid "Player B racks"
-msgstr ""
-
-#: src/league_ui_pages.cpp:140 src/league_ui_pages.cpp:141
-msgid "Save match score"
-msgstr ""
-
-#: src/league_ui_pages.cpp:156
+#: src/translation_strings.cpp:35
 msgid ""
 "Wins earn 3 points, draws earn 1, and losses earn 0. Rankings use points, "
 "rack difference, racks won, and player name."
 msgstr ""
 
-#: src/league_ui_pages.cpp:162
-msgid "Rank"
+#: src/translation_strings.cpp:36
+msgid "Generate bracket"
 msgstr ""
 
-#: src/league_ui_pages.cpp:162
-msgid "Player"
+#: src/translation_strings.cpp:37
+msgid "Round"
 msgstr ""
 
-#: src/league_ui_pages.cpp:162
-msgid "Points"
+#: src/translation_strings.cpp:38
+msgid "Previous"
 msgstr ""
 
-#: src/league_ui_pages.cpp:162
-msgid "Wins"
+#: src/translation_strings.cpp:39
+msgid "Next"
 msgstr ""
 
-#: src/league_ui_pages.cpp:163
-msgid "Draws"
+#: src/translation_strings.cpp:41
+msgid "Add a rack to player A"
 msgstr ""
 
-#: src/league_ui_pages.cpp:163
-msgid "Losses"
+#: src/translation_strings.cpp:42
+msgid "Add a rack to player B"
 msgstr ""
 
-#: src/league_ui_pages.cpp:163
-msgid "Rack difference"
+#: src/translation_strings.cpp:43
+msgid "Completed matches"
 msgstr ""
 
-#: src/league_ui_pages.cpp:175
-msgid "League standings"
+#: src/translation_strings.cpp:44
+msgid "Waiting for previous round"
 msgstr ""
 
-#: src/league_ui_actions.cpp:63 src/player_roster.cpp:167
-#: src/tournament_ui.cpp:85
-msgid "Player names must be 128 UTF-8 bytes or shorter."
+#: src/translation_strings.cpp:45
+msgid "Champion"
 msgstr ""
 
-#: src/league_ui_actions.cpp:67 src/player_roster.cpp:174
-#: src/tournament_ui.cpp:89
+#: src/translation_strings.cpp:46
+msgid "Create a randomized round-robin schedule for the saved roster."
+msgstr ""
+
+#: src/translation_strings.cpp:47
+msgid "Generate round-robin schedule"
+msgstr ""
+
+#: src/translation_strings.cpp:48
+msgid "Tournament settings"
+msgstr ""
+
+#: src/translation_strings.cpp:49
+msgid "Tournament name"
+msgstr ""
+
+#: src/translation_strings.cpp:50 src/tournament_store.cpp:219
+msgid "Tournament names must be from 1 to 128 UTF-8 bytes."
+msgstr ""
+
+#: src/translation_strings.cpp:51
+msgid "Enter tournament name"
+msgstr ""
+
+#: src/translation_strings.cpp:52
+msgid "Choose an odd best-of rack count so every match has a winner."
+msgstr ""
+
+#: src/translation_strings.cpp:53
+msgid "Save tournament settings"
+msgstr ""
+
+#: src/translation_strings.cpp:54
+msgid "Unable to initialize the billiards application."
+msgstr ""
+
+#: src/translation_strings.cpp:55
+msgid "The application is not initialized."
+msgstr ""
+
+#: src/translation_strings.cpp:56
+msgid "Unable to load the default UI theme."
+msgstr ""
+
+#: src/translation_strings.cpp:57
+msgid "Unable to resolve system fonts for the active language."
+msgstr ""
+
+#: src/translation_strings.cpp:58
+msgid "Unable to create the billiards manager interface."
+msgstr ""
+
+#: src/translation_strings.cpp:59
+msgid "Unable to attach the adaptive navigation host."
+msgstr ""
+
+#: src/translation_strings.cpp:60
+msgid "Unable to create application state."
+msgstr ""
+
+#: src/translation_strings.cpp:61
+msgid "Unable to attach application state."
+msgstr ""
+
+#: src/translation_strings.cpp:62
+msgid "Unable to assemble the billiards interface."
+msgstr ""
+
+#: src/translation_strings.cpp:63
+msgid "Unable to select the home view."
+msgstr ""
+
+#: src/translation_strings.cpp:64
+msgid "Unable to add a billiards navigation destination."
+msgstr ""
+
+#: src/translation_strings.cpp:65
+msgid "Unable to create a Lua billiards view."
+msgstr ""
+
+#: src/translation_strings.cpp:66
+msgid "Unable to observe billiards form changes."
+msgstr ""
+
+#: src/translation_strings.cpp:67 src/translation_strings.cpp:90
+msgid "Unable to validate the form."
+msgstr ""
+
+#: src/translation_strings.cpp:68 src/translation_strings.cpp:82
+#: src/translation_strings.cpp:83
+msgid "Unable to read the player name."
+msgstr ""
+
+#: src/translation_strings.cpp:69 src/translation_strings.cpp:84
+msgid "A billiards roster can have at most 256 players."
+msgstr ""
+
+#: src/translation_strings.cpp:70
+msgid "Unable to update the player list."
+msgstr ""
+
+#: src/translation_strings.cpp:71
+msgid "Unable to update the match list."
+msgstr ""
+
+#: src/translation_strings.cpp:72
+msgid "Unable to update the standings."
+msgstr ""
+
+#: src/translation_strings.cpp:73
+msgid "Unable to update the tournament bracket."
+msgstr ""
+
+#: src/translation_strings.cpp:74
+msgid "vs"
+msgstr ""
+
+#: src/translation_strings.cpp:75
+msgid ""
+"Played: %1 · Wins: %2 · Draws: %3 · Losses: %4 · Points: %5 · Rack "
+"difference: %6"
+msgstr ""
+
+#: src/translation_strings.cpp:76
+msgid "Winner: %1"
+msgstr ""
+
+#: src/translation_strings.cpp:77
+msgid "Bye"
+msgstr ""
+
+#: src/translation_strings.cpp:78
+msgid "TBD"
+msgstr ""
+
+#: src/translation_strings.cpp:79
+msgid "Unable to queue the requested action."
+msgstr ""
+
+#: src/translation_strings.cpp:80
+msgid "The requested action could not be completed."
+msgstr ""
+
+#: src/translation_strings.cpp:81
+msgid "Unable to read tournament settings."
+msgstr ""
+
+#: src/translation_strings.cpp:85
 msgid "Player names must be unique."
 msgstr ""
 
-#: src/league_ui_actions.cpp:72
+#: src/translation_strings.cpp:86
 msgid "Add at least two players before saving the roster."
 msgstr ""
 
-#: src/league_ui_actions.cpp:81 src/league_ui_actions.cpp:88
+#: src/translation_strings.cpp:87 src/tournament_store.cpp:223
+msgid "Add at least two tournament players."
+msgstr ""
+
+#: src/translation_strings.cpp:88
 msgid "Choose a rack count from 1 to 99."
 msgstr ""
 
-#: src/league_ui_actions.cpp:96
-msgid "League saved. The previous schedule and results were cleared."
+#: src/translation_strings.cpp:89 src/tournament_store.cpp:231
+msgid "Tournament matches require an odd rack count from 1 to 99."
 msgstr ""
 
-#: src/league_ui_actions.cpp:101
-msgid "Save the league setup before generating a schedule."
-msgstr ""
-
-#: src/league_ui_actions.cpp:107
+#: src/translation_strings.cpp:91
 msgid "Save at least two players first."
 msgstr ""
 
-#: src/league_ui_actions.cpp:112
+#: src/translation_strings.cpp:92
+msgid "Generate a schedule to see standings."
+msgstr ""
+
+#: src/translation_strings.cpp:93
+msgid "Save the league setup before generating a schedule."
+msgstr ""
+
+#: src/translation_strings.cpp:94
+msgid "Save tournament settings, then generate a bracket."
+msgstr ""
+
+#: src/translation_strings.cpp:95
+msgid "Save tournament settings before generating the bracket."
+msgstr ""
+
+#: src/translation_strings.cpp:96 src/tournament_store.cpp:292
+msgid "Add and save at least two players first."
+msgstr ""
+
+#: src/translation_strings.cpp:97
+msgid "League saved. The previous schedule and results were cleared."
+msgstr ""
+
+#: src/translation_strings.cpp:98
 msgid "Round-robin schedule generated."
 msgstr ""
 
-#: src/league_ui_actions.cpp:125
-msgid "Could not read the score fields."
+#: src/translation_strings.cpp:99
+msgid "Tournament settings saved. The old bracket was cleared."
 msgstr ""
 
-#: src/league_ui_actions.cpp:133 src/league_ui_actions.cpp:153
-msgid "No scheduled match has that number."
+#: src/translation_strings.cpp:100
+msgid "Tournament bracket generated."
 msgstr ""
 
-#: src/league_ui_actions.cpp:136
-msgid "This score does not complete the saved best-of format."
-msgstr ""
-
-#: src/league_ui_actions.cpp:141
-msgid "Match score saved."
-msgstr ""
-
-#: src/league_ui_actions.cpp:151
+#: src/translation_strings.cpp:101
 msgid "This match has already ended."
 msgstr ""
 
-#: src/league_ui_actions.cpp:159
+#: src/translation_strings.cpp:102
 msgid "Rack added to the match."
 msgstr ""
 
-#: src/league_ui_actions.cpp:170 src/tournament_ui.cpp:225
+#: src/translation_strings.cpp:103
+msgid "Rack added to the tournament match."
+msgstr ""
+
+#: src/translation_strings.cpp:104
 #, c-format
 msgid "Storage error: %s"
 msgstr ""
 
-#: src/league_ui_views.cpp:61
-#, c-format
-msgid "Maximum racks: %u; racks needed to win: %u."
+#: src/translation_strings.cpp:105
+msgid "Unable to create the application state."
 msgstr ""
 
-#: src/league_ui_views.cpp:67 src/league_ui_views.cpp:97
-msgid "Unable to refresh league standings."
+#: src/translation_strings.cpp:106
+msgid "Unable to create a window."
 msgstr ""
 
-#: src/league_ui_views.cpp:107
-msgid "Generate a schedule to see the match list."
+#: src/tournament_store.cpp:97
+msgid "Tournament storage operation failed"
 msgstr ""
 
-#: src/league_ui_views.cpp:117 src/league_ui_views.cpp:124
-#: src/league_ui_views.cpp:133 src/league_ui_views.cpp:194
-#: src/league_ui_views.cpp:223 src/league_ui_views.cpp:235
-#: src/league_ui_views.cpp:263 src/league_ui_views.cpp:268
-msgid "Unable to refresh match rounds."
+#: src/tournament_store.cpp:227 src/tournament_store.cpp:296
+msgid "A tournament can have at most 256 players."
 msgstr ""
 
-#: src/league_ui_views.cpp:159 src/league_ui_views.cpp:160
-#: src/tournament_ui_views.cpp:61 src/tournament_ui_views.cpp:62
-msgid "Add a rack to player A"
+#: src/tournament_store.cpp:462 src/tournament_store.cpp:484
+msgid "This tournament match is not available."
 msgstr ""
 
-#: src/league_ui_views.cpp:168 src/league_ui_views.cpp:169
-#: src/tournament_ui_views.cpp:70 src/tournament_ui_views.cpp:71
-msgid "Add a rack to player B"
+#: src/tournament_store.cpp:502
+msgid "This tournament match is not ready for scoring."
 msgstr ""
 
-#: src/league_ui_views.cpp:219
-#, c-format
-msgid "Round %zu"
-msgstr ""
-
-#: src/league_ui_views.cpp:258 src/tournament_ui_views.cpp:160
-msgid "Bye"
-msgstr ""
-
-#: src/league_ui_views.cpp:258 src/tournament_ui_views.cpp:160
-msgid "vs"
-msgstr ""
-
-#: src/player_roster.cpp:46 src/player_roster.cpp:84 src/player_roster.cpp:106
-#: src/player_roster.cpp:122 src/player_roster.cpp:141
-#: src/player_roster.cpp:197 src/player_roster.cpp:208
-msgid "Unable to create or update the player list."
-msgstr ""
-
-#: src/player_roster.cpp:63
-msgid "Player name"
-msgstr ""
-
-#: src/player_roster.cpp:66
-msgid "Add player"
-msgstr ""
-
-#: src/player_roster.cpp:70
-msgid "Clear list"
-msgstr ""
-
-#: src/player_roster.cpp:99
-msgid "Remove player"
-msgstr ""
-
-#: src/player_roster.cpp:158
-msgid "Could not read the player name."
-msgstr ""
-
-#: src/player_roster.cpp:163
-msgid "Enter a player name before adding."
-msgstr ""
-
-#: src/player_roster.cpp:178
-msgid "A roster can have at most 256 players."
+#: src/tournament_store.cpp:510
+msgid "This tournament match has already ended."
 msgstr ""
 
 #: src/store.cpp:36
@@ -474,139 +523,4 @@ msgstr ""
 
 #: src/store.cpp:484
 msgid "save match rack"
-msgstr ""
-
-#: src/tournament_store.cpp:96
-msgid "Tournament storage operation failed"
-msgstr ""
-
-#: src/tournament_store.cpp:218 src/tournament_ui.cpp:78
-msgid "Tournament names must be from 1 to 128 UTF-8 bytes."
-msgstr ""
-
-#: src/tournament_store.cpp:222 src/tournament_ui.cpp:94
-msgid "Add at least two tournament players."
-msgstr ""
-
-#: src/tournament_store.cpp:226 src/tournament_store.cpp:295
-#: src/tournament_ui.cpp:98
-msgid "A tournament can have at most 256 players."
-msgstr ""
-
-#: src/tournament_store.cpp:230
-msgid "Tournament matches require an odd rack count from 1 to 99."
-msgstr ""
-
-#: src/tournament_store.cpp:291 src/tournament_ui.cpp:128
-msgid "Add and save at least two players first."
-msgstr ""
-
-#: src/tournament_store.cpp:460 src/tournament_store.cpp:482
-msgid "This tournament match is not available."
-msgstr ""
-
-#: src/tournament_store.cpp:500
-msgid "This tournament match is not ready for scoring."
-msgstr ""
-
-#: src/tournament_store.cpp:508
-msgid "This tournament match has already ended."
-msgstr ""
-
-#: src/tournament_ui.cpp:73
-msgid "Could not read tournament settings."
-msgstr ""
-
-#: src/tournament_ui.cpp:102
-msgid "Tournament matches need an odd best-of rack count."
-msgstr ""
-
-#: src/tournament_ui.cpp:112
-msgid "Tournament settings saved. The old bracket was cleared."
-msgstr ""
-
-#: src/tournament_ui.cpp:118
-msgid "Save tournament settings before generating the bracket."
-msgstr ""
-
-#: src/tournament_ui.cpp:136
-msgid "Tournament bracket generated."
-msgstr ""
-
-#: src/tournament_ui.cpp:150
-msgid "Rack added to the tournament match."
-msgstr ""
-
-#: src/tournament_ui.cpp:187 src/tournament_ui_pages.cpp:158
-#: src/tournament_ui_pages.cpp:159
-msgid "Save tournament settings, then generate a bracket."
-msgstr ""
-
-#: src/tournament_ui.cpp:206
-#, c-format
-msgid "Champion: %s"
-msgstr ""
-
-#: src/tournament_ui_pages.cpp:28 src/tournament_ui_pages.cpp:40
-#: src/tournament_ui_pages.cpp:134
-msgid "Unable to assemble the tournament view."
-msgstr ""
-
-#: src/tournament_ui_pages.cpp:50
-msgid "Single-elimination tournament"
-msgstr ""
-
-#: src/tournament_ui_pages.cpp:54
-msgid ""
-"Set up an independent roster, choose match length, and play through a "
-"bracket."
-msgstr ""
-
-#: src/tournament_ui_pages.cpp:61 src/tournament_ui_pages.cpp:98
-msgid "Tournament settings"
-msgstr ""
-
-#: src/tournament_ui_pages.cpp:63 src/tournament_ui_pages.cpp:149
-msgid "Bracket"
-msgstr ""
-
-#: src/tournament_ui_pages.cpp:101 src/tournament_ui_pages.cpp:106
-msgid "Tournament name"
-msgstr ""
-
-#: src/tournament_ui_pages.cpp:115
-msgid "Choose an odd best-of rack count so every match has a winner."
-msgstr ""
-
-#: src/tournament_ui_pages.cpp:124 src/tournament_ui_pages.cpp:125
-msgid "Save tournament settings"
-msgstr ""
-
-#: src/tournament_ui_pages.cpp:127 src/tournament_ui_pages.cpp:128
-msgid "Generate or restart bracket"
-msgstr ""
-
-#: src/tournament_ui_pages.cpp:139
-msgid ""
-"Saving settings clears this tournament's bracket. The league roster and "
-"results remain separate."
-msgstr ""
-
-#: src/tournament_ui_pages.cpp:169 src/tournament_ui_pages.cpp:170
-msgid "Tournament round navigation"
-msgstr ""
-
-#: src/tournament_ui_views.cpp:22
-#, c-format
-msgid "Round %u"
-msgstr ""
-
-#: src/tournament_ui_views.cpp:91 src/tournament_ui_views.cpp:121
-#: src/tournament_ui_views.cpp:132 src/tournament_ui_views.cpp:166
-#: src/tournament_ui_views.cpp:171
-msgid "Unable to refresh the tournament bracket."
-msgstr ""
-
-#: src/tournament_ui_views.cpp:147 src/tournament_ui_views.cpp:150
-msgid "TBD"
 msgstr ""
