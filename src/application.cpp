@@ -3,8 +3,12 @@
 #include <plainroot/i18n/i18n.h>
 #include <plainroot/toolkit/toolkit.h>
 #include <plainroot/ui/theme.h>
+#include <plainroot/ui/style.h>
 
 #include <array>
+#include <fstream>
+#include <iterator>
+#include <string>
 #include <string_view>
 
 namespace plainroot::billiards {
@@ -17,6 +21,7 @@ constexpr uint32_t kMinimumWindowHeight = 320;
 constexpr uint32_t kMaximumWindowWidth = 1600;
 constexpr uint32_t kMaximumWindowHeight = 1200;
 constexpr float kContentMaximumWidth = 960.0F;
+constexpr size_t kMaximumStylesheetBytes = 256 * 1024;
 
 std::string_view translated(std::string_view message) {
   const std::string source(message);
@@ -150,6 +155,20 @@ bool BilliardsApplication::create_ui_context(std::string* error) {
                                                                &options_v5);
   plainroot_toolkit_font_set_destroy(fonts);
   if (context_ == nullptr) {
+    assign_error(error, "Unable to create the billiards manager interface.");
+    return false;
+  }
+  std::ifstream stylesheet_file(ui_directory_ / "application.css",
+                                std::ios::binary);
+  if (!stylesheet_file) {
+    assign_error(error, "Unable to create the billiards manager interface.");
+    return false;
+  }
+  std::string stylesheet(std::istreambuf_iterator<char>(stylesheet_file), {});
+  if (stylesheet_file.bad() || stylesheet.size() > kMaximumStylesheetBytes ||
+      plainroot_ui_context_set_stylesheet_v1(
+          context_, stylesheet.data(), stylesheet.size()) !=
+          PLAINROOT_UI_RESULT_OK) {
     assign_error(error, "Unable to create the billiards manager interface.");
     return false;
   }

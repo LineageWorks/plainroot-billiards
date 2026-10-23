@@ -9,11 +9,6 @@ return {
         spacing = 24,
         children = {
           {
-            type = "label",
-            text = { message = "League setup", context = "League setup title" },
-            typography = "headline_small",
-          },
-          {
             type = "paragraph",
             text = {
               message = "Add players and choose the best-of rack count. Saving the league resets its schedule and results.",

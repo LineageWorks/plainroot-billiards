@@ -49,6 +49,9 @@ ui_documents = files(
 install_data(ui_documents,
   install_dir: join_paths(get_option('datadir'), 'plainroot-billiards', 'views'),
 )
+install_data('ui/application.css',
+  install_dir: join_paths(get_option('datadir'), 'plainroot-billiards', 'views'),
+)
 
 executable(
   'plainroot-billiards',

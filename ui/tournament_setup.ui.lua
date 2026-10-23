@@ -9,11 +9,6 @@ return {
         spacing = 24,
         children = {
           {
-            type = "label",
-            text = { message = "Tournament settings", context = "Tournament setup title" },
-            typography = "headline_small",
-          },
-          {
             type = "form_field",
             label = { message = "Tournament name", context = "Tournament name label" },
             binding = "tournament_name",

@@ -31,34 +31,41 @@ return {
             collection = "league_standings",
             spacing = 16,
             template = {
-              type = "column",
-              spacing = 4,
+              type = "padding",
+              padding = 12,
+              classes = "standings-card",
               children = {
                 {
-                  type = "row",
-                  spacing = 12,
+                  type = "column",
+                  spacing = 4,
                   children = {
                     {
-                      type = "label",
-                      text = { item = "rank" },
-                      typography = "title_medium",
+                      type = "row",
+                      spacing = 12,
+                      children = {
+                        {
+                          type = "label",
+                          text = { item = "rank" },
+                          typography = "title_medium",
+                        },
+                        {
+                          type = "label",
+                          text = { item = "name" },
+                          typography = "title_medium",
+                          flex = 1,
+                        },
+                        {
+                          type = "label",
+                          text = { item = "points" },
+                          typography = "title_medium",
+                        },
+                      },
                     },
                     {
-                      type = "label",
-                      text = { item = "name" },
-                      typography = "title_medium",
-                      flex = 1,
-                    },
-                    {
-                      type = "label",
-                      text = { item = "points" },
-                      typography = "title_medium",
+                      type = "paragraph",
+                      text = { item = "summary" },
                     },
                   },
-                },
-                {
-                  type = "paragraph",
-                  text = { item = "summary" },
                 },
               },
             },
