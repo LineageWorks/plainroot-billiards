@@ -81,10 +81,19 @@ return {
                           classes = "match-scoreline",
                           children = {
                             {
-                              type = "label",
-                              text = { item = "player_a" },
-                              typography = "title_medium",
+                              type = "row",
                               flex = 2,
+                              children = {
+                                {
+                                  type = "button",
+                                  text = { item = "player_a" },
+                                  action = "league.add_rack",
+                                  arguments = { match_id = { key = true }, player_a = true },
+                                  style = "tonal",
+                                  classes = "match-player match-player-a",
+                                },
+                                { type = "label", text = "", flex = 1 },
+                              },
                             },
                             {
                               type = "label",
@@ -108,30 +117,19 @@ return {
                               flex = 1,
                             },
                             {
-                              type = "label",
-                              text = { item = "player_b" },
-                              typography = "title_medium",
+                              type = "row",
                               flex = 2,
-                            },
-                          },
-                        },
-                        {
-                          type = "column",
-                          spacing = 4,
-                          children = {
-                            {
-                              type = "button",
-                              text = { message = "Add a rack to player A", context = "League rack action" },
-                              action = "league.add_rack",
-                              arguments = { match_id = { key = true }, player_a = true },
-                              style = "tonal",
-                            },
-                            {
-                              type = "button",
-                              text = { message = "Add a rack to player B", context = "League rack action" },
-                              action = "league.add_rack",
-                              arguments = { match_id = { key = true }, player_a = false },
-                              style = "tonal",
+                              children = {
+                                { type = "label", text = "", flex = 1 },
+                                {
+                                  type = "button",
+                                  text = { item = "player_b" },
+                                  action = "league.add_rack",
+                                  arguments = { match_id = { key = true }, player_a = false },
+                                  style = "tonal",
+                                  classes = "match-player match-player-b",
+                                },
+                              },
                             },
                           },
                         },

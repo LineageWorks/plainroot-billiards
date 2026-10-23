@@ -80,30 +80,38 @@ return {
                           spacing = 8,
                           classes = "match-scoreline",
                           children = {
-                            { type = "label", text = { item = "player_a" }, typography = "title_medium", flex = 2 },
+                            {
+                              type = "row",
+                              flex = 2,
+                              children = {
+                                {
+                                  type = "button",
+                                  text = { item = "player_a" },
+                                  action = "tournament.add_rack",
+                                  arguments = { match_id = { key = true }, player_a = true },
+                                  style = "tonal",
+                                  classes = "match-player match-player-a",
+                                },
+                                { type = "label", text = "", flex = 1 },
+                              },
+                            },
                             { type = "label", text = { item = "score_a" }, typography = "title_large", classes = "match-score", flex = 1 },
                             { type = "label", text = { item = "separator" }, typography = "title_medium", classes = "match-separator", flex = 1 },
                             { type = "label", text = { item = "score_b" }, typography = "title_large", classes = "match-score", flex = 1 },
-                            { type = "label", text = { item = "player_b" }, typography = "title_medium", flex = 2 },
-                          },
-                        },
-                        {
-                          type = "column",
-                          spacing = 4,
-                          children = {
                             {
-                              type = "button",
-                              text = { message = "Add a rack to player A", context = "Tournament rack action" },
-                              action = "tournament.add_rack",
-                              arguments = { match_id = { key = true }, player_a = true },
-                              style = "tonal",
-                            },
-                            {
-                              type = "button",
-                              text = { message = "Add a rack to player B", context = "Tournament rack action" },
-                              action = "tournament.add_rack",
-                              arguments = { match_id = { key = true }, player_a = false },
-                              style = "tonal",
+                              type = "row",
+                              flex = 2,
+                              children = {
+                                { type = "label", text = "", flex = 1 },
+                                {
+                                  type = "button",
+                                  text = { item = "player_b" },
+                                  action = "tournament.add_rack",
+                                  arguments = { match_id = { key = true }, player_a = false },
+                                  style = "tonal",
+                                  classes = "match-player match-player-b",
+                                },
+                              },
                             },
                           },
                         },

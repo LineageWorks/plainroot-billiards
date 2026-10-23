@@ -38,8 +38,6 @@ namespace {
     N_("round", "Previous"),
     N_("round", "Next"),
     N_("match", "Matches"),
-    N_("match", "Add a rack to player A"),
-    N_("match", "Add a rack to player B"),
     N_("match", "Completed matches"),
     N_("bracket", "Waiting for previous round"),
     N_("bracket", "Champion"),
