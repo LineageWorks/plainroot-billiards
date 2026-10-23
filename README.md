@@ -7,8 +7,8 @@ and single-elimination tournaments.
 
 - Add and remove players in a roster, and choose a best-of rack count from 1
   to 99. Saving the league setup resets its schedule and results.
-- Generate a single round-robin schedule. Odd-sized leagues include one bye
-  per round.
+- Generate a randomized round-robin schedule. Each matchup appears once, and
+  odd-sized leagues include one randomly assigned bye per round.
 - Navigate between Home, League, and Tournament with the toolkit's adaptive
   navigation. League and tournament workflows keep their own tabs.
 - Follow Material Design 3 foundations with semantic theme colors, adaptive
@@ -28,8 +28,9 @@ and single-elimination tournaments.
 - Choose League or Tournament from the home page. Each mode keeps its own
   players and saved data.
 - Configure a tournament name, roster, and odd best-of rack count. Generate a
-  persisted single-elimination bracket; byes advance automatically, rack wins
-  advance match winners, and the final winner is shown as champion.
+  newly randomized, persisted single-elimination bracket; first-round byes are
+  randomized and advance automatically, rack wins advance match winners, and
+  the final winner is shown as champion.
 
 Every pair of players meets once. A league with `N` players therefore has
 `N × (N−1) / 2` matches. League and tournament data are stored locally in

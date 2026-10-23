@@ -9,6 +9,7 @@
 #include <utility>
 
 #include "league.hpp"
+#include "pairing_random.hpp"
 
 namespace plainroot::billiards {
 namespace {
@@ -295,6 +296,7 @@ bool TournamentStore::generate_bracket(std::string* error) {
     set_message(error, "A tournament can have at most 256 players.");
     return false;
   }
+  detail::shuffle_pairings(players);
 
   std::size_t bracket_size = 1;
   std::uint32_t rounds = 0;

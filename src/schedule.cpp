@@ -1,7 +1,10 @@
 #include "league.hpp"
 
 #include <limits>
+#include <numeric>
 #include <stdexcept>
+
+#include "pairing_random.hpp"
 
 namespace plainroot::billiards {
 
@@ -13,8 +16,8 @@ std::vector<Round> make_round_robin(std::size_t player_count) {
   const std::size_t slot_count = player_count + (player_count % 2);
   const std::size_t rounds = slot_count - 1;
   std::vector<std::size_t> slots(slot_count);
-  for (std::size_t i = 0; i < player_count; ++i) slots[i] = i;
-  if (slot_count != player_count) slots.back() = player_count;
+  std::iota(slots.begin(), slots.end(), 0);
+  detail::shuffle_pairings(slots);
 
   std::vector<Round> result;
   result.reserve(rounds);
