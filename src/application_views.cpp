@@ -19,7 +19,9 @@ std::string_view translated(std::string_view message) {
   const std::string source(message);
   const char* result =
       plainroot_i18n_gettext_v1("plainroot-billiards", source.c_str());
-  return result == nullptr ? message : std::string_view(result);
+  return result == nullptr || result == source.c_str()
+             ? message
+             : std::string_view(result);
 }
 
 }  // namespace
@@ -64,6 +66,14 @@ bool BilliardsApplication::create_views(std::string* error) {
       !create_page(View::tournament_bracket, 6, "Bracket",
                    "tournament_bracket.ui.lua", error))
     return false;
+
+  if (plainroot_ui_context_set_root_v1(
+          context_, plainroot_toolkit_navigation_host_get_widget_v1(
+                        navigation_host_)) != PLAINROOT_UI_RESULT_OK) {
+    if (error != nullptr)
+      *error = translated("Unable to assemble the billiards interface.");
+    return false;
+  }
 
   if (plainroot_toolkit_navigation_host_set_active_v1(navigation_host_, 1) !=
       PLAINROOT_TOOLKIT_RESULT_OK) {

@@ -20,7 +20,9 @@ std::string_view translated(std::string_view message) {
   const std::string source(message);
   const char* result =
       plainroot_i18n_gettext_v1("plainroot-billiards", source.c_str());
-  return result == nullptr ? message : std::string_view(result);
+  return result == nullptr || result == source.c_str()
+             ? message
+             : std::string_view(result);
 }
 
 std::string format_number(const char* language_tag, double value) {

@@ -78,7 +78,7 @@ return {
                     type = "button",
                     text = { message = "Add player", context = "Player add action" },
                     action = "league.player_add",
-                    style = "filled_tonal",
+                    style = "tonal",
                   },
                   {
                     type = "button",

@@ -26,8 +26,8 @@ constexpr std::array<const char*, 13> kStateNames{{"league.racks",
 std::string_view translated(const char* message) {
   const char* result =
       plainroot_i18n_gettext_v1("plainroot-billiards", message);
-  return result == nullptr ? std::string_view(message)
-                           : std::string_view(result);
+  return result == nullptr || result == message ? std::string_view(message)
+                                                : std::string_view(result);
 }
 
 }  // namespace

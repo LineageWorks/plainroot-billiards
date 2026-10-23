@@ -91,7 +91,7 @@ return {
                     type = "button",
                     text = { message = "Add player", context = "Player add action" },
                     action = "tournament.player_add",
-                    style = "filled_tonal",
+                    style = "tonal",
                   },
                   {
                     type = "button",
