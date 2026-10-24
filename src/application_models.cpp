@@ -1,5 +1,4 @@
 #include "application.hpp"
-#include "application_helpers.hpp"
 #include "lua_models.hpp"
 
 #include <plainroot/i18n/i18n.h>
@@ -195,7 +194,6 @@ void BilliardsApplication::update_all_views() {
     (void)accept_view_form(View::tournament_setup);
   }
   update_player_collections();
-  update_open_match_players();
   update_league_matches();
   update_standings();
   update_tournament_matches();
@@ -204,29 +202,6 @@ void BilliardsApplication::update_all_views() {
 void BilliardsApplication::update_player_collections() {
   update_league_players();
   update_tournament_players();
-}
-
-void BilliardsApplication::update_open_match_players() {
-  auto* view = views_[static_cast<std::size_t>(View::open_match)];
-  if (view == nullptr) return;
-
-  const auto update_player = [this, view](std::string_view binding,
-                                          std::string_view collection_name,
-                                          std::string_view fallback) {
-    std::string name;
-    if (!get_view_text(View::open_match, binding, &name)) return false;
-    name = detail::trim_ascii(std::move(name));
-    if (name.empty()) name = translated(fallback);
-    TextCollection player(std::string(collection_name), {"name"});
-    player.add(1, {std::move(name)});
-    return update_collection(view, player);
-  };
-
-  if (!update_player("open_player_a", "open_player_a", "Player A") ||
-      !update_player("open_player_b", "open_player_b", "Player B")) {
-    set_status(StateKey::open_match_status,
-               translated("Unable to update the open match players."));
-  }
 }
 
 void BilliardsApplication::update_league_players() {

@@ -145,13 +145,8 @@ bool BilliardsApplication::create_page(View view, uint32_t destination_id,
           std::initializer_list<std::string_view>{"player_a", "separator",
                                                    "player_b"});
       break;
-    case View::open_match:
-      initial_collections.emplace_back(
-          "open_player_a", std::initializer_list<std::string_view>{"name"});
-      initial_collections.emplace_back(
-          "open_player_b", std::initializer_list<std::string_view>{"name"});
-      break;
     case View::home:
+    case View::open_match:
     case View::count:
       break;
   }

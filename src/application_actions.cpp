@@ -271,12 +271,19 @@ void BilliardsApplication::number_changed(void* user_data,
 }
 
 void BilliardsApplication::on_string_changed(std::string_view binding_id,
-                                             std::string_view) {
+                                             std::string_view value) {
   if (binding_id == "tournament_name") {
     tournament_setup_dirty_ = true;
   } else if (binding_id == "open_player_a" ||
              binding_id == "open_player_b") {
-    update_open_match_players();
+    const bool player_a = binding_id == "open_player_a";
+    std::string name = detail::trim_ascii(std::string(value));
+    if (name.empty()) name = translated(player_a ? "Player A" : "Player B");
+    const auto button_binding = player_a ? "open_player_a_button"
+                                         : "open_player_b_button";
+    if (!set_view_text(View::open_match, button_binding, name))
+      set_status(StateKey::open_match_status,
+                 translated("Unable to update the open match players."));
   }
 }
 

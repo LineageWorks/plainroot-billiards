@@ -104,7 +104,6 @@ class BilliardsApplication final {
 
   void update_all_views();
   void update_player_collections();
-  void update_open_match_players();
   void update_league_players();
   void update_tournament_players();
   void update_league_matches();
