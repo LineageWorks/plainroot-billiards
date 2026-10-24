@@ -39,6 +39,7 @@ build_config_header = configure_file(
 )
 
 ui_documents = files(
+  'ui/application.lua',
   'ui/home.ui.lua',
   'ui/league_setup.ui.lua',
   'ui/league_matches.ui.lua',
@@ -52,6 +53,20 @@ install_data(ui_documents,
 )
 install_data('ui/application.css',
   install_dir: join_paths(get_option('datadir'), 'plainroot-billiards', 'views'),
+)
+
+billiards_manifest_test = executable(
+  'plainroot-billiards-manifest-test',
+  'tests/application_manifest_test.cpp',
+  cpp_args: ['-DPLAINROOT_BILLIARDS_TEST_MANIFEST_PATH="' +
+             (meson.current_source_dir() / 'ui/application.lua') + '"'],
+  dependencies: [toolkit_lua_dep],
+  install: false,
+)
+test(
+  'Billiards application manifest',
+  billiards_manifest_test,
+  env: {'LD_LIBRARY_PATH': meson.current_build_dir() / '../plainroot-toolkit'},
 )
 
 executable(

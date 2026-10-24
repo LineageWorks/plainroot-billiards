@@ -78,6 +78,7 @@ std::string format_champion(const char* language_tag, std::string_view name) {
 bool update_collection(plainroot_toolkit_lua_view* view,
                        TextCollection& collection) {
   if (view == nullptr) return true;
+  if (!collection.valid()) return false;
   auto native = collection.prepare();
   std::array<char, 512> error{};
   return plainroot_toolkit_lua_view_set_collection_v1(
@@ -219,7 +220,7 @@ void BilliardsApplication::update_league_players() {
                            !league_players_.empty(),
                            StateKey::league_can_save,
                            league_players_.size() >= 2);
-  TextCollection league("league_players", {"name", "remove_action"});
+  TextCollection league(manifest_, "league_players");
   for (std::size_t index = 0; index < league_players_.size(); ++index)
     league.add(static_cast<uint64_t>(index + 1),
                {league_players_[index], remove_action(league_players_[index])});
@@ -234,7 +235,7 @@ void BilliardsApplication::update_tournament_players() {
                            !tournament_players_.empty(),
                            StateKey::tournament_can_save,
                            tournament_players_.size() >= 2);
-  TextCollection tournament("tournament_players", {"name", "remove_action"});
+  TextCollection tournament(manifest_, "tournament_players");
   for (std::size_t index = 0; index < tournament_players_.size(); ++index)
     tournament.add(static_cast<uint64_t>(index + 1),
                    {tournament_players_[index],
@@ -255,10 +256,9 @@ void BilliardsApplication::update_league_matches() {
                            static_cast<double>(round));
 
   const auto make = [this, round](bool completed) {
-    TextCollection collection(completed ? "league_completed_matches"
-                                        : "league_active_matches",
-                              {"player_a", "score_a", "separator", "score_b",
-                               "player_b", "action_a", "action_b"});
+    TextCollection collection(
+        manifest_, completed ? "league_completed_matches"
+                             : "league_active_matches");
     for (const auto& match : league_matches_) {
       if (match.round != round || match.result_finalized != completed) continue;
       collection.add(static_cast<uint64_t>(match.id),
@@ -284,9 +284,7 @@ void BilliardsApplication::update_standings() {
   league_standings_ = calculate_standings(
       league_player_records_, league_matches_,
       league_settings_.racks_per_match);
-  TextCollection collection("league_standings",
-                            {"rank", "name", "played", "wins", "draws",
-                             "losses", "rack_difference", "points"});
+  TextCollection collection(manifest_, "league_standings");
   for (std::size_t index = 0; index < league_standings_.size(); ++index) {
     const auto& standing = league_standings_[index];
     const auto difference = standing.racks_for - standing.racks_against;
@@ -323,14 +321,9 @@ void BilliardsApplication::update_tournament_matches() {
   if (selected_round != static_cast<double>(round))
     (void)set_state_number(StateKey::tournament_round,
                            static_cast<double>(round));
-  TextCollection active("tournament_active_matches",
-                        {"player_a", "score_a", "separator", "score_b",
-                         "player_b", "action_a", "action_b"});
-  TextCollection completed("tournament_completed_matches",
-                           {"player_a", "score_a", "separator", "score_b",
-                            "player_b", "result"});
-  TextCollection waiting("tournament_waiting_matches",
-                         {"player_a", "separator", "player_b"});
+  TextCollection active(manifest_, "tournament_active_matches");
+  TextCollection completed(manifest_, "tournament_completed_matches");
+  TextCollection waiting(manifest_, "tournament_waiting_matches");
 
   for (const auto& match : tournament_matches_) {
     if (match.round != round ||

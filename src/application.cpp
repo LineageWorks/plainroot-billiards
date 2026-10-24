@@ -68,6 +68,10 @@ BilliardsApplication::~BilliardsApplication() {
                                                 error.size());
     view = nullptr;
   }
+  if (manifest_ != nullptr) {
+    plainroot_toolkit_lua_application_manifest_release_v1(manifest_);
+    manifest_ = nullptr;
+  }
   about_dialog_ = nullptr;
   if (navigation_host_ != nullptr) {
     plainroot_toolkit_navigation_host_destroy(navigation_host_);
@@ -203,9 +207,8 @@ bool BilliardsApplication::create_application(std::string* error) {
 bool BilliardsApplication::create_window(std::string* error) {
   plainroot_toolkit_window_options_v1 options{};
   options.struct_size = sizeof(options);
-  const auto title = translated("Billiards Manager");
-  options.title = title.data();
-  options.app_id = "org.plainroot.Billiards";
+  options.title = window_title_.c_str();
+  options.app_id = application_id_.c_str();
   options.initial_width = kInitialWindowWidth;
   options.initial_height = kInitialWindowHeight;
   options.minimum_width = kMinimumWindowWidth;

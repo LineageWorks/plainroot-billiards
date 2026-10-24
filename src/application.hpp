@@ -10,6 +10,7 @@
 #include <filesystem>
 #include <string>
 #include <string_view>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -80,11 +81,12 @@ class BilliardsApplication final {
   bool load_saved_data(std::string* error);
   bool create_views(std::string* error);
   bool create_window(std::string* error);
-  bool create_view(View view, const char* file_name,
+  bool load_application_manifest(std::string* error);
+  bool create_view(View view, const char* resource_id,
                    plainroot_ui_widget* parent,
                    const plainroot_toolkit_lua_model_collection_v1* models,
                    uint32_t model_count, std::string* error);
-  bool create_page(View view, const char* file_name, std::string* error);
+  bool create_page(View view, const char* resource_id, std::string* error);
 
   static const char* translate_lua_message(
       void* user_data, const char* message, uint32_t message_length,
@@ -163,6 +165,12 @@ class BilliardsApplication final {
   std::filesystem::path ui_directory_;
   std::string font_path_;
   std::string language_tag_;
+  plainroot_toolkit_lua_application_manifest* manifest_ = nullptr;
+  std::unordered_map<std::string, std::filesystem::path> view_paths_;
+  std::vector<plainroot_toolkit_lua_route_definition_v1> route_definitions_;
+  std::string application_id_;
+  std::string window_title_;
+  std::string initial_route_;
 
   plainroot_toolkit_application* application_ = nullptr;
   plainroot_ui_context* context_ = nullptr;

@@ -1,0 +1,165 @@
+return {
+  manifest_version = 1,
+  identity = {
+    id = "org.plainroot.billiards",
+    name = {
+      message = "Billiards Manager",
+      context = "Application title",
+    },
+    version = "0.1.0",
+  },
+  resources = {
+    views = {
+      home = "home.ui.lua",
+      league_setup = "league_setup.ui.lua",
+      league_matches = "league_matches.ui.lua",
+      league_standings = "league_standings.ui.lua",
+      tournament_setup = "tournament_setup.ui.lua",
+      tournament_bracket = "tournament_bracket.ui.lua",
+      open_match = "open_match.ui.lua",
+    },
+  },
+  windows = {
+    {
+      id = "main",
+      title = {
+        message = "Billiards Manager",
+        context = "Application title",
+      },
+      initial_route = "home",
+    },
+  },
+  routes = {
+    { id = "home", window = "main", view = "home" },
+    { id = "league", window = "main", view = "league_setup" },
+    { id = "tournament", window = "main", view = "tournament_setup" },
+    { id = "open_match", window = "main", view = "open_match" },
+  },
+  models = {
+    {
+      id = "league_players",
+      key_type = "u64",
+      maximum_items = 256,
+      fields = {
+        { id = "name", type = "text" },
+        { id = "remove_action", type = "text" },
+      },
+    },
+    {
+      id = "league_active_matches",
+      key_type = "u64",
+      maximum_items = 256,
+      fields = {
+        { id = "player_a", type = "text" },
+        { id = "score_a", type = "text" },
+        { id = "separator", type = "text" },
+        { id = "score_b", type = "text" },
+        { id = "player_b", type = "text" },
+        { id = "action_a", type = "text" },
+        { id = "action_b", type = "text" },
+      },
+    },
+    {
+      id = "league_completed_matches",
+      key_type = "u64",
+      maximum_items = 256,
+      fields = {
+        { id = "player_a", type = "text" },
+        { id = "score_a", type = "text" },
+        { id = "separator", type = "text" },
+        { id = "score_b", type = "text" },
+        { id = "player_b", type = "text" },
+        { id = "action_a", type = "text" },
+        { id = "action_b", type = "text" },
+      },
+    },
+    {
+      id = "league_standings",
+      key_type = "u64",
+      maximum_items = 256,
+      fields = {
+        { id = "rank", type = "text" },
+        { id = "name", type = "text" },
+        { id = "played", type = "text" },
+        { id = "wins", type = "text" },
+        { id = "draws", type = "text" },
+        { id = "losses", type = "text" },
+        { id = "rack_difference", type = "text" },
+        { id = "points", type = "text" },
+      },
+    },
+    {
+      id = "tournament_players",
+      key_type = "u64",
+      maximum_items = 256,
+      fields = {
+        { id = "name", type = "text" },
+        { id = "remove_action", type = "text" },
+      },
+    },
+    {
+      id = "tournament_active_matches",
+      key_type = "u64",
+      maximum_items = 256,
+      fields = {
+        { id = "player_a", type = "text" },
+        { id = "score_a", type = "text" },
+        { id = "separator", type = "text" },
+        { id = "score_b", type = "text" },
+        { id = "player_b", type = "text" },
+        { id = "action_a", type = "text" },
+        { id = "action_b", type = "text" },
+      },
+    },
+    {
+      id = "tournament_completed_matches",
+      key_type = "u64",
+      maximum_items = 256,
+      fields = {
+        { id = "player_a", type = "text" },
+        { id = "score_a", type = "text" },
+        { id = "separator", type = "text" },
+        { id = "score_b", type = "text" },
+        { id = "player_b", type = "text" },
+        { id = "result", type = "text" },
+      },
+    },
+    {
+      id = "tournament_waiting_matches",
+      key_type = "u64",
+      maximum_items = 256,
+      fields = {
+        { id = "player_a", type = "text" },
+        { id = "separator", type = "text" },
+        { id = "player_b", type = "text" },
+      },
+    },
+  },
+  forms = {
+    {
+      id = "league_player_form",
+      view = "league_setup",
+      fields = { "league_player_name" },
+    },
+    {
+      id = "tournament_setup_form",
+      view = "tournament_setup",
+      fields = { "tournament_name" },
+    },
+    {
+      id = "tournament_player_form",
+      view = "tournament_setup",
+      fields = { "tournament_player_name" },
+    },
+  },
+  required_capabilities = {
+    "commands.dispatch",
+    "dialogs.present",
+    "forms.validate",
+    "models.read",
+    "state.read",
+    "state.write",
+    "storage.local.read",
+    "storage.local.write",
+  },
+}
