@@ -1,10 +1,15 @@
 #include <plainroot/toolkit_lua/toolkit_lua.h>
 
+#include "application_resource_paths.hpp"
+
 #include <array>
+#include <chrono>
 #include <filesystem>
+#include <fstream>
 #include <iostream>
 #include <string>
 #include <string_view>
+#include <system_error>
 #include <unordered_set>
 
 #ifndef PLAINROOT_BILLIARDS_TEST_MANIFEST_PATH
@@ -16,6 +21,55 @@ namespace {
 bool fail(std::string_view message) {
   std::cerr << "FAIL: " << message << '\n';
   return false;
+}
+
+bool test_bundle_resource_resolution() {
+  const auto suffix = std::chrono::steady_clock::now()
+                          .time_since_epoch()
+                          .count();
+  const auto root = std::filesystem::temp_directory_path() /
+      ("plainroot-billiards-bundle-" + std::to_string(suffix));
+  const auto outside = root.parent_path() /
+      (root.filename().string() + "-outside.lua");
+  std::error_code filesystem_error;
+  if (!std::filesystem::create_directory(root, filesystem_error) ||
+      filesystem_error) {
+    return fail("creates a temporary application bundle");
+  }
+  std::ofstream(root / "home.lua") << "return {}\n";
+  std::ofstream(outside) << "return {}\n";
+  std::filesystem::create_symlink(outside, root / "linked.lua",
+                                  filesystem_error);
+  if (filesystem_error) {
+    std::error_code ignored;
+    std::filesystem::remove_all(root, ignored);
+    std::filesystem::remove(outside, ignored);
+    return fail("creates a symlink fixture for bundle escape detection");
+  }
+
+  std::filesystem::path resolved;
+  bool passed = true;
+  if (!plainroot::billiards::internal::resolve_file_within_root(
+          root, "home.lua", &resolved) ||
+      resolved != std::filesystem::canonical(root / "home.lua"))
+    passed = fail("resolves a regular view within the application bundle") &&
+             passed;
+  if (plainroot::billiards::internal::resolve_file_within_root(
+          root, "../" + outside.filename().string(), &resolved))
+    passed = fail("rejects traversal to an existing file outside the bundle") &&
+             passed;
+  if (plainroot::billiards::internal::resolve_file_within_root(
+          root, outside.string(), &resolved))
+    passed = fail("rejects absolute view resource paths") && passed;
+  if (plainroot::billiards::internal::resolve_file_within_root(
+          root, "linked.lua", &resolved))
+    passed = fail("rejects symlink targets outside the application bundle") &&
+             passed;
+
+  std::error_code ignored;
+  std::filesystem::remove_all(root, ignored);
+  std::filesystem::remove(outside, ignored);
+  return passed;
 }
 
 }  // namespace
@@ -99,6 +153,8 @@ int main() {
           std::size(capability_ids))
     passed = fail("declares the expected windows, routes, models, forms, and capabilities") &&
              passed;
+
+  passed = test_bundle_resource_resolution() && passed;
 
   plainroot_toolkit_lua_application_manifest_release_v1(manifest);
   if (passed) std::cout << "PASS: Billiards application manifest\n";

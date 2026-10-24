@@ -1,4 +1,5 @@
 #include "application.hpp"
+#include "application_resource_paths.hpp"
 #include "lua_models.hpp"
 
 #include <plainroot/i18n/i18n.h>
@@ -16,29 +17,6 @@ const plainroot_toolkit_lua_action_definition_v1*
 billiards_action_definitions(uint32_t* count);
 
 namespace {
-
-bool resolve_file_within_root(const std::filesystem::path& root,
-                              std::string_view relative_utf8,
-                              std::filesystem::path* resolved) {
-  if (resolved == nullptr || relative_utf8.empty() ||
-      relative_utf8.size() > 4096)
-    return false;
-  const std::filesystem::path relative{std::string(relative_utf8)};
-  if (relative.is_absolute()) return false;
-  std::error_code filesystem_error;
-  const auto canonical_root = std::filesystem::canonical(root, filesystem_error);
-  if (filesystem_error) return false;
-  const auto candidate =
-      std::filesystem::canonical(canonical_root / relative, filesystem_error);
-  if (filesystem_error || !std::filesystem::is_regular_file(candidate))
-    return false;
-  const auto within_root = candidate.lexically_relative(canonical_root);
-  if (within_root.empty() || within_root.is_absolute() ||
-      *within_root.begin() == "..")
-    return false;
-  *resolved = candidate;
-  return true;
-}
 
 std::string_view translated(std::string_view message) {
   if (message.empty()) return {};
@@ -90,7 +68,8 @@ bool BilliardsApplication::load_application_manifest(std::string* error) {
     return false;
   }
   std::filesystem::path manifest_path;
-  if (!resolve_file_within_root(root, "application.lua", &manifest_path)) {
+  if (!internal::resolve_file_within_root(root, "application.lua",
+                                          &manifest_path)) {
     if (error != nullptr)
       *error = translated("Unable to assemble the billiards interface.");
     return false;
@@ -156,7 +135,7 @@ bool BilliardsApplication::load_application_manifest(std::string* error) {
     }
     const std::string resource_id(resource.id_utf8, resource.id_length);
     std::filesystem::path resolved;
-    if (!resolve_file_within_root(
+    if (!internal::resolve_file_within_root(
             root,
             std::string_view(resource.path_utf8, resource.path_length),
             &resolved) ||

@@ -61,6 +61,7 @@ billiards_manifest_test = executable(
   cpp_args: ['-DPLAINROOT_BILLIARDS_TEST_MANIFEST_PATH="' +
              (meson.current_source_dir() / 'ui/application.lua') + '"'],
   dependencies: [toolkit_lua_dep],
+  include_directories: include_directories('src'),
   install: false,
 )
 test(
