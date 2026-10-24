@@ -45,7 +45,7 @@ return {
                       {
                         type = "button",
                         text = { message = "Open league", context = "Home action" },
-                        action = "home.open_league",
+                        destination = "league",
                         style = "tonal",
                       },
                     },
@@ -76,7 +76,7 @@ return {
                       {
                         type = "button",
                         text = { message = "Open tournament", context = "Home action" },
-                        action = "home.open_tournament",
+                        destination = "tournament",
                         style = "tonal",
                       },
                     },
@@ -107,7 +107,7 @@ return {
                       {
                         type = "button",
                         text = { message = "Start open match", context = "Open match action" },
-                        action = "home.open_match",
+                        destination = "open_match",
                         style = "tonal",
                       },
                     },

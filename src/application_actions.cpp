@@ -36,12 +36,6 @@ constexpr ArgumentDefinition kMatchRackArguments[]{
 };
 
 constexpr ActionDefinition kActions[]{
-    {sizeof(ActionDefinition), "home.open_league",
-     sizeof("home.open_league") - 1, nullptr, 0},
-    {sizeof(ActionDefinition), "home.open_tournament",
-     sizeof("home.open_tournament") - 1, nullptr, 0},
-    {sizeof(ActionDefinition), "home.open_match",
-     sizeof("home.open_match") - 1, nullptr, 0},
     {sizeof(ActionDefinition), "open_match.add_rack_a",
      sizeof("open_match.add_rack_a") - 1, nullptr, 0},
     {sizeof(ActionDefinition), "open_match.add_rack_b",
@@ -187,13 +181,7 @@ void BilliardsApplication::destroy_pending_action(void* user_data) {
 
 void BilliardsApplication::execute_action(std::string_view action,
                                           uint64_t id, bool flag) {
-  if (action == "home.open_league") {
-    activate_view(2);
-  } else if (action == "home.open_tournament") {
-    activate_view(3);
-  } else if (action == "home.open_match") {
-    activate_view(4);
-  } else if (action == "open_match.add_rack_a") {
+  if (action == "open_match.add_rack_a") {
     add_open_match_rack(true);
   } else if (action == "open_match.add_rack_b") {
     add_open_match_rack(false);

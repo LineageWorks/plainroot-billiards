@@ -13,7 +13,7 @@ project(
 )
 
 toolkit_dep = dependency('plainroot-toolkit', version: '>= 0.17.0')
-toolkit_lua_dep = dependency('plainroot-toolkit-lua', version: '>= 0.4.0')
+toolkit_lua_dep = dependency('plainroot-toolkit-lua', version: '>= 0.5.0')
 ui_dep = dependency('plainroot-ui', version: '>= 0.24.0')
 state_dep = dependency('plainroot-state', version: '>= 0.1.0')
 validation_dep = dependency('plainroot-validation', version: '>= 0.1.0')

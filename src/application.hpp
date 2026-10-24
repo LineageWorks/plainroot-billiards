@@ -87,6 +87,8 @@ class BilliardsApplication final {
       uint32_t* translated_length);
   static void action_event(
       void* user_data, const plainroot_toolkit_lua_action_event_v1* event);
+  static void route_event(void* user_data, const char* route_id,
+                          uint32_t route_id_length);
   static void run_pending_action(void* user_data);
   static void destroy_pending_action(void* user_data);
   static void run_pending_refresh(void* user_data);

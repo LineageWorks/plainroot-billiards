@@ -15,6 +15,18 @@ billiards_action_definitions(uint32_t* count);
 
 namespace {
 
+using RouteDefinition = plainroot_toolkit_lua_route_definition_v1;
+
+constexpr uint32_t kHomeDestination = 1;
+constexpr uint32_t kLeagueDestination = 2;
+constexpr uint32_t kTournamentDestination = 3;
+constexpr uint32_t kOpenMatchDestination = 4;
+constexpr RouteDefinition kRoutes[]{
+    {sizeof(RouteDefinition), "league", sizeof("league") - 1},
+    {sizeof(RouteDefinition), "tournament", sizeof("tournament") - 1},
+    {sizeof(RouteDefinition), "open_match", sizeof("open_match") - 1},
+};
+
 std::string_view translated(std::string_view message) {
   if (message.empty()) return {};
   const std::string source(message);
@@ -26,6 +38,19 @@ std::string_view translated(std::string_view message) {
 }
 
 }  // namespace
+
+void BilliardsApplication::route_event(void* user_data, const char* route_id,
+                                       uint32_t route_id_length) {
+  auto* self = static_cast<BilliardsApplication*>(user_data);
+  if (self == nullptr || route_id == nullptr) return;
+  const std::string_view route(route_id, route_id_length);
+  if (route == "league")
+    self->activate_view(kLeagueDestination);
+  else if (route == "tournament")
+    self->activate_view(kTournamentDestination);
+  else if (route == "open_match")
+    self->activate_view(kOpenMatchDestination);
+}
 
 bool BilliardsApplication::create_views(std::string* error) {
   plainroot_toolkit_navigation_host_options_v1 host_options{};
@@ -103,12 +128,12 @@ bool BilliardsApplication::create_views(std::string* error) {
                static_cast<uint32_t>(label.size()), page) ==
            PLAINROOT_TOOLKIT_RESULT_OK;
   };
-  if (!add_destination(1, "Home",
+  if (!add_destination(kHomeDestination, "Home",
                        page_widgets_[static_cast<std::size_t>(View::home)]) ||
-      !add_destination(2, "League", league_tabs) ||
-      !add_destination(3, "Tournament", tournament_tabs) ||
+      !add_destination(kLeagueDestination, "League", league_tabs) ||
+      !add_destination(kTournamentDestination, "Tournament", tournament_tabs) ||
       !add_destination(
-          4, "Open match",
+          kOpenMatchDestination, "Open match",
           page_widgets_[static_cast<std::size_t>(View::open_match)])) {
     if (error != nullptr)
       *error = translated("Unable to add a billiards navigation destination.");
@@ -123,7 +148,8 @@ bool BilliardsApplication::create_views(std::string* error) {
     return false;
   }
 
-  if (plainroot_toolkit_navigation_host_set_active_v1(navigation_host_, 1) !=
+  if (plainroot_toolkit_navigation_host_set_active_v1(
+          navigation_host_, kHomeDestination) !=
       PLAINROOT_TOOLKIT_RESULT_OK) {
     if (error != nullptr)
       *error = translated("Unable to select the home view.");
@@ -225,6 +251,10 @@ bool BilliardsApplication::create_view(
   options.action_event = action_event;
   options.action_definitions = actions;
   options.action_definition_count = action_count;
+  options.route = BilliardsApplication::route_event;
+  options.route_definitions = kRoutes;
+  options.route_definition_count =
+      static_cast<uint32_t>(std::size(kRoutes));
   options.model_collections = models;
   options.model_collection_count = model_count;
   const auto index = static_cast<std::size_t>(view);
