@@ -106,6 +106,14 @@ msgstr "Открыть навигацию"
 msgid "Close navigation"
 msgstr "Закрыть навигацию"
 
+#: src/translation_strings.cpp:133
+msgid "About"
+msgstr "О приложении"
+
+#: src/translation_strings.cpp:134
+msgid "Close"
+msgstr "Закрыть"
+
 #: src/translation_strings.cpp:26
 msgid "Home"
 msgstr "Главная"

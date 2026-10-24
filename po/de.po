@@ -104,6 +104,14 @@ msgstr "Navigation öffnen"
 msgid "Close navigation"
 msgstr "Navigation schließen"
 
+#: src/translation_strings.cpp:133
+msgid "About"
+msgstr "Info"
+
+#: src/translation_strings.cpp:134
+msgid "Close"
+msgstr "Schließen"
+
 #: src/translation_strings.cpp:26
 msgid "Home"
 msgstr "Start"

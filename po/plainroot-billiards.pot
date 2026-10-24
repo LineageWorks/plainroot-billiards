@@ -107,6 +107,14 @@ msgstr ""
 msgid "Close navigation"
 msgstr ""
 
+#: src/translation_strings.cpp:133
+msgid "About"
+msgstr ""
+
+#: src/translation_strings.cpp:134
+msgid "Close"
+msgstr ""
+
 #: src/translation_strings.cpp:26
 msgid "Home"
 msgstr ""

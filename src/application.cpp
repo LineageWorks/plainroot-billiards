@@ -50,6 +50,13 @@ BilliardsApplication::BilliardsApplication(
       language_tag_(std::move(language_tag)) {}
 
 BilliardsApplication::~BilliardsApplication() {
+  if (context_ != nullptr) {
+    uint8_t modal_open = 0;
+    if (plainroot_ui_context_has_modal_v1(context_, &modal_open) ==
+            PLAINROOT_UI_RESULT_OK &&
+        modal_open != 0)
+      (void)plainroot_ui_context_dismiss_modal_immediately_v1(context_);
+  }
   if (window_ != nullptr) {
     (void)plainroot_toolkit_window_destroy(window_);
     window_ = nullptr;
@@ -61,6 +68,7 @@ BilliardsApplication::~BilliardsApplication() {
                                                 error.size());
     view = nullptr;
   }
+  about_dialog_ = nullptr;
   if (navigation_host_ != nullptr) {
     plainroot_toolkit_navigation_host_destroy(navigation_host_);
     navigation_host_ = nullptr;

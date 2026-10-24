@@ -6,6 +6,7 @@
 
 #include <array>
 #include <limits>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -59,6 +60,27 @@ bool BilliardsApplication::create_views(std::string* error) {
                    error) ||
       !create_page(View::open_match, "open_match.ui.lua", error))
     return false;
+
+  const auto home_index = static_cast<std::size_t>(View::home);
+  for (uint32_t index = 0;
+       index < plainroot_toolkit_lua_view_dialog_fragment_count_v1(
+                   views_[home_index]);
+       ++index) {
+    plainroot_toolkit_lua_dialog_fragment_v1 fragment{};
+    fragment.struct_size = sizeof(fragment);
+    if (plainroot_toolkit_lua_view_get_dialog_fragment_v1(
+            views_[home_index], index, &fragment) !=
+        PLAINROOT_TOOLKIT_LUA_RESULT_OK)
+      continue;
+    if (fragment.id_utf8 != nullptr && fragment.widget != nullptr &&
+        std::string_view(fragment.id_utf8, fragment.id_length) == "about")
+      about_dialog_ = fragment.widget;
+  }
+  if (about_dialog_ == nullptr) {
+    if (error != nullptr)
+      *error = translated("Unable to assemble the billiards interface.");
+    return false;
+  }
 
   plainroot_toolkit_lua_navigation_manifest_v1 manifest{};
   manifest.struct_size = sizeof(manifest);
@@ -202,6 +224,92 @@ bool BilliardsApplication::create_views(std::string* error) {
     if (error != nullptr)
       *error = translated("Unable to select the home view.");
     return false;
+  }
+
+  app_bar_action_bindings_.clear();
+  app_bar_action_bindings_.reserve(manifest.action_count);
+  std::vector<std::vector<plainroot_toolkit_app_bar_action_v2>>
+      destination_actions(manifest.destination_count);
+  std::optional<plainroot_toolkit_app_bar_action_v2> global_action;
+  uint32_t registered_action_count = 0;
+  const auto* registered_actions =
+      billiards_action_definitions(&registered_action_count);
+  for (uint32_t index = 0; index < manifest.action_count; ++index) {
+    plainroot_toolkit_lua_navigation_action_v1 declared{};
+    declared.struct_size = sizeof(declared);
+    if (plainroot_toolkit_lua_view_get_navigation_action_v1(
+            views_[home_index], index, &declared) !=
+            PLAINROOT_TOOLKIT_LUA_RESULT_OK ||
+        declared.action_id_utf8 == nullptr || declared.label_utf8 == nullptr) {
+      if (error != nullptr)
+        *error = translated("Unable to assemble the billiards interface.");
+      return false;
+    }
+    const std::string_view action_id(declared.action_id_utf8,
+                                     declared.action_id_length);
+    const bool registered = registered_actions != nullptr && std::any_of(
+        registered_actions, registered_actions + registered_action_count,
+        [action_id](const auto& definition) {
+          return definition.action_id_utf8 != nullptr &&
+                 std::string_view(definition.action_id_utf8,
+                                  definition.action_id_length) == action_id;
+        });
+    if (!registered) {
+      if (error != nullptr)
+        *error = translated("Unable to assemble the billiards interface.");
+      return false;
+    }
+
+    app_bar_action_bindings_.push_back(
+        {this, std::string(action_id)});
+    auto& binding = app_bar_action_bindings_.back();
+    plainroot_toolkit_app_bar_action_v2 descriptor{};
+    descriptor.struct_size = sizeof(descriptor);
+    descriptor.action_id = index + 1;
+    descriptor.icon = declared.icon;
+    descriptor.accessible_name_utf8 = declared.label_utf8;
+    descriptor.accessible_name_length = declared.label_length;
+    descriptor.enabled = 1;
+    descriptor.activated = app_bar_action_activated;
+    descriptor.user_data = &binding;
+
+    if (declared.destination_route_length == 0) {
+      global_action = descriptor;
+      continue;
+    }
+    const std::string_view route(declared.destination_route_utf8,
+                                 declared.destination_route_length);
+    const auto destination = std::find_if(
+        route_destination_ids_.begin(), route_destination_ids_.end(),
+        [route](const auto& item) { return item.first == route; });
+    if (destination == route_destination_ids_.end()) {
+      if (error != nullptr)
+        *error = translated("Unable to assemble the billiards interface.");
+      return false;
+    }
+    const auto destination_index = static_cast<std::size_t>(
+        destination - route_destination_ids_.begin());
+    destination_actions[destination_index].push_back(descriptor);
+  }
+  if (plainroot_toolkit_navigation_host_set_global_action_v2(
+          navigation_host_, global_action ? &*global_action : nullptr) !=
+      PLAINROOT_TOOLKIT_RESULT_OK) {
+    if (error != nullptr)
+      *error = translated("Unable to assemble the billiards interface.");
+    return false;
+  }
+  for (size_t index = 0; index < destination_actions.size(); ++index) {
+    auto& actions_for_destination = destination_actions[index];
+    if (actions_for_destination.empty()) continue;
+    if (plainroot_toolkit_navigation_host_set_destination_actions_v2(
+            navigation_host_, route_destination_ids_[index].second,
+            actions_for_destination.data(),
+            static_cast<uint32_t>(actions_for_destination.size())) !=
+        PLAINROOT_TOOLKIT_RESULT_OK) {
+      if (error != nullptr)
+        *error = translated("Unable to assemble the billiards interface.");
+      return false;
+    }
   }
   return true;
 }
@@ -364,6 +472,17 @@ void BilliardsApplication::activate_view(uint32_t destination) {
   if (navigation_host_ != nullptr)
     (void)plainroot_toolkit_navigation_host_set_active_v1(navigation_host_,
                                                           destination);
+}
+
+void BilliardsApplication::app_bar_action_activated(
+    void* user_data, plainroot_ui_widget*) {
+  auto* binding = static_cast<AppBarActionBinding*>(user_data);
+  if (binding == nullptr || binding->application == nullptr) return;
+  const plainroot_toolkit_lua_action_event_v1 event{
+      sizeof(plainroot_toolkit_lua_action_event_v1),
+      binding->action_id.data(),
+      static_cast<uint32_t>(binding->action_id.size()), nullptr, 0};
+  action_event(binding->application, &event);
 }
 
 }  // namespace plainroot::billiards

@@ -36,6 +36,12 @@ constexpr ArgumentDefinition kMatchRackArguments[]{
 };
 
 constexpr ActionDefinition kActions[]{
+    {sizeof(ActionDefinition), "navigation.open_match",
+     sizeof("navigation.open_match") - 1, nullptr, 0},
+    {sizeof(ActionDefinition), "application.about",
+     sizeof("application.about") - 1, nullptr, 0},
+    {sizeof(ActionDefinition), "application.close_about",
+     sizeof("application.close_about") - 1, nullptr, 0},
     {sizeof(ActionDefinition), "open_match.add_rack_a",
      sizeof("open_match.add_rack_a") - 1, nullptr, 0},
     {sizeof(ActionDefinition), "open_match.add_rack_b",
@@ -181,7 +187,22 @@ void BilliardsApplication::destroy_pending_action(void* user_data) {
 
 void BilliardsApplication::execute_action(std::string_view action,
                                           uint64_t id, bool flag) {
-  if (action == "open_match.add_rack_a") {
+  if (action == "navigation.open_match") {
+    const auto destination = std::find_if(
+        route_destination_ids_.begin(), route_destination_ids_.end(),
+        [](const auto& item) { return item.first == "open_match"; });
+    if (destination != route_destination_ids_.end())
+      activate_view(destination->second);
+  } else if (action == "application.about") {
+    show_about_dialog();
+  } else if (action == "application.close_about") {
+    uint8_t modal_open = 0;
+    if (context_ != nullptr &&
+        plainroot_ui_context_has_modal_v1(context_, &modal_open) ==
+            PLAINROOT_UI_RESULT_OK &&
+        modal_open != 0)
+      (void)plainroot_ui_context_dismiss_modal_v1(context_);
+  } else if (action == "open_match.add_rack_a") {
     add_open_match_rack(true);
   } else if (action == "open_match.add_rack_b") {
     add_open_match_rack(false);
@@ -211,6 +232,24 @@ void BilliardsApplication::execute_action(std::string_view action,
     generate_tournament_bracket();
   } else if (action == "tournament.add_rack") {
     add_rack(true, id, flag);
+  }
+}
+
+void BilliardsApplication::show_about_dialog() {
+  if (context_ == nullptr || about_dialog_ == nullptr) return;
+  uint8_t modal_open = 0;
+  if (plainroot_ui_context_has_modal_v1(context_, &modal_open) !=
+          PLAINROOT_UI_RESULT_OK ||
+      modal_open != 0)
+    return;
+  plainroot_ui_modal_options_v1 options{};
+  options.struct_size = sizeof(options);
+  options.dismiss_on_escape = 1;
+  options.dismiss_on_backdrop = 1;
+  if (plainroot_ui_context_show_modal_v1(context_, about_dialog_, &options,
+                                         nullptr, nullptr) !=
+      PLAINROOT_UI_RESULT_OK) {
+    std::fputs("plainroot-billiards: unable to open About dialog\n", stderr);
   }
 }
 

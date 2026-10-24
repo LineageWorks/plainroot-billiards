@@ -14,6 +14,19 @@ return {
       context = "Navigation accessibility label",
     },
     start_destination = "home",
+    actions = {
+      {
+        action = "navigation.open_match",
+        label = { message = "Open match", context = "Navigation action" },
+        icon = "add",
+      },
+      {
+        action = "application.about",
+        label = { message = "About", context = "Navigation action" },
+        icon = "info",
+        destination = "home",
+      },
+    },
     destinations = {
       {
         id = 1,
@@ -64,6 +77,38 @@ return {
         label = { message = "Open match", context = "Navigation destination" },
         icon = "add",
         page = "open_match",
+      },
+    },
+  },
+  dialogs = {
+    about = {
+      type = "padding",
+      padding = 24,
+      children = {
+        {
+          type = "column",
+          spacing = 16,
+          children = {
+            {
+              type = "label",
+              text = { message = "Billiards Manager", context = "Application title" },
+              typography = "headline_small",
+            },
+            {
+              type = "paragraph",
+              text = {
+                message = "Quick matches, leagues and tournaments, in one place.",
+                context = "Home introduction",
+              },
+            },
+            {
+              type = "button",
+              text = { message = "Close", context = "Dialog action" },
+              action = "application.close_about",
+              style = "text",
+            },
+          },
+        },
       },
     },
   },

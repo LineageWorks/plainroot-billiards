@@ -105,6 +105,14 @@ msgstr "فتح التنقل"
 msgid "Close navigation"
 msgstr "إغلاق التنقل"
 
+#: src/translation_strings.cpp:133
+msgid "About"
+msgstr "حول"
+
+#: src/translation_strings.cpp:134
+msgid "Close"
+msgstr "إغلاق"
+
 #: src/translation_strings.cpp:26
 msgid "Home"
 msgstr "الرئيسية"

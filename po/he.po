@@ -104,6 +104,14 @@ msgstr "פתיחת הניווט"
 msgid "Close navigation"
 msgstr "סגירת הניווט"
 
+#: src/translation_strings.cpp:133
+msgid "About"
+msgstr "מידע"
+
+#: src/translation_strings.cpp:134
+msgid "Close"
+msgstr "סגור"
+
 #: src/translation_strings.cpp:26
 msgid "Home"
 msgstr "ראשי"

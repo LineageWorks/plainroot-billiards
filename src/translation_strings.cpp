@@ -130,6 +130,8 @@ namespace {
     N_("application", "Usage: plainroot-billiards [--data-dir PATH] [--font FONT_PATH]"),
     N_("application", "No home directory is available for billiards data."),
     N_("navigation", "Setup"),
+    N_("navigation", "About"),
+    N_("dialog action", "Close"),
 };
 
 }  // namespace

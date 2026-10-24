@@ -69,6 +69,10 @@ class BilliardsApplication final {
 
   struct PendingAction;
   struct PendingRefresh;
+  struct AppBarActionBinding {
+    BilliardsApplication* application = nullptr;
+    std::string action_id;
+  };
 
   bool create_ui_context(std::string* error);
   bool create_application(std::string* error);
@@ -88,6 +92,8 @@ class BilliardsApplication final {
       uint32_t* translated_length);
   static void action_event(
       void* user_data, const plainroot_toolkit_lua_action_event_v1* event);
+  static void app_bar_action_activated(void* user_data,
+                                       plainroot_ui_widget* action);
   static void route_event(void* user_data, const char* route_id,
                           uint32_t route_id_length);
   static void run_pending_action(void* user_data);
@@ -150,6 +156,7 @@ class BilliardsApplication final {
   void set_status(StateKey key, std::string_view value);
   void set_storage_error(StateKey key, const std::string& detail);
   void activate_view(uint32_t destination);
+  void show_about_dialog();
 
   Store* league_store_ = nullptr;
   TournamentStore* tournament_store_ = nullptr;
@@ -171,6 +178,8 @@ class BilliardsApplication final {
              static_cast<std::size_t>(View::count)>
       views_{};
   std::vector<std::pair<std::string, uint32_t>> route_destination_ids_;
+  std::vector<AppBarActionBinding> app_bar_action_bindings_;
+  plainroot_ui_widget* about_dialog_ = nullptr;
 
   std::vector<std::string> league_players_;
   std::vector<std::string> tournament_players_;
