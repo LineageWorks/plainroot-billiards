@@ -17,11 +17,8 @@ namespace {
 
 using RouteDefinition = plainroot_toolkit_lua_route_definition_v1;
 
-constexpr uint32_t kHomeDestination = 1;
-constexpr uint32_t kLeagueDestination = 2;
-constexpr uint32_t kTournamentDestination = 3;
-constexpr uint32_t kOpenMatchDestination = 4;
 constexpr RouteDefinition kRoutes[]{
+    {sizeof(RouteDefinition), "home", sizeof("home") - 1},
     {sizeof(RouteDefinition), "league", sizeof("league") - 1},
     {sizeof(RouteDefinition), "tournament", sizeof("tournament") - 1},
     {sizeof(RouteDefinition), "open_match", sizeof("open_match") - 1},
@@ -44,42 +41,15 @@ void BilliardsApplication::route_event(void* user_data, const char* route_id,
   auto* self = static_cast<BilliardsApplication*>(user_data);
   if (self == nullptr || route_id == nullptr) return;
   const std::string_view route(route_id, route_id_length);
-  if (route == "league")
-    self->activate_view(kLeagueDestination);
-  else if (route == "tournament")
-    self->activate_view(kTournamentDestination);
-  else if (route == "open_match")
-    self->activate_view(kOpenMatchDestination);
+  const auto destination = std::find_if(
+      self->route_destination_ids_.begin(),
+      self->route_destination_ids_.end(),
+      [route](const auto& entry) { return entry.first == route; });
+  if (destination != self->route_destination_ids_.end())
+    self->activate_view(destination->second);
 }
 
 bool BilliardsApplication::create_views(std::string* error) {
-  plainroot_toolkit_navigation_host_options_v1 host_options{};
-  host_options.struct_size = sizeof(host_options);
-  const auto title = translated("Billiards Manager");
-  host_options.application_title_utf8 = title.data();
-  host_options.application_title_length = static_cast<uint32_t>(title.size());
-  if (plainroot_toolkit_navigation_host_create_v1(
-          context_, &host_options, &navigation_host_) !=
-      PLAINROOT_TOOLKIT_RESULT_OK) {
-    if (error != nullptr)
-      *error = translated("Unable to assemble the billiards interface.");
-    return false;
-  }
-  const auto open_label = translated("Open navigation");
-  const auto close_label = translated("Close navigation");
-  plainroot_toolkit_navigation_adaptive_options_v1 adaptive{};
-  adaptive.struct_size = sizeof(adaptive);
-  adaptive.open_navigation_utf8 = open_label.data();
-  adaptive.open_navigation_length = static_cast<uint32_t>(open_label.size());
-  adaptive.close_navigation_utf8 = close_label.data();
-  adaptive.close_navigation_length = static_cast<uint32_t>(close_label.size());
-  if (plainroot_toolkit_navigation_host_set_adaptive_v1(
-          navigation_host_, &adaptive) != PLAINROOT_TOOLKIT_RESULT_OK) {
-    if (error != nullptr)
-      *error = translated("Unable to assemble the billiards interface.");
-    return false;
-  }
-
   if (!create_page(View::home, "home.ui.lua", error) ||
       !create_page(View::league_setup, "league_setup.ui.lua", error) ||
       !create_page(View::league_matches, "league_matches.ui.lua", error) ||
@@ -90,53 +60,131 @@ bool BilliardsApplication::create_views(std::string* error) {
       !create_page(View::open_match, "open_match.ui.lua", error))
     return false;
 
-  auto* league_tabs = plainroot_ui_tabs_create_v1(context_, 1.0F);
-  auto* tournament_tabs = plainroot_ui_tabs_create_v1(context_, 1.0F);
-  if (league_tabs == nullptr || tournament_tabs == nullptr) {
+  plainroot_toolkit_lua_navigation_manifest_v1 manifest{};
+  manifest.struct_size = sizeof(manifest);
+  if (plainroot_toolkit_lua_view_get_navigation_v1(
+          views_[static_cast<std::size_t>(View::home)], &manifest) !=
+          PLAINROOT_TOOLKIT_LUA_RESULT_OK ||
+      manifest.destination_count == 0) {
     if (error != nullptr)
       *error = translated("Unable to assemble the billiards interface.");
     return false;
   }
 
-  const auto add_tab = [&](plainroot_ui_widget* tabs, View view,
-                           const char* title) {
-    const auto label = translated(title);
-    auto* tab = plainroot_ui_tab_create_v1(
-        context_, label.data(), static_cast<uint32_t>(label.size()));
-    return tab != nullptr &&
-           plainroot_ui_widget_add_child_v1(
-               tab, page_widgets_[static_cast<std::size_t>(view)]) ==
-               PLAINROOT_UI_RESULT_OK &&
-           plainroot_ui_widget_add_child_v1(tabs, tab) ==
-               PLAINROOT_UI_RESULT_OK;
-  };
-  if (!add_tab(league_tabs, View::league_setup, "Setup") ||
-      !add_tab(league_tabs, View::league_matches, "Matches") ||
-      !add_tab(league_tabs, View::league_standings, "Standings") ||
-      !add_tab(tournament_tabs, View::tournament_setup, "Setup") ||
-      !add_tab(tournament_tabs, View::tournament_bracket, "Bracket")) {
+  plainroot_toolkit_navigation_host_options_v1 host_options{};
+  host_options.struct_size = sizeof(host_options);
+  host_options.application_title_utf8 = manifest.application_title_utf8;
+  host_options.application_title_length = manifest.application_title_length;
+  if (plainroot_toolkit_navigation_host_create_v1(
+          context_, &host_options, &navigation_host_) !=
+      PLAINROOT_TOOLKIT_RESULT_OK) {
     if (error != nullptr)
       *error = translated("Unable to assemble the billiards interface.");
     return false;
   }
 
-  const auto add_destination = [&](uint32_t id, const char* title,
-                                   plainroot_ui_widget* page) {
-    const auto label = translated(title);
-    return plainroot_toolkit_navigation_host_add_destination_v1(
-               navigation_host_, id, label.data(),
-               static_cast<uint32_t>(label.size()), page) ==
-           PLAINROOT_TOOLKIT_RESULT_OK;
-  };
-  if (!add_destination(kHomeDestination, "Home",
-                       page_widgets_[static_cast<std::size_t>(View::home)]) ||
-      !add_destination(kLeagueDestination, "League", league_tabs) ||
-      !add_destination(kTournamentDestination, "Tournament", tournament_tabs) ||
-      !add_destination(
-          kOpenMatchDestination, "Open match",
-          page_widgets_[static_cast<std::size_t>(View::open_match)])) {
+  plainroot_toolkit_navigation_adaptive_options_v1 adaptive{};
+  adaptive.struct_size = sizeof(adaptive);
+  adaptive.open_navigation_utf8 = manifest.open_navigation_utf8;
+  adaptive.open_navigation_length = manifest.open_navigation_length;
+  adaptive.close_navigation_utf8 = manifest.close_navigation_utf8;
+  adaptive.close_navigation_length = manifest.close_navigation_length;
+  if (plainroot_toolkit_navigation_host_set_adaptive_v1(
+          navigation_host_, &adaptive) != PLAINROOT_TOOLKIT_RESULT_OK) {
     if (error != nullptr)
-      *error = translated("Unable to add a billiards navigation destination.");
+      *error = translated("Unable to assemble the billiards interface.");
+    return false;
+  }
+
+  const std::pair<std::string_view, View> pages[]{
+      {"home", View::home},
+      {"league_setup", View::league_setup},
+      {"league_matches", View::league_matches},
+      {"league_standings", View::league_standings},
+      {"tournament_setup", View::tournament_setup},
+      {"tournament_bracket", View::tournament_bracket},
+      {"open_match", View::open_match},
+  };
+  const auto find_page = [&](std::string_view page_id) -> plainroot_ui_widget* {
+    const auto found = std::find_if(
+        std::begin(pages), std::end(pages),
+        [page_id](const auto& item) { return item.first == page_id; });
+    return found == std::end(pages)
+               ? nullptr
+               : page_widgets_[static_cast<std::size_t>(found->second)];
+  };
+
+  route_destination_ids_.clear();
+  route_destination_ids_.reserve(manifest.destination_count);
+  uint32_t start_destination_id = 0;
+  for (uint32_t index = 0; index < manifest.destination_count; ++index) {
+    plainroot_toolkit_lua_navigation_destination_v1 destination{};
+    destination.struct_size = sizeof(destination);
+    if (plainroot_toolkit_lua_view_get_navigation_destination_v1(
+            views_[static_cast<std::size_t>(View::home)], index,
+            &destination) != PLAINROOT_TOOLKIT_LUA_RESULT_OK) {
+      if (error != nullptr)
+        *error = translated("Unable to assemble the billiards interface.");
+      return false;
+    }
+
+    plainroot_ui_widget* content = nullptr;
+    if (destination.tab_count == 0) {
+      const std::string_view page_id(destination.page_id_utf8,
+                                     destination.page_id_length);
+      content = find_page(page_id);
+    } else {
+      content = plainroot_ui_tabs_create_v1(context_, 1.0F);
+      if (content != nullptr) {
+        for (uint32_t tab_index = 0; tab_index < destination.tab_count;
+             ++tab_index) {
+          plainroot_toolkit_lua_navigation_tab_v1 tab{};
+          tab.struct_size = sizeof(tab);
+          if (plainroot_toolkit_lua_view_get_navigation_tab_v1(
+                  views_[static_cast<std::size_t>(View::home)], index,
+                  tab_index, &tab) != PLAINROOT_TOOLKIT_LUA_RESULT_OK) {
+            content = nullptr;
+            break;
+          }
+          auto* page = find_page(
+              std::string_view(tab.page_id_utf8, tab.page_id_length));
+          auto* tab_widget = plainroot_ui_tab_create_v1(
+              context_, tab.label_utf8, tab.label_length);
+          if (page == nullptr || tab_widget == nullptr ||
+              plainroot_ui_widget_add_child_v1(tab_widget, page) !=
+                  PLAINROOT_UI_RESULT_OK ||
+              plainroot_ui_widget_add_child_v1(content, tab_widget) !=
+                  PLAINROOT_UI_RESULT_OK) {
+            content = nullptr;
+            break;
+          }
+        }
+      }
+    }
+
+    if (content == nullptr ||
+        plainroot_toolkit_navigation_host_add_destination_v2(
+            navigation_host_, destination.destination_id,
+            destination.label_utf8, destination.label_length,
+            destination.icon, content) != PLAINROOT_TOOLKIT_RESULT_OK) {
+      if (error != nullptr)
+        *error = translated("Unable to add a billiards navigation destination.");
+      return false;
+    }
+    route_destination_ids_.emplace_back(
+        std::string(destination.route_id_utf8, destination.route_id_length),
+        destination.destination_id);
+    if (manifest.start_destination_length == destination.route_id_length &&
+        std::string_view(manifest.start_destination_utf8,
+                         manifest.start_destination_length) ==
+            std::string_view(destination.route_id_utf8,
+                             destination.route_id_length))
+      start_destination_id = destination.destination_id;
+  }
+
+  if (start_destination_id == 0) {
+    if (error != nullptr)
+      *error = translated("Unable to select the home view.");
     return false;
   }
 
@@ -149,7 +197,7 @@ bool BilliardsApplication::create_views(std::string* error) {
   }
 
   if (plainroot_toolkit_navigation_host_set_active_v1(
-          navigation_host_, kHomeDestination) !=
+          navigation_host_, start_destination_id) !=
       PLAINROOT_TOOLKIT_RESULT_OK) {
     if (error != nullptr)
       *error = translated("Unable to select the home view.");

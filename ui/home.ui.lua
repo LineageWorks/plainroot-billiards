@@ -1,5 +1,72 @@
 return {
   api_version = 1,
+  navigation = {
+    application_title = {
+      message = "Billiards Manager",
+      context = "Application title",
+    },
+    open_navigation = {
+      message = "Open navigation",
+      context = "Navigation accessibility label",
+    },
+    close_navigation = {
+      message = "Close navigation",
+      context = "Navigation accessibility label",
+    },
+    start_destination = "home",
+    destinations = {
+      {
+        id = 1,
+        route_id = "home",
+        label = { message = "Home", context = "Navigation destination" },
+        icon = "home",
+        page = "home",
+      },
+      {
+        id = 2,
+        route_id = "league",
+        label = { message = "League", context = "Navigation destination" },
+        icon = "check",
+        tabs = {
+          {
+            page = "league_setup",
+            label = { message = "Setup", context = "League tab" },
+          },
+          {
+            page = "league_matches",
+            label = { message = "Matches", context = "League tab" },
+          },
+          {
+            page = "league_standings",
+            label = { message = "Standings", context = "League tab" },
+          },
+        },
+      },
+      {
+        id = 3,
+        route_id = "tournament",
+        label = { message = "Tournament", context = "Navigation destination" },
+        icon = "favorite",
+        tabs = {
+          {
+            page = "tournament_setup",
+            label = { message = "Setup", context = "Tournament tab" },
+          },
+          {
+            page = "tournament_bracket",
+            label = { message = "Bracket", context = "Tournament tab" },
+          },
+        },
+      },
+      {
+        id = 4,
+        route_id = "open_match",
+        label = { message = "Open match", context = "Navigation destination" },
+        icon = "add",
+        page = "open_match",
+      },
+    },
+  },
   root = {
     type = "padding",
     padding = 16,

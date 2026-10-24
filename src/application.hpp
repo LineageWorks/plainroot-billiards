@@ -10,6 +10,7 @@
 #include <filesystem>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 #include "league.hpp"
@@ -169,6 +170,7 @@ class BilliardsApplication final {
   std::array<plainroot_toolkit_lua_view*,
              static_cast<std::size_t>(View::count)>
       views_{};
+  std::vector<std::pair<std::string, uint32_t>> route_destination_ids_;
 
   std::vector<std::string> league_players_;
   std::vector<std::string> tournament_players_;
