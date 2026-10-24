@@ -108,12 +108,14 @@ return {
                 spacing = 8,
                 template = {
                   type = "row",
+                  classes = "roster-item",
                   spacing = 8,
                   children = {
                     { type = "label", text = { item = "name" }, flex = 1 },
                     {
                       type = "button",
-                      text = { message = "Remove player", context = "Player remove action" },
+                      text = "−",
+                      accessible_name = { message = "Remove player", context = "Player remove action" },
                       action = "tournament.player_remove",
                       arguments = { player_id = { key = true } },
                       style = "text",

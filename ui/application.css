@@ -5,6 +5,12 @@
   border-radius: 24px;
 }
 
+.roster-item {
+  background-color: var(--plainroot-color-surface-container-low);
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+
 .match-card {
   background-color: var(--plainroot-color-surface-container-low);
   border-color: var(--plainroot-color-outline-variant);
