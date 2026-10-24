@@ -36,12 +36,12 @@ constexpr ArgumentDefinition kMatchRackArguments[]{
 };
 
 constexpr ActionDefinition kActions[]{
-    {sizeof(ActionDefinition), "navigation.open_match",
-     sizeof("navigation.open_match") - 1, nullptr, 0},
-    {sizeof(ActionDefinition), "application.about",
-     sizeof("application.about") - 1, nullptr, 0},
-    {sizeof(ActionDefinition), "application.close_about",
-     sizeof("application.close_about") - 1, nullptr, 0},
+    {sizeof(ActionDefinition), "navigation_open_match",
+     sizeof("navigation_open_match") - 1, nullptr, 0},
+    {sizeof(ActionDefinition), "application_about",
+     sizeof("application_about") - 1, nullptr, 0},
+    {sizeof(ActionDefinition), "application_close_about",
+     sizeof("application_close_about") - 1, nullptr, 0},
     {sizeof(ActionDefinition), "open_match.add_rack_a",
      sizeof("open_match.add_rack_a") - 1, nullptr, 0},
     {sizeof(ActionDefinition), "open_match.add_rack_b",
@@ -187,15 +187,15 @@ void BilliardsApplication::destroy_pending_action(void* user_data) {
 
 void BilliardsApplication::execute_action(std::string_view action,
                                           uint64_t id, bool flag) {
-  if (action == "navigation.open_match") {
+  if (action == "navigation_open_match") {
     const auto destination = std::find_if(
         route_destination_ids_.begin(), route_destination_ids_.end(),
         [](const auto& item) { return item.first == "open_match"; });
     if (destination != route_destination_ids_.end())
       activate_view(destination->second);
-  } else if (action == "application.about") {
+  } else if (action == "application_about") {
     show_about_dialog();
-  } else if (action == "application.close_about") {
+  } else if (action == "application_close_about") {
     uint8_t modal_open = 0;
     if (context_ != nullptr &&
         plainroot_ui_context_has_modal_v1(context_, &modal_open) ==

@@ -16,12 +16,12 @@ return {
     start_destination = "home",
     actions = {
       {
-        action = "navigation.open_match",
+        action = "navigation_open_match",
         label = { message = "Open match", context = "Navigation action" },
         icon = "add",
       },
       {
-        action = "application.about",
+        action = "application_about",
         label = { message = "About", context = "Navigation action" },
         icon = "info",
         destination = "home",
@@ -104,7 +104,7 @@ return {
             {
               type = "button",
               text = { message = "Close", context = "Dialog action" },
-              action = "application.close_about",
+              action = "application_close_about",
               style = "text",
             },
           },
