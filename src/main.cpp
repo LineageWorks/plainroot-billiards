@@ -2,6 +2,7 @@
 #include "build_config.hpp"
 #include "store.hpp"
 
+#include <plainroot/core/filesystem.hpp>
 #include <plainroot/core/log.hpp>
 #include <plainroot/i18n/i18n.h>
 
@@ -11,6 +12,7 @@
 #include <filesystem>
 #include <string>
 #include <string_view>
+#include <system_error>
 #include <utility>
 
 namespace {
@@ -39,7 +41,11 @@ std::filesystem::path default_data_directory() {
 
 std::filesystem::path ui_directory() {
   const std::filesystem::path source(PLAINROOT_BILLIARDS_SOURCE_UI_DIR);
-  if (std::filesystem::is_directory(source)) return source;
+  plainroot::core::filesystem::Metadata metadata;
+  if (plainroot::core::filesystem::stat(source.string(), metadata, true) ==
+          PLAINROOT_CORE_FS_OK &&
+      metadata.kind == PLAINROOT_CORE_FS_ENTRY_DIRECTORY)
+    return source;
   return std::filesystem::path(PLAINROOT_BILLIARDS_INSTALL_UI_DIR);
 }
 
@@ -99,10 +105,16 @@ int main(int argc, char** argv) {
     return 2;
   }
 
-  std::error_code filesystem_error;
-  std::filesystem::create_directories(data_directory, filesystem_error);
-  if (filesystem_error) {
-    log(PLAINROOT_LOG_LEVEL_ERROR, "storage", filesystem_error.message());
+  int32_t native_error = 0;
+  const auto directory_result = plainroot::core::filesystem::create_directories(
+      data_directory.string(), &native_error);
+  if (directory_result != PLAINROOT_CORE_FS_OK) {
+    const auto filesystem_error =
+        std::error_code(native_error, std::generic_category());
+    const auto error_message = native_error != 0
+                                   ? filesystem_error.message()
+                                   : "unable to create data directory";
+    log(PLAINROOT_LOG_LEVEL_ERROR, "storage", error_message);
     return 1;
   }
 
