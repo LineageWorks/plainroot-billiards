@@ -1,6 +1,7 @@
 #include <plainroot/toolkit_lua/toolkit_lua.h>
 
 #include "application_resource_paths.hpp"
+#include "application_translation.hpp"
 
 #include <array>
 #include <chrono>
@@ -70,6 +71,38 @@ bool test_bundle_resource_resolution() {
   std::filesystem::remove_all(root, ignored);
   std::filesystem::remove(outside, ignored);
   return passed;
+}
+
+bool test_contextual_translation_fallback() {
+  bool plain_lookup_called = false;
+  const std::string fallback =
+      plainroot::billiards::internal::translate_with_context_fallback(
+          "Home", "Navigation destination",
+          [](std::string_view, std::string_view message) {
+            return std::string(message);
+          },
+          [&plain_lookup_called](std::string_view) {
+            plain_lookup_called = true;
+            return std::string("الرئيسية");
+          });
+  if (fallback != "الرئيسية" || !plain_lookup_called)
+    return fail("uses existing context-free catalog entries when needed");
+
+  bool unused_plain_lookup_called = false;
+  const std::string contextual =
+      plainroot::billiards::internal::translate_with_context_fallback(
+          "Home", "Navigation destination",
+          [](std::string_view, std::string_view) {
+            return std::string("Context-specific home label");
+          },
+          [&unused_plain_lookup_called](std::string_view message) {
+            unused_plain_lookup_called = true;
+            return std::string(message);
+          });
+  if (contextual != "Context-specific home label" ||
+      unused_plain_lookup_called)
+    return fail("prefers an available context-specific translation");
+  return true;
 }
 
 }  // namespace
@@ -154,6 +187,7 @@ int main() {
     passed = fail("declares the expected windows, routes, models, forms, and capabilities") &&
              passed;
 
+  passed = test_contextual_translation_fallback() && passed;
   passed = test_bundle_resource_resolution() && passed;
 
   plainroot_toolkit_lua_application_manifest_release_v1(manifest);

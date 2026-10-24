@@ -1,5 +1,6 @@
 #include "application.hpp"
 #include "application_resource_paths.hpp"
+#include "application_translation.hpp"
 #include "lua_models.hpp"
 
 #include <plainroot/i18n/i18n.h>
@@ -589,13 +590,26 @@ const char* BilliardsApplication::translate_lua_message(
       *translated_length = 0;
       return translated_message.c_str();
     }
-    const std::string source(message, message_length);
-    const char* result = context != nullptr && context_length != 0
-        ? plainroot_i18n_pgettext_v1(
-              "plainroot-billiards",
-              std::string(context, context_length).c_str(), source.c_str())
-        : plainroot_i18n_gettext_v1("plainroot-billiards", source.c_str());
-    translated_message = result == nullptr ? source : result;
+    const std::string_view source(message, message_length);
+    const std::string_view message_context =
+        context == nullptr ? std::string_view{}
+                           : std::string_view(context, context_length);
+    translated_message = internal::translate_with_context_fallback(
+        source, message_context,
+        [](std::string_view requested_context, std::string_view text) {
+          const std::string context_copy(requested_context);
+          const std::string message_copy(text);
+          const char* result = plainroot_i18n_pgettext_v1(
+              "plainroot-billiards", context_copy.c_str(),
+              message_copy.c_str());
+          return result == nullptr ? message_copy : std::string(result);
+        },
+        [](std::string_view text) {
+          const std::string message_copy(text);
+          const char* result = plainroot_i18n_gettext_v1(
+              "plainroot-billiards", message_copy.c_str());
+          return result == nullptr ? message_copy : std::string(result);
+        });
     if (translated_message.size() > std::numeric_limits<uint32_t>::max())
       return nullptr;
     *translated_length = static_cast<uint32_t>(translated_message.size());
