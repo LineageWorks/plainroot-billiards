@@ -16,7 +16,9 @@ return {
             },
           },
           {
-            type = "column",
+            type = "adaptive_grid",
+            min_column_width = 280,
+            max_columns = 3,
             spacing = 16,
             children = {
               {

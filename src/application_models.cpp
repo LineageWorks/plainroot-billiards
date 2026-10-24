@@ -55,6 +55,16 @@ std::string replace_number_placeholders(
   return result;
 }
 
+std::string rack_action(std::string_view player) {
+  return replace_number_placeholders(translated("Add a rack to %1"),
+                                     {std::string(player)});
+}
+
+std::string remove_action(std::string_view player) {
+  return replace_number_placeholders(translated("Remove %1"),
+                                     {std::string(player)});
+}
+
 std::string format_champion(const char* language_tag, std::string_view name) {
   const std::string format(translated("Champion: %s"));
   const auto position = format.find("%s");
@@ -205,9 +215,10 @@ void BilliardsApplication::update_player_collections() {
 }
 
 void BilliardsApplication::update_league_players() {
-  TextCollection league("league_players", {"name"});
+  TextCollection league("league_players", {"name", "remove_action"});
   for (std::size_t index = 0; index < league_players_.size(); ++index)
-    league.add(static_cast<uint64_t>(index + 1), {league_players_[index]});
+    league.add(static_cast<uint64_t>(index + 1),
+               {league_players_[index], remove_action(league_players_[index])});
   if (!update_collection(views_[static_cast<std::size_t>(View::league_setup)],
                          league))
     set_status(StateKey::league_setup_status,
@@ -215,10 +226,11 @@ void BilliardsApplication::update_league_players() {
 }
 
 void BilliardsApplication::update_tournament_players() {
-  TextCollection tournament("tournament_players", {"name"});
+  TextCollection tournament("tournament_players", {"name", "remove_action"});
   for (std::size_t index = 0; index < tournament_players_.size(); ++index)
     tournament.add(static_cast<uint64_t>(index + 1),
-                   {tournament_players_[index]});
+                   {tournament_players_[index],
+                    remove_action(tournament_players_[index])});
   if (!update_collection(
           views_[static_cast<std::size_t>(View::tournament_setup)],
           tournament))
@@ -238,14 +250,15 @@ void BilliardsApplication::update_league_matches() {
     TextCollection collection(completed ? "league_completed_matches"
                                         : "league_active_matches",
                               {"player_a", "score_a", "separator", "score_b",
-                               "player_b"});
+                               "player_b", "action_a", "action_b"});
     for (const auto& match : league_matches_) {
       if (match.round != round || match.result_finalized != completed) continue;
       collection.add(static_cast<uint64_t>(match.id),
                      {match.player_a, score_text(language_tag_.c_str(), match.score_a),
                       std::string(translated("vs")),
                       score_text(language_tag_.c_str(), match.score_b),
-                      match.player_b});
+                      match.player_b, rack_action(match.player_a),
+                      rack_action(match.player_b)});
     }
     return collection;
   };
@@ -304,7 +317,7 @@ void BilliardsApplication::update_tournament_matches() {
                            static_cast<double>(round));
   TextCollection active("tournament_active_matches",
                         {"player_a", "score_a", "separator", "score_b",
-                         "player_b"});
+                         "player_b", "action_a", "action_b"});
   TextCollection completed("tournament_completed_matches",
                            {"player_a", "score_a", "separator", "score_b",
                             "player_b", "result"});
@@ -331,7 +344,8 @@ void BilliardsApplication::update_tournament_matches() {
       active.add(static_cast<uint64_t>(match.id),
                  {name_a, score_text(language_tag_.c_str(), match.score_a),
                   std::string(translated("vs")),
-                  score_text(language_tag_.c_str(), match.score_b), name_b});
+                  score_text(language_tag_.c_str(), match.score_b), name_b,
+                  rack_action(name_a), rack_action(name_b)});
     } else if (match.result_finalized || bye) {
       std::string result = bye ? std::string(translated("Bye")) :
           replace_number_placeholders(translated("Winner: %1"),

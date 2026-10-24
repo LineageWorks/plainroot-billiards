@@ -55,14 +55,31 @@ return {
                 typography = "title_medium",
               },
               {
-                type = "column",
-                spacing = 8,
-                children = {
+                type = "form_field",
+                label = { message = "Player name", context = "Tournament player name label" },
+                description = {
+                  message = "Enter one player at a time.",
+                  context = "Player name help",
+                },
+                binding = "tournament_player_name",
+                rules = {
                   {
-                    type = "label",
-                    text = { message = "Player name", context = "Tournament player name label" },
-                    typography = "title_small",
+                    type = "nonblank",
+                    message = {
+                      message = "Enter a player name before adding.",
+                      context = "Player name validation",
+                    },
                   },
+                  {
+                    type = "max_bytes",
+                    maximum = 128,
+                    message = {
+                      message = "Player names must be 128 UTF-8 bytes or shorter.",
+                      context = "Player name validation",
+                    },
+                  },
+                },
+                children = {
                   {
                     type = "text_field",
                     value = "",
@@ -115,7 +132,7 @@ return {
                     {
                       type = "button",
                       text = "−",
-                      accessible_name = { message = "Remove player", context = "Player remove action" },
+                      accessible_name = { item = "remove_action" },
                       action = "tournament.player_remove",
                       arguments = { player_id = { key = true } },
                       style = "text",

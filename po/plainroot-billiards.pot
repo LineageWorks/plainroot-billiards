@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-billiards\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-24 00:00+0300\n"
+"POT-Creation-Date: 2026-10-24 09:47+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,11 +17,11 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/main.cpp:47 src/translation_strings.cpp:126
+#: src/main.cpp:47 src/translation_strings.cpp:130
 msgid "Usage: plainroot-billiards [--data-dir PATH] [--font FONT_PATH]"
 msgstr ""
 
-#: src/main.cpp:80 src/translation_strings.cpp:127
+#: src/main.cpp:80 src/translation_strings.cpp:131
 msgid "No home directory is available for billiards data."
 msgstr ""
 
@@ -115,11 +115,11 @@ msgstr ""
 msgid "League setup"
 msgstr ""
 
-#: src/translation_strings.cpp:28 src/translation_strings.cpp:51
+#: src/translation_strings.cpp:28 src/translation_strings.cpp:55
 msgid "Matches"
 msgstr ""
 
-#: src/translation_strings.cpp:29 src/translation_strings.cpp:84
+#: src/translation_strings.cpp:29 src/translation_strings.cpp:88
 msgid "Standings"
 msgstr ""
 
@@ -182,310 +182,326 @@ msgid "Remove player"
 msgstr ""
 
 #: src/translation_strings.cpp:44
-msgid "Racks per match (best of)"
+msgid "Remove %1"
 msgstr ""
 
 #: src/translation_strings.cpp:45
-msgid "Save league setup"
+msgid "Add a rack to %1"
 msgstr ""
 
 #: src/translation_strings.cpp:46
+msgid "Add a rack to player A"
+msgstr ""
+
+#: src/translation_strings.cpp:47
+msgid "Add a rack to player B"
+msgstr ""
+
+#: src/translation_strings.cpp:48
+msgid "Racks per match (best of)"
+msgstr ""
+
+#: src/translation_strings.cpp:49
+msgid "Save league setup"
+msgstr ""
+
+#: src/translation_strings.cpp:50
 msgid ""
 "Wins earn 3 points, draws earn 1, and losses earn 0. Rankings use points, "
 "rack difference, racks won, and player name."
 msgstr ""
 
-#: src/translation_strings.cpp:47
+#: src/translation_strings.cpp:51
 msgid "Generate bracket"
 msgstr ""
 
-#: src/translation_strings.cpp:48
+#: src/translation_strings.cpp:52
 msgid "Round"
 msgstr ""
 
-#: src/translation_strings.cpp:49
+#: src/translation_strings.cpp:53
 msgid "Previous"
 msgstr ""
 
-#: src/translation_strings.cpp:50
+#: src/translation_strings.cpp:54
 msgid "Next"
 msgstr ""
 
-#: src/translation_strings.cpp:52
+#: src/translation_strings.cpp:56
 msgid "Completed matches"
 msgstr ""
 
-#: src/translation_strings.cpp:53
+#: src/translation_strings.cpp:57
 msgid "Waiting for previous round"
 msgstr ""
 
-#: src/translation_strings.cpp:54
+#: src/translation_strings.cpp:58
 msgid "Champion"
 msgstr ""
 
-#: src/translation_strings.cpp:55
+#: src/translation_strings.cpp:59
 msgid "Create a randomized round-robin schedule for the saved roster."
 msgstr ""
 
-#: src/translation_strings.cpp:56
+#: src/translation_strings.cpp:60
 msgid "Generate round-robin schedule"
 msgstr ""
 
-#: src/translation_strings.cpp:57
+#: src/translation_strings.cpp:61
 msgid "Tournament settings"
 msgstr ""
 
-#: src/translation_strings.cpp:58
+#: src/translation_strings.cpp:62
 msgid "Tournament name"
 msgstr ""
 
-#: src/translation_strings.cpp:59 src/tournament_store.cpp:219
+#: src/translation_strings.cpp:63 src/tournament_store.cpp:219
 msgid "Tournament names must be from 1 to 128 UTF-8 bytes."
 msgstr ""
 
-#: src/translation_strings.cpp:60
+#: src/translation_strings.cpp:64
 msgid "Enter tournament name"
 msgstr ""
 
-#: src/translation_strings.cpp:61
+#: src/translation_strings.cpp:65
 msgid "Choose an odd best-of rack count so every match has a winner."
 msgstr ""
 
-#: src/translation_strings.cpp:62
+#: src/translation_strings.cpp:66
 msgid "Save tournament settings"
 msgstr ""
 
-#: src/translation_strings.cpp:63
+#: src/translation_strings.cpp:67
 msgid "Unable to initialize the billiards application."
 msgstr ""
 
-#: src/translation_strings.cpp:64
+#: src/translation_strings.cpp:68
 msgid "The application is not initialized."
 msgstr ""
 
-#: src/translation_strings.cpp:65
+#: src/translation_strings.cpp:69
 msgid "Unable to load the default UI theme."
 msgstr ""
 
-#: src/translation_strings.cpp:66
+#: src/translation_strings.cpp:70
 msgid "Unable to resolve system fonts for the active language."
 msgstr ""
 
-#: src/translation_strings.cpp:67
+#: src/translation_strings.cpp:71
 msgid "Unable to create the billiards manager interface."
 msgstr ""
 
-#: src/translation_strings.cpp:68
+#: src/translation_strings.cpp:72
 msgid "Unable to attach the adaptive navigation host."
 msgstr ""
 
-#: src/translation_strings.cpp:69
+#: src/translation_strings.cpp:73
 msgid "Unable to create application state."
 msgstr ""
 
-#: src/translation_strings.cpp:70
+#: src/translation_strings.cpp:74
 msgid "Unable to attach application state."
 msgstr ""
 
-#: src/translation_strings.cpp:71
+#: src/translation_strings.cpp:75
 msgid "Unable to assemble the billiards interface."
 msgstr ""
 
-#: src/translation_strings.cpp:72
+#: src/translation_strings.cpp:76
 msgid "Unable to select the home view."
 msgstr ""
 
-#: src/translation_strings.cpp:73
+#: src/translation_strings.cpp:77
 msgid "Unable to add a billiards navigation destination."
 msgstr ""
 
-#: src/translation_strings.cpp:74
+#: src/translation_strings.cpp:78
 msgid "Unable to create a Lua billiards view."
 msgstr ""
 
-#: src/translation_strings.cpp:75
+#: src/translation_strings.cpp:79
 msgid "Unable to observe billiards form changes."
 msgstr ""
 
-#: src/translation_strings.cpp:76 src/translation_strings.cpp:109
+#: src/translation_strings.cpp:80 src/translation_strings.cpp:113
 msgid "Unable to validate the form."
 msgstr ""
 
-#: src/translation_strings.cpp:77 src/translation_strings.cpp:101
-#: src/translation_strings.cpp:102
+#: src/translation_strings.cpp:81 src/translation_strings.cpp:105
+#: src/translation_strings.cpp:106
 msgid "Unable to read the player name."
 msgstr ""
 
-#: src/translation_strings.cpp:78 src/translation_strings.cpp:103
+#: src/translation_strings.cpp:82 src/translation_strings.cpp:107
 msgid "A billiards roster can have at most 256 players."
 msgstr ""
 
-#: src/translation_strings.cpp:79
+#: src/translation_strings.cpp:83
 msgid "Unable to update the player list."
 msgstr ""
 
-#: src/translation_strings.cpp:80
+#: src/translation_strings.cpp:84
 msgid "Unable to update the match list."
 msgstr ""
 
-#: src/translation_strings.cpp:81
+#: src/translation_strings.cpp:85
 msgid "Unable to update the standings."
 msgstr ""
 
-#: src/translation_strings.cpp:82
+#: src/translation_strings.cpp:86
 msgid "Unable to update the tournament bracket."
 msgstr ""
 
-#: src/translation_strings.cpp:83
+#: src/translation_strings.cpp:87
 msgid "vs"
 msgstr ""
 
-#: src/translation_strings.cpp:85
+#: src/translation_strings.cpp:89
 msgid "Rank"
 msgstr ""
 
-#: src/translation_strings.cpp:86
+#: src/translation_strings.cpp:90
 msgid "Player"
 msgstr ""
 
-#: src/translation_strings.cpp:87
+#: src/translation_strings.cpp:91
 msgid "Played"
 msgstr ""
 
-#: src/translation_strings.cpp:88
+#: src/translation_strings.cpp:92
 msgid "Wins"
 msgstr ""
 
-#: src/translation_strings.cpp:89
+#: src/translation_strings.cpp:93
 msgid "Draws"
 msgstr ""
 
-#: src/translation_strings.cpp:90
+#: src/translation_strings.cpp:94
 msgid "Losses"
 msgstr ""
 
-#: src/translation_strings.cpp:91
+#: src/translation_strings.cpp:95
 msgid "Rack difference"
 msgstr ""
 
-#: src/translation_strings.cpp:92
+#: src/translation_strings.cpp:96
 msgid "Points"
 msgstr ""
 
-#: src/translation_strings.cpp:93
+#: src/translation_strings.cpp:97
 msgid "Winner: %1"
 msgstr ""
 
-#: src/translation_strings.cpp:94
+#: src/translation_strings.cpp:98
 msgid "Bye"
 msgstr ""
 
-#: src/translation_strings.cpp:95
+#: src/translation_strings.cpp:99
 msgid "TBD"
 msgstr ""
 
-#: src/translation_strings.cpp:96
+#: src/translation_strings.cpp:100
 msgid "Unable to queue the requested action."
 msgstr ""
 
-#: src/translation_strings.cpp:97
+#: src/translation_strings.cpp:101
 msgid "Unable to update the open match players."
 msgstr ""
 
-#: src/translation_strings.cpp:98
+#: src/translation_strings.cpp:102
 msgid "The open match rack counter has reached its limit."
 msgstr ""
 
-#: src/translation_strings.cpp:99
+#: src/translation_strings.cpp:103
 msgid "The requested action could not be completed."
 msgstr ""
 
-#: src/translation_strings.cpp:100
+#: src/translation_strings.cpp:104
 msgid "Unable to read tournament settings."
 msgstr ""
 
-#: src/translation_strings.cpp:104
+#: src/translation_strings.cpp:108
 msgid "Player names must be unique."
 msgstr ""
 
-#: src/translation_strings.cpp:105
+#: src/translation_strings.cpp:109
 msgid "Add at least two players before saving the roster."
 msgstr ""
 
-#: src/translation_strings.cpp:106 src/tournament_store.cpp:223
+#: src/translation_strings.cpp:110 src/tournament_store.cpp:223
 msgid "Add at least two tournament players."
 msgstr ""
 
-#: src/translation_strings.cpp:107
+#: src/translation_strings.cpp:111
 msgid "Choose a rack count from 1 to 99."
 msgstr ""
 
-#: src/translation_strings.cpp:108 src/tournament_store.cpp:231
+#: src/translation_strings.cpp:112 src/tournament_store.cpp:231
 msgid "Tournament matches require an odd rack count from 1 to 99."
 msgstr ""
 
-#: src/translation_strings.cpp:110
+#: src/translation_strings.cpp:114
 msgid "Save at least two players first."
 msgstr ""
 
-#: src/translation_strings.cpp:111
+#: src/translation_strings.cpp:115
 msgid "Generate a schedule to see standings."
 msgstr ""
 
-#: src/translation_strings.cpp:112
+#: src/translation_strings.cpp:116
 msgid "Save the league setup before generating a schedule."
 msgstr ""
 
-#: src/translation_strings.cpp:113
+#: src/translation_strings.cpp:117
 msgid "Save tournament settings, then generate a bracket."
 msgstr ""
 
-#: src/translation_strings.cpp:114
+#: src/translation_strings.cpp:118
 msgid "Save tournament settings before generating the bracket."
 msgstr ""
 
-#: src/translation_strings.cpp:115 src/tournament_store.cpp:292
+#: src/translation_strings.cpp:119 src/tournament_store.cpp:292
 msgid "Add and save at least two players first."
 msgstr ""
 
-#: src/translation_strings.cpp:116
+#: src/translation_strings.cpp:120
 msgid "League saved. The previous schedule and results were cleared."
 msgstr ""
 
-#: src/translation_strings.cpp:117
+#: src/translation_strings.cpp:121
 msgid "Round-robin schedule generated."
 msgstr ""
 
-#: src/translation_strings.cpp:118
+#: src/translation_strings.cpp:122
 msgid "Tournament settings saved. The old bracket was cleared."
 msgstr ""
 
-#: src/translation_strings.cpp:119
+#: src/translation_strings.cpp:123
 msgid "Tournament bracket generated."
 msgstr ""
 
-#: src/translation_strings.cpp:120
+#: src/translation_strings.cpp:124
 msgid "This match has already ended."
 msgstr ""
 
-#: src/translation_strings.cpp:121
+#: src/translation_strings.cpp:125
 msgid "Rack added to the match."
 msgstr ""
 
-#: src/translation_strings.cpp:122
+#: src/translation_strings.cpp:126
 msgid "Rack added to the tournament match."
 msgstr ""
 
-#: src/translation_strings.cpp:123
+#: src/translation_strings.cpp:127
 #, c-format
 msgid "Storage error: %s"
 msgstr ""
 
-#: src/translation_strings.cpp:124
+#: src/translation_strings.cpp:128
 msgid "Unable to create the application state."
 msgstr ""
 
-#: src/translation_strings.cpp:125
+#: src/translation_strings.cpp:129
 msgid "Unable to create a window."
 msgstr ""
 

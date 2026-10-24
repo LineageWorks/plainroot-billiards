@@ -12,7 +12,9 @@ using detail::validate_integer_range;
 using detail::validate_text;
 
 void BilliardsApplication::save_tournament_setup() {
-  if (!validate_view(View::tournament_setup)) return;
+  if (!validate_view_field(View::tournament_setup, "tournament_name",
+                           StateKey::tournament_setup_status))
+    return;
   std::string name;
   if (!get_view_text(View::tournament_setup, "tournament_name", &name)) {
     set_status(StateKey::tournament_setup_status,

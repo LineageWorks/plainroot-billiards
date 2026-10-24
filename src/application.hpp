@@ -134,6 +134,8 @@ class BilliardsApplication final {
   bool reset_view_validation(View view);
   bool accept_view_form(View view);
   bool validate_view(View view);
+  bool validate_view_field(View view, std::string_view binding,
+                           StateKey error_status);
   bool get_view_text(View view, std::string_view binding,
                      std::string* value) const;
   bool set_view_text(View view, std::string_view binding,

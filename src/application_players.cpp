@@ -62,6 +62,9 @@ void BilliardsApplication::add_league_player() {
 }
 
 void BilliardsApplication::add_tournament_player() {
+  if (!validate_view_field(View::tournament_setup, "tournament_player_name",
+                           StateKey::tournament_players_status))
+    return;
   std::string name;
   if (!get_view_text(View::tournament_setup, "tournament_player_name", &name)) {
     set_status(StateKey::tournament_players_status,
@@ -87,6 +90,11 @@ void BilliardsApplication::add_tournament_player() {
                   })) {
     set_status(StateKey::tournament_players_status,
                translated("Player names must be unique."));
+    return;
+  }
+  if (!reset_view_validation(View::tournament_setup)) {
+    set_status(StateKey::tournament_players_status,
+               translated("Unable to validate the form."));
     return;
   }
   tournament_players_.push_back(std::move(name));

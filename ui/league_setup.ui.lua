@@ -102,7 +102,7 @@ return {
                     {
                       type = "button",
                       text = "−",
-                      accessible_name = { message = "Remove player", context = "Player remove action" },
+                      accessible_name = { item = "remove_action" },
                       action = "league.player_remove",
                       arguments = { player_id = { key = true } },
                       style = "text",

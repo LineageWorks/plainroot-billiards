@@ -29,6 +29,22 @@ bool BilliardsApplication::validate_view(View view) {
   return valid != 0;
 }
 
+bool BilliardsApplication::validate_view_field(
+    View view, std::string_view binding, StateKey error_status) {
+  const auto index = static_cast<std::size_t>(view);
+  if (views_[index] == nullptr) return false;
+  uint32_t valid = 0;
+  std::array<char, 512> error{};
+  if (plainroot_toolkit_lua_view_validate_field_v1(
+          views_[index], binding.data(), static_cast<uint32_t>(binding.size()),
+          &valid, error.data(), error.size()) !=
+      PLAINROOT_TOOLKIT_LUA_RESULT_OK) {
+    set_status(error_status, translated("Unable to validate the form."));
+    return false;
+  }
+  return valid != 0;
+}
+
 bool BilliardsApplication::get_view_text(View view, std::string_view binding,
                                          std::string* value) const {
   if (value == nullptr) return false;

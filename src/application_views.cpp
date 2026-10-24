@@ -103,19 +103,21 @@ bool BilliardsApplication::create_page(View view, uint32_t destination_id,
   switch (view) {
     case View::league_setup:
       initial_collections.emplace_back("league_players",
-                                       std::initializer_list<std::string_view>{"name"});
+                                       std::initializer_list<std::string_view>{"name", "remove_action"});
       break;
     case View::league_matches:
       initial_collections.emplace_back(
           "league_active_matches",
           std::initializer_list<std::string_view>{"player_a", "score_a",
                                                    "separator", "score_b",
-                                                   "player_b"});
+                                                   "player_b", "action_a",
+                                                   "action_b"});
       initial_collections.emplace_back(
           "league_completed_matches",
           std::initializer_list<std::string_view>{"player_a", "score_a",
                                                    "separator", "score_b",
-                                                   "player_b"});
+                                                   "player_b", "action_a",
+                                                   "action_b"});
       break;
     case View::league_standings:
       initial_collections.emplace_back(
@@ -127,14 +129,15 @@ bool BilliardsApplication::create_page(View view, uint32_t destination_id,
     case View::tournament_setup:
       initial_collections.emplace_back(
           "tournament_players",
-          std::initializer_list<std::string_view>{"name"});
+          std::initializer_list<std::string_view>{"name", "remove_action"});
       break;
     case View::tournament_bracket:
       initial_collections.emplace_back(
           "tournament_active_matches",
           std::initializer_list<std::string_view>{"player_a", "score_a",
                                                    "separator", "score_b",
-                                                   "player_b"});
+                                                   "player_b", "action_a",
+                                                   "action_b"});
       initial_collections.emplace_back(
           "tournament_completed_matches",
           std::initializer_list<std::string_view>{"player_a", "score_a",

@@ -73,6 +73,7 @@ return {
                                 {
                                   type = "button",
                                   text = { item = "player_a" },
+                                  accessible_name = { item = "action_a" },
                                   action = "league.add_rack",
                                   arguments = { match_id = { key = true }, player_a = true },
                                   style = "tonal",
@@ -110,6 +111,7 @@ return {
                                 {
                                   type = "button",
                                   text = { item = "player_b" },
+                                  accessible_name = { item = "action_b" },
                                   action = "league.add_rack",
                                   arguments = { match_id = { key = true }, player_a = false },
                                   style = "tonal",
