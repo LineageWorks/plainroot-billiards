@@ -17,7 +17,7 @@ toolkit_lua_dep = dependency('plainroot-toolkit-lua', version: '>= 0.7.0')
 ui_dep = dependency('plainroot-ui', version: '>= 0.24.0')
 state_dep = dependency('plainroot-state', version: '>= 0.1.0')
 validation_dep = dependency('plainroot-validation', version: '>= 0.1.0')
-core_dep = dependency('plainroot-core', version: '>= 0.1.0')
+core_dep = dependency('plainroot-core', version: '>= 0.3.0')
 i18n_dep = dependency('plainroot-i18n', version: '>= 0.1.0')
 sqlite_dep = dependency('sqlite3')
 

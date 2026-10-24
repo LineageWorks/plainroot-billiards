@@ -1,13 +1,12 @@
 #include "application.hpp"
 
 #include <plainroot/i18n/i18n.h>
+#include <plainroot/core/filesystem.hpp>
 #include <plainroot/toolkit/toolkit.h>
 #include <plainroot/ui/theme.h>
 #include <plainroot/ui/style.h>
 
 #include <array>
-#include <fstream>
-#include <iterator>
 #include <string>
 #include <string_view>
 
@@ -171,15 +170,16 @@ bool BilliardsApplication::create_ui_context(std::string* error) {
     assign_error(error, "Unable to create the billiards manager interface.");
     return false;
   }
-  std::ifstream stylesheet_file(ui_directory_ / "application.css",
-                                std::ios::binary);
-  if (!stylesheet_file) {
+  plainroot::core::filesystem::Buffer stylesheet_buffer;
+  const auto stylesheet_path = ui_directory_ / "application.css";
+  if (plainroot::core::filesystem::read_utf8(
+          stylesheet_path.native(), stylesheet_buffer,
+          {kMaximumStylesheetBytes}) != PLAINROOT_CORE_FS_OK) {
     assign_error(error, "Unable to create the billiards manager interface.");
     return false;
   }
-  std::string stylesheet(std::istreambuf_iterator<char>(stylesheet_file), {});
-  if (stylesheet_file.bad() || stylesheet.size() > kMaximumStylesheetBytes ||
-      plainroot_ui_context_set_stylesheet_v1(
+  const auto stylesheet = stylesheet_buffer.text();
+  if (plainroot_ui_context_set_stylesheet_v1(
           context_, stylesheet.data(), stylesheet.size()) !=
           PLAINROOT_UI_RESULT_OK) {
     assign_error(error, "Unable to create the billiards manager interface.");
