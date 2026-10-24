@@ -2,17 +2,21 @@
 set -Eeuo pipefail
 
 PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
-DESKTOP_DIR="${PLAINROOT_DESKTOP_ROOT:-$(cd -- "$PROJECT_DIR/../plainroot-desktop" && pwd -P)}"
+if [[ -f "$PROJECT_DIR/../scripts/workspace.sh" ]]; then
+  DEFAULT_DESKTOP_DIR="$(cd -- "$PROJECT_DIR/.." && pwd -P)"
+else
+  DEFAULT_DESKTOP_DIR="$(cd -- "$PROJECT_DIR/../plainroot-desktop" && pwd -P)"
+fi
+DESKTOP_DIR="${PLAINROOT_DESKTOP_ROOT:-$DEFAULT_DESKTOP_DIR}"
 WORKSPACE_SCRIPT="$DESKTOP_DIR/scripts/workspace.sh"
-BUILD_DIR="${PLAINROOT_BILLIARDS_BUILD_DIR:-$PROJECT_DIR/build}"
+BUILD_DIR="${PLAINROOT_BILLIARDS_BUILD_DIR:-$DESKTOP_DIR/build/plainroot-billiards}"
 
 if [[ ! -x "$WORKSPACE_SCRIPT" ]]; then
   printf 'error: PlainrootDE workspace script not found: %s\n' "$WORKSPACE_SCRIPT" >&2
   exit 1
 fi
 
-# Keep the focused consumer outside the desktop build list, but make sure its
-# shared libraries have build-tree package metadata before configuring it.
+# Ensure shared libraries have build-tree package metadata before configuring.
 "$WORKSPACE_SCRIPT" build-if-needed
 
 shopt -s nullglob

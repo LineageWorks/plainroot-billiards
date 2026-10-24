@@ -45,19 +45,21 @@ or networking.
 
 ## Build and run
 
-This consumer project lives beside `plainroot-desktop`. Build and run it from
-that workspace so Meson resolves the in-tree, uninstalled Plainroot libraries:
+This application is a Git submodule in the `plainroot-desktop` workspace. It
+is the workspace's primary Lua UI consumer and demonstrates using
+`plainroot-toolkit-lua` in a large application. Build and run it from the
+workspace so Meson resolves the in-tree, uninstalled Plainroot libraries:
 
 ```sh
-cd ../plainroot-desktop
 just build-billiards
-just run-billiards locale=system
+just run-billiards
 ```
 
-Select a shipped language with `locale=en`, `de`, `ru`, `ar`, or `he`. The app
-uses the existing shared locale selector in the desktop workspace's Justfile.
-The first build also builds the desktop workspace libraries if their build
-tree is incomplete. It does not install them to the host.
+Select a shipped language with `just --set locale ru run-billiards`; supported
+values are `system`, `en`, `de`, `ru`, `ar`, and `he`.
+The workspace builds and tests Billiards with the other projects. The default
+desktop stage excludes it; a later install strategy will let users choose
+whether to install it.
 
 By default, league data is stored in
 `$XDG_DATA_HOME/plainroot/billiards/league.sqlite3` and tournament data in

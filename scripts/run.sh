@@ -2,8 +2,13 @@
 set -Eeuo pipefail
 
 PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
-DESKTOP_DIR="${PLAINROOT_DESKTOP_ROOT:-$(cd -- "$PROJECT_DIR/../plainroot-desktop" && pwd -P)}"
-BUILD_DIR="${PLAINROOT_BILLIARDS_BUILD_DIR:-$PROJECT_DIR/build}"
+if [[ -f "$PROJECT_DIR/../scripts/workspace.sh" ]]; then
+  DEFAULT_DESKTOP_DIR="$(cd -- "$PROJECT_DIR/.." && pwd -P)"
+else
+  DEFAULT_DESKTOP_DIR="$(cd -- "$PROJECT_DIR/../plainroot-desktop" && pwd -P)"
+fi
+DESKTOP_DIR="${PLAINROOT_DESKTOP_ROOT:-$DEFAULT_DESKTOP_DIR}"
+BUILD_DIR="${PLAINROOT_BILLIARDS_BUILD_DIR:-$DESKTOP_DIR/build/plainroot-billiards}"
 LOCALE="${1:-system}"
 if (($#)); then shift; fi
 APP="$BUILD_DIR/plainroot-billiards"
