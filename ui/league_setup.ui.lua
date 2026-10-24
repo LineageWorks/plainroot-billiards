@@ -80,6 +80,7 @@ return {
                     text = { message = "Clear list", context = "Player clear action" },
                     action = "league.player_clear",
                     style = "text",
+                    visible_state_key = "league.has_players",
                   },
                 },
               },
@@ -127,6 +128,7 @@ return {
             text = { message = "Save league setup", context = "League save action" },
             action = "league.save_setup",
             style = "filled",
+            enabled_state_key = "league.can_save",
           },
           {
             type = "label",

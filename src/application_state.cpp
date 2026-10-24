@@ -9,7 +9,7 @@
 namespace plainroot::billiards {
 namespace {
 
-constexpr std::array<const char*, 16> kStateNames{{"league.racks",
+constexpr std::array<const char*, 20> kStateNames{{"league.racks",
                  "league.round",
                  "league.setup_status",
                  "league.matches_status",
@@ -24,7 +24,11 @@ constexpr std::array<const char*, 16> kStateNames{{"league.racks",
                  "tournament.champion",
                  "open_match.score_a",
                  "open_match.score_b",
-                 "open_match.status"}};
+                 "open_match.status",
+                 "league.has_players",
+                 "league.can_save",
+                 "tournament.has_players",
+                 "tournament.can_save"}};
 
 std::string_view translated(const char* message) {
   if (message == nullptr || message[0] == '\0') return {};
@@ -44,13 +48,15 @@ bool BilliardsApplication::create_state(std::string* error) {
     definitions[index].struct_size = sizeof(definitions[index]);
     definitions[index].name = kStateNames[index];
     definitions[index].name_size = std::char_traits<char>::length(kStateNames[index]);
-    definitions[index].type =
-        index == static_cast<std::size_t>(StateKey::league_racks) ||
-                index == static_cast<std::size_t>(StateKey::league_round) ||
-                index == static_cast<std::size_t>(StateKey::tournament_racks) ||
-                index == static_cast<std::size_t>(StateKey::tournament_round)
-            ? PLAINROOT_STATE_VALUE_F64
-            : PLAINROOT_STATE_VALUE_TEXT;
+    if (index == static_cast<std::size_t>(StateKey::league_racks) ||
+        index == static_cast<std::size_t>(StateKey::league_round) ||
+        index == static_cast<std::size_t>(StateKey::tournament_racks) ||
+        index == static_cast<std::size_t>(StateKey::tournament_round))
+      definitions[index].type = PLAINROOT_STATE_VALUE_F64;
+    else if (index >= static_cast<std::size_t>(StateKey::league_has_players))
+      definitions[index].type = PLAINROOT_STATE_VALUE_BOOL;
+    else
+      definitions[index].type = PLAINROOT_STATE_VALUE_TEXT;
   }
 
   if (plainroot_state_store_create_v1(definitions.data(), definitions.size(),
@@ -100,7 +106,11 @@ bool BilliardsApplication::create_state(std::string* error) {
          initial(StateKey::tournament_champion, "") &&
          initial(StateKey::open_match_score_a, "0") &&
          initial(StateKey::open_match_score_b, "0") &&
-         initial(StateKey::open_match_status, "");
+         initial(StateKey::open_match_status, "") &&
+         set_state_booleans(StateKey::league_has_players, false,
+                            StateKey::league_can_save, false) &&
+         set_state_booleans(StateKey::tournament_has_players, false,
+                            StateKey::tournament_can_save, false);
   if (!initialized && error != nullptr)
     *error = translated("Unable to initialize application state.");
   return initialized;
@@ -161,6 +171,46 @@ bool BilliardsApplication::set_state_number(StateKey key, double value) {
                                                                  &revision)
                           : set;
   if (set != PLAINROOT_STATE_OK)
+    (void)plainroot_state_transaction_abort_v1(transaction);
+  plainroot_state_transaction_release_v1(transaction);
+  return commit == PLAINROOT_STATE_OK || commit == PLAINROOT_STATE_UNCHANGED;
+}
+
+bool BilliardsApplication::set_state_booleans(StateKey first_key,
+                                              bool first_value,
+                                              StateKey second_key,
+                                              bool second_value) {
+  if (state_store_ == nullptr) return false;
+  plainroot_state_snapshot* snapshot = nullptr;
+  if (plainroot_state_store_acquire_snapshot_v1(state_store_, &snapshot) !=
+          PLAINROOT_STATE_OK ||
+      snapshot == nullptr)
+    return false;
+  plainroot_state_transaction* transaction = nullptr;
+  const auto begin = plainroot_state_transaction_begin_v1(snapshot, &transaction);
+  plainroot_state_snapshot_release_v1(snapshot);
+  if (begin != PLAINROOT_STATE_OK || transaction == nullptr) return false;
+
+  plainroot_state_value_v1 state_value{};
+  state_value.struct_size = sizeof(state_value);
+  state_value.type = PLAINROOT_STATE_VALUE_BOOL;
+  state_value.as.boolean = first_value ? 1U : 0U;
+  const auto set_first = plainroot_state_transaction_set_v1(
+      transaction, state_keys_[static_cast<std::size_t>(first_key)],
+      &state_value);
+  state_value.as.boolean = second_value ? 1U : 0U;
+  const auto set_second = set_first == PLAINROOT_STATE_OK
+                              ? plainroot_state_transaction_set_v1(
+                                    transaction,
+                                    state_keys_[static_cast<std::size_t>(second_key)],
+                                    &state_value)
+                              : set_first;
+  uint64_t revision = 0;
+  const auto commit = set_second == PLAINROOT_STATE_OK
+                          ? plainroot_state_transaction_commit_v1(transaction,
+                                                                 &revision)
+                          : set_second;
+  if (set_second != PLAINROOT_STATE_OK)
     (void)plainroot_state_transaction_abort_v1(transaction);
   plainroot_state_transaction_release_v1(transaction);
   return commit == PLAINROOT_STATE_OK || commit == PLAINROOT_STATE_UNCHANGED;

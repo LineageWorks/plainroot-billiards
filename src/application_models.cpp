@@ -215,6 +215,10 @@ void BilliardsApplication::update_player_collections() {
 }
 
 void BilliardsApplication::update_league_players() {
+  (void)set_state_booleans(StateKey::league_has_players,
+                           !league_players_.empty(),
+                           StateKey::league_can_save,
+                           league_players_.size() >= 2);
   TextCollection league("league_players", {"name", "remove_action"});
   for (std::size_t index = 0; index < league_players_.size(); ++index)
     league.add(static_cast<uint64_t>(index + 1),
@@ -226,6 +230,10 @@ void BilliardsApplication::update_league_players() {
 }
 
 void BilliardsApplication::update_tournament_players() {
+  (void)set_state_booleans(StateKey::tournament_has_players,
+                           !tournament_players_.empty(),
+                           StateKey::tournament_can_save,
+                           tournament_players_.size() >= 2);
   TextCollection tournament("tournament_players", {"name", "remove_action"});
   for (std::size_t index = 0; index < tournament_players_.size(); ++index)
     tournament.add(static_cast<uint64_t>(index + 1),

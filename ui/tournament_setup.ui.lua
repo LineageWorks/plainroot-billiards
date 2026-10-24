@@ -110,6 +110,7 @@ return {
                     text = { message = "Clear list", context = "Player clear action" },
                     action = "tournament.player_clear",
                     style = "text",
+                    visible_state_key = "tournament.has_players",
                   },
                 },
               },
@@ -164,6 +165,7 @@ return {
             text = { message = "Save tournament settings", context = "Tournament save action" },
             action = "tournament.save_setup",
             style = "filled",
+            enabled_state_key = "tournament.can_save",
           },
           {
             type = "label",

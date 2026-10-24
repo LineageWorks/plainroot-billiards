@@ -59,6 +59,10 @@ class BilliardsApplication final {
     open_match_score_a,
     open_match_score_b,
     open_match_status,
+    league_has_players,
+    league_can_save,
+    tournament_has_players,
+    tournament_can_save,
     count,
   };
 
@@ -126,6 +130,8 @@ class BilliardsApplication final {
 
   bool set_state_text(StateKey key, std::string_view value);
   bool set_state_number(StateKey key, double value);
+  bool set_state_booleans(StateKey first_key, bool first_value,
+                          StateKey second_key, bool second_value);
   bool get_state_text(StateKey key, std::string* value) const;
   bool get_state_number(StateKey key, double* value) const;
   bool reset_view_form(View view);
