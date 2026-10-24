@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-billiards 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-24 10:29+0300\n"
+"POT-Creation-Date: 2026-10-24 19:19+0300\n"
 "PO-Revision-Date: 2026-10-12 22:07+0300\n"
 "Last-Translator: PlainrootDE contributors\n"
 "Language-Team: Hebrew\n"
@@ -13,80 +13,93 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: src/main.cpp:53 src/translation_strings.cpp:130
-msgid "Usage: plainroot-billiards [--data-dir PATH] [--font FONT_PATH] [--shortcut-config PATH]"
-msgstr "שימוש: plainroot-billiards [--data-dir נתיב] [--font נתיב_גופן] [--shortcut-config נתיב]"
+msgid ""
+"Usage: plainroot-billiards [--data-dir PATH] [--font FONT_PATH] [--shortcut-"
+"config PATH]"
+msgstr ""
+"שימוש: plainroot-billiards [--data-dir נתיב] [--font נתיב_גופן] [--shortcut-"
+"config נתיב]"
 
-#: src/application_shortcuts.cpp:210
-msgid "Show help"
-msgstr "הצגת העזרה"
+#: src/main.cpp:88 src/translation_strings.cpp:131
+msgid "No home directory is available for billiards data."
+msgstr "לא זמינה תיקיית בית לשמירת נתוני הביליארד."
 
-#: src/application_shortcuts.cpp:210
-msgid "Show About information"
-msgstr "הצגת מידע על אודות"
-
-#: src/application_shortcuts.cpp:211
-msgid "Reload keyboard shortcuts"
-msgstr "טעינת קיצורי מקלדת מחדש"
-
-#: src/application_shortcuts.cpp:211 src/application_shortcuts.cpp:258
-msgid "Quit Billiards Manager"
-msgstr "יציאה ממנהל הביליארד"
-
-#: src/application_shortcuts.cpp:73
+#: src/application_shortcuts.cpp:32 src/shortcut_config.cpp:68
 msgid "Invalid shortcut chord."
 msgstr "צירוף מקשים לא תקין."
 
-#: src/application_shortcuts.cpp:146
-msgid "Unable to inspect shortcut configuration."
-msgstr "לא ניתן לבדוק את קובץ הגדרות קיצורי המקלדת."
-
-#: src/application_shortcuts.cpp:150
-msgid "Shortcut configuration is not a regular file."
-msgstr "קובץ הגדרות קיצורי המקלדת אינו קובץ רגיל."
-
-#: src/application_shortcuts.cpp:163
-msgid "Unable to load shortcut configuration."
-msgstr "לא ניתן לטעון את הגדרות קיצורי המקלדת."
-
-#: src/application_shortcuts.cpp:172
-msgid "Shortcut configuration validation failed."
-msgstr "אימות הגדרות קיצורי המקלדת נכשל."
-
-#: src/application_shortcuts.cpp:194
-msgid "Shortcut chords must be unique within the application."
-msgstr "צירופי המקשים באפליקציה חייבים להיות ייחודיים."
-
-#: src/application_shortcuts.cpp:233
-msgid "Unable to apply keyboard shortcuts."
-msgstr "לא ניתן להחיל את קיצורי המקלדת."
-
-#: src/application_shortcuts.cpp:253
-msgid "Help"
-msgstr "עזרה"
-
-#: src/application_shortcuts.cpp:256
-msgid "Reload shortcuts"
-msgstr "טעינת קיצורי דרך מחדש"
-
-#: src/application_shortcuts.cpp:260
-msgid "Edit shortcuts.lua, then press the reload shortcut to apply changes."
-msgstr "ערכו את shortcuts.lua, ואז לחצו על קיצור הטעינה מחדש כדי להחיל את השינויים."
-
-#: src/application_shortcuts.cpp:261
-msgid "Keyboard shortcuts"
-msgstr "קיצורי מקלדת"
-
-#: src/application_shortcuts.cpp:282
-msgid "Unable to show the Help dialog."
-msgstr "לא ניתן להציג את חלון העזרה."
-
-#: src/application_shortcuts.cpp:122
+#: src/application_shortcuts.cpp:70
 msgid "Unable to complete the keyboard shortcut action."
 msgstr "לא ניתן להשלים את פעולת קיצור המקלדת."
 
-#: src/main.cpp:80 src/translation_strings.cpp:131
-msgid "No home directory is available for billiards data."
-msgstr "לא זמינה תיקיית בית לשמירת נתוני הביליארד."
+#: src/application_shortcuts.cpp:89
+msgid "Show help"
+msgstr "הצגת העזרה"
+
+#: src/application_shortcuts.cpp:89
+msgid "Show About information"
+msgstr "הצגת מידע על אודות"
+
+#: src/application_shortcuts.cpp:90
+msgid "Reload keyboard shortcuts"
+msgstr "טעינת קיצורי מקלדת מחדש"
+
+#: src/application_shortcuts.cpp:90 src/application_shortcuts.cpp:139
+msgid "Quit Billiards Manager"
+msgstr "יציאה ממנהל הביליארד"
+
+#: src/application_shortcuts.cpp:112
+msgid "Unable to apply keyboard shortcuts."
+msgstr "לא ניתן להחיל את קיצורי המקלדת."
+
+#: src/application_shortcuts.cpp:134
+msgid "Help"
+msgstr "עזרה"
+
+#: src/application_shortcuts.cpp:135 src/translation_strings.cpp:133
+msgid "About"
+msgstr "מידע"
+
+#: src/application_shortcuts.cpp:137
+msgid "Reload shortcuts"
+msgstr "טעינת קיצורי דרך מחדש"
+
+#: src/application_shortcuts.cpp:141
+msgid "Edit shortcuts.lua, then press the reload shortcut to apply changes."
+msgstr ""
+"ערכו את shortcuts.lua, ואז לחצו על קיצור הטעינה מחדש כדי להחיל את השינויים."
+
+#: src/application_shortcuts.cpp:142
+msgid "Keyboard shortcuts"
+msgstr "קיצורי מקלדת"
+
+#: src/application_shortcuts.cpp:143 src/translation_strings.cpp:134
+msgid "Close"
+msgstr "סגור"
+
+#: src/application_shortcuts.cpp:163
+msgid "Unable to show the Help dialog."
+msgstr "לא ניתן להציג את חלון העזרה."
+
+#: src/shortcut_config.cpp:98
+msgid "Unable to inspect shortcut configuration."
+msgstr "לא ניתן לבדוק את קובץ הגדרות קיצורי המקלדת."
+
+#: src/shortcut_config.cpp:102
+msgid "Shortcut configuration is not a regular file."
+msgstr "קובץ הגדרות קיצורי המקלדת אינו קובץ רגיל."
+
+#: src/shortcut_config.cpp:115
+msgid "Unable to load shortcut configuration."
+msgstr "לא ניתן לטעון את הגדרות קיצורי המקלדת."
+
+#: src/shortcut_config.cpp:124
+msgid "Shortcut configuration validation failed."
+msgstr "אימות הגדרות קיצורי המקלדת נכשל."
+
+#: src/shortcut_config.cpp:146
+msgid "Shortcut chords must be unique within the application."
+msgstr "צירופי המקשים באפליקציה חייבים להיות ייחודיים."
 
 #: src/translation_strings.cpp:6
 msgid "Billiards Manager"
@@ -171,14 +184,6 @@ msgstr "פתיחת הניווט"
 #: src/translation_strings.cpp:25
 msgid "Close navigation"
 msgstr "סגירת הניווט"
-
-#: src/translation_strings.cpp:133
-msgid "About"
-msgstr "מידע"
-
-#: src/translation_strings.cpp:134
-msgid "Close"
-msgstr "סגור"
 
 #: src/translation_strings.cpp:26
 msgid "Home"

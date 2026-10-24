@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-billiards 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-24 10:29+0300\n"
+"POT-Creation-Date: 2026-10-24 19:19+0300\n"
 "PO-Revision-Date: 2026-10-12 22:07+0300\n"
 "Last-Translator: PlainrootDE contributors\n"
 "Language-Team: Arabic\n"
@@ -14,80 +14,92 @@ msgstr ""
 "&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 #: src/main.cpp:53 src/translation_strings.cpp:130
-msgid "Usage: plainroot-billiards [--data-dir PATH] [--font FONT_PATH] [--shortcut-config PATH]"
-msgstr "الاستخدام: plainroot-billiards [--data-dir المسار] [--font مسار_الخط] [--shortcut-config المسار]"
+msgid ""
+"Usage: plainroot-billiards [--data-dir PATH] [--font FONT_PATH] [--shortcut-"
+"config PATH]"
+msgstr ""
+"الاستخدام: plainroot-billiards [--data-dir المسار] [--font مسار_الخط] [--"
+"shortcut-config المسار]"
 
-#: src/application_shortcuts.cpp:210
-msgid "Show help"
-msgstr "عرض المساعدة"
+#: src/main.cpp:88 src/translation_strings.cpp:131
+msgid "No home directory is available for billiards data."
+msgstr "لا يتوفر مجلد المنزل لحفظ بيانات البلياردو."
 
-#: src/application_shortcuts.cpp:210
-msgid "Show About information"
-msgstr "عرض معلومات حول التطبيق"
-
-#: src/application_shortcuts.cpp:211
-msgid "Reload keyboard shortcuts"
-msgstr "إعادة تحميل اختصارات لوحة المفاتيح"
-
-#: src/application_shortcuts.cpp:211 src/application_shortcuts.cpp:258
-msgid "Quit Billiards Manager"
-msgstr "إنهاء مدير البلياردو"
-
-#: src/application_shortcuts.cpp:73
+#: src/application_shortcuts.cpp:32 src/shortcut_config.cpp:68
 msgid "Invalid shortcut chord."
 msgstr "اختصار لوحة المفاتيح غير صالح."
 
-#: src/application_shortcuts.cpp:146
-msgid "Unable to inspect shortcut configuration."
-msgstr "تعذّر فحص إعدادات اختصارات لوحة المفاتيح."
-
-#: src/application_shortcuts.cpp:150
-msgid "Shortcut configuration is not a regular file."
-msgstr "ملف إعدادات الاختصارات ليس ملفًا عاديًا."
-
-#: src/application_shortcuts.cpp:163
-msgid "Unable to load shortcut configuration."
-msgstr "تعذّر تحميل إعدادات اختصارات لوحة المفاتيح."
-
-#: src/application_shortcuts.cpp:172
-msgid "Shortcut configuration validation failed."
-msgstr "فشل التحقق من صحة إعدادات الاختصارات."
-
-#: src/application_shortcuts.cpp:194
-msgid "Shortcut chords must be unique within the application."
-msgstr "يجب أن تكون اختصارات لوحة المفاتيح فريدة داخل التطبيق."
-
-#: src/application_shortcuts.cpp:233
-msgid "Unable to apply keyboard shortcuts."
-msgstr "تعذّر تطبيق اختصارات لوحة المفاتيح."
-
-#: src/application_shortcuts.cpp:253
-msgid "Help"
-msgstr "المساعدة"
-
-#: src/application_shortcuts.cpp:256
-msgid "Reload shortcuts"
-msgstr "إعادة تحميل الاختصارات"
-
-#: src/application_shortcuts.cpp:260
-msgid "Edit shortcuts.lua, then press the reload shortcut to apply changes."
-msgstr "عدّل ملف shortcuts.lua، ثم اضغط اختصار إعادة التحميل لتطبيق التغييرات."
-
-#: src/application_shortcuts.cpp:261
-msgid "Keyboard shortcuts"
-msgstr "اختصارات لوحة المفاتيح"
-
-#: src/application_shortcuts.cpp:282
-msgid "Unable to show the Help dialog."
-msgstr "تعذّر عرض مربع المساعدة."
-
-#: src/application_shortcuts.cpp:122
+#: src/application_shortcuts.cpp:70
 msgid "Unable to complete the keyboard shortcut action."
 msgstr "تعذّر تنفيذ إجراء اختصار لوحة المفاتيح."
 
-#: src/main.cpp:80 src/translation_strings.cpp:131
-msgid "No home directory is available for billiards data."
-msgstr "لا يتوفر مجلد المنزل لحفظ بيانات البلياردو."
+#: src/application_shortcuts.cpp:89
+msgid "Show help"
+msgstr "عرض المساعدة"
+
+#: src/application_shortcuts.cpp:89
+msgid "Show About information"
+msgstr "عرض معلومات حول التطبيق"
+
+#: src/application_shortcuts.cpp:90
+msgid "Reload keyboard shortcuts"
+msgstr "إعادة تحميل اختصارات لوحة المفاتيح"
+
+#: src/application_shortcuts.cpp:90 src/application_shortcuts.cpp:139
+msgid "Quit Billiards Manager"
+msgstr "إنهاء مدير البلياردو"
+
+#: src/application_shortcuts.cpp:112
+msgid "Unable to apply keyboard shortcuts."
+msgstr "تعذّر تطبيق اختصارات لوحة المفاتيح."
+
+#: src/application_shortcuts.cpp:134
+msgid "Help"
+msgstr "المساعدة"
+
+#: src/application_shortcuts.cpp:135 src/translation_strings.cpp:133
+msgid "About"
+msgstr "حول"
+
+#: src/application_shortcuts.cpp:137
+msgid "Reload shortcuts"
+msgstr "إعادة تحميل الاختصارات"
+
+#: src/application_shortcuts.cpp:141
+msgid "Edit shortcuts.lua, then press the reload shortcut to apply changes."
+msgstr "عدّل ملف shortcuts.lua، ثم اضغط اختصار إعادة التحميل لتطبيق التغييرات."
+
+#: src/application_shortcuts.cpp:142
+msgid "Keyboard shortcuts"
+msgstr "اختصارات لوحة المفاتيح"
+
+#: src/application_shortcuts.cpp:143 src/translation_strings.cpp:134
+msgid "Close"
+msgstr "إغلاق"
+
+#: src/application_shortcuts.cpp:163
+msgid "Unable to show the Help dialog."
+msgstr "تعذّر عرض مربع المساعدة."
+
+#: src/shortcut_config.cpp:98
+msgid "Unable to inspect shortcut configuration."
+msgstr "تعذّر فحص إعدادات اختصارات لوحة المفاتيح."
+
+#: src/shortcut_config.cpp:102
+msgid "Shortcut configuration is not a regular file."
+msgstr "ملف إعدادات الاختصارات ليس ملفًا عاديًا."
+
+#: src/shortcut_config.cpp:115
+msgid "Unable to load shortcut configuration."
+msgstr "تعذّر تحميل إعدادات اختصارات لوحة المفاتيح."
+
+#: src/shortcut_config.cpp:124
+msgid "Shortcut configuration validation failed."
+msgstr "فشل التحقق من صحة إعدادات الاختصارات."
+
+#: src/shortcut_config.cpp:146
+msgid "Shortcut chords must be unique within the application."
+msgstr "يجب أن تكون اختصارات لوحة المفاتيح فريدة داخل التطبيق."
 
 #: src/translation_strings.cpp:6
 msgid "Billiards Manager"
@@ -172,14 +184,6 @@ msgstr "فتح التنقل"
 #: src/translation_strings.cpp:25
 msgid "Close navigation"
 msgstr "إغلاق التنقل"
-
-#: src/translation_strings.cpp:133
-msgid "About"
-msgstr "حول"
-
-#: src/translation_strings.cpp:134
-msgid "Close"
-msgstr "إغلاق"
 
 #: src/translation_strings.cpp:26
 msgid "Home"

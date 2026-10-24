@@ -74,6 +74,19 @@ test(
   env: {'LD_LIBRARY_PATH': meson.current_build_dir() / '../plainroot-toolkit'},
 )
 
+billiards_shortcut_config_test = executable(
+  'plainroot-billiards-shortcut-config-test',
+  ['tests/shortcut_config_test.cpp', 'src/shortcut_config.cpp'],
+  dependencies: [toolkit_dep, core_dep, i18n_dep, config_dep],
+  include_directories: include_directories('src'),
+  install: false,
+)
+test(
+  'Billiards shortcut config transaction',
+  billiards_shortcut_config_test,
+  env: {'LD_LIBRARY_PATH': meson.current_build_dir() / '../plainroot-toolkit'},
+)
+
 executable(
   'plainroot-billiards',
   [
@@ -89,6 +102,7 @@ executable(
     'src/application_tournament.cpp',
     'src/application_scoring.cpp',
     'src/application_shortcuts.cpp',
+    'src/shortcut_config.cpp',
     'src/translation_strings.cpp',
     'src/store.cpp',
     'src/schedule.cpp',

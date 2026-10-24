@@ -15,6 +15,7 @@
 #include <vector>
 
 #include "league.hpp"
+#include "shortcut_config.hpp"
 #include "store.hpp"
 #include "tournament.hpp"
 
@@ -71,12 +72,6 @@ class BilliardsApplication final {
 
   struct PendingAction;
   struct PendingRefresh;
-  struct ShortcutSettings {
-    std::string help = "F1";
-    std::string about = "Ctrl+Shift+A";
-    std::string reload = "Ctrl+Shift+R";
-    std::string quit = "Ctrl+Q";
-  };
   struct AppBarActionBinding {
     BilliardsApplication* application = nullptr;
     std::string action_id;
@@ -90,9 +85,7 @@ class BilliardsApplication final {
   bool create_window(std::string* error);
   bool initialize_shortcuts(std::string* error);
   bool reload_shortcuts(std::string* error);
-  bool load_shortcut_settings(ShortcutSettings* settings,
-                              std::string* error) const;
-  bool apply_shortcut_settings(const ShortcutSettings& settings,
+  bool apply_shortcut_settings(const internal::ShortcutSettings& settings,
                                std::string* error);
   bool load_application_manifest(std::string* error);
   bool create_view(View view, const char* resource_id,
@@ -215,7 +208,7 @@ class BilliardsApplication final {
   std::vector<std::pair<std::string, uint32_t>> route_destination_ids_;
   std::vector<AppBarActionBinding> app_bar_action_bindings_;
   plainroot_ui_widget* about_dialog_ = nullptr;
-  ShortcutSettings active_shortcuts_;
+  internal::ShortcutSettings active_shortcuts_;
 
   std::vector<std::string> league_players_;
   std::vector<std::string> tournament_players_;
