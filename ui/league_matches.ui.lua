@@ -32,13 +32,6 @@ return {
             spacing = 8,
             children = {
               {
-                type = "button",
-                text = { message = "Previous", context = "League round navigation" },
-                action = "league.round_previous",
-                style = "text",
-                flex = 1,
-              },
-              {
                 type = "number_stepper",
                 text = { message = "Round", context = "League round selector" },
                 min = 1,
@@ -47,13 +40,6 @@ return {
                 value = 1,
                 binding = "league_round",
                 state_key = "league.round",
-                flex = 1,
-              },
-              {
-                type = "button",
-                text = { message = "Next", context = "League round navigation" },
-                action = "league.round_next",
-                style = "text",
                 flex = 1,
               },
             },

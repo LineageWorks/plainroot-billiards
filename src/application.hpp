@@ -123,7 +123,6 @@ class BilliardsApplication final {
   void add_rack(bool tournament, uint64_t match_id, bool player_a);
   void remove_player(bool tournament, uint64_t player_id);
   void clear_players(bool tournament);
-  void change_round(bool tournament, int delta);
   bool validate_roster(const std::vector<std::string>& names,
                        bool tournament, std::string* status) const;
 

@@ -70,21 +70,6 @@ void BilliardsApplication::add_rack(bool tournament, uint64_t match_id,
   }
 }
 
-void BilliardsApplication::change_round(bool tournament, int delta) {
-  const auto key = tournament ? StateKey::tournament_round : StateKey::league_round;
-  const uint32_t maximum = std::max(
-      1u, tournament ? tournament_round_count_ : league_round_count_);
-  double value = 1.0;
-  (void)get_state_number(key, &value);
-  value = std::clamp(std::floor(value) + static_cast<double>(delta), 1.0,
-                     static_cast<double>(maximum));
-  (void)set_state_number(key, value);
-  if (tournament)
-    update_tournament_matches();
-  else
-    update_league_matches();
-}
-
 void BilliardsApplication::set_storage_error(StateKey key,
                                              const std::string& detail) {
   const std::string format(translated("Storage error: %s"));

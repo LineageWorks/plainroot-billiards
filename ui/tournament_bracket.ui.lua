@@ -32,13 +32,6 @@ return {
             spacing = 8,
             children = {
               {
-                type = "button",
-                text = { message = "Previous", context = "Tournament round navigation" },
-                action = "tournament.round_previous",
-                style = "text",
-                flex = 1,
-              },
-              {
                 type = "number_stepper",
                 text = { message = "Round", context = "Tournament round selector" },
                 min = 1,
@@ -47,13 +40,6 @@ return {
                 value = 1,
                 binding = "tournament_round",
                 state_key = "tournament.round",
-                flex = 1,
-              },
-              {
-                type = "button",
-                text = { message = "Next", context = "Tournament round navigation" },
-                action = "tournament.round_next",
-                style = "text",
                 flex = 1,
               },
             },

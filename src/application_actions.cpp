@@ -58,10 +58,6 @@ constexpr ActionDefinition kActions[]{
      sizeof("league.save_setup") - 1, nullptr, 0},
     {sizeof(ActionDefinition), "league.generate_schedule",
      sizeof("league.generate_schedule") - 1, nullptr, 0},
-    {sizeof(ActionDefinition), "league.round_previous",
-     sizeof("league.round_previous") - 1, nullptr, 0},
-    {sizeof(ActionDefinition), "league.round_next",
-     sizeof("league.round_next") - 1, nullptr, 0},
     {sizeof(ActionDefinition), "league.add_rack",
      sizeof("league.add_rack") - 1, kMatchRackArguments, 2},
     {sizeof(ActionDefinition), "tournament.player_add",
@@ -74,10 +70,6 @@ constexpr ActionDefinition kActions[]{
      sizeof("tournament.save_setup") - 1, nullptr, 0},
     {sizeof(ActionDefinition), "tournament.generate_bracket",
      sizeof("tournament.generate_bracket") - 1, nullptr, 0},
-    {sizeof(ActionDefinition), "tournament.round_previous",
-     sizeof("tournament.round_previous") - 1, nullptr, 0},
-    {sizeof(ActionDefinition), "tournament.round_next",
-     sizeof("tournament.round_next") - 1, nullptr, 0},
     {sizeof(ActionDefinition), "tournament.add_rack",
      sizeof("tournament.add_rack") - 1, kMatchRackArguments, 2},
 };
@@ -217,10 +209,6 @@ void BilliardsApplication::execute_action(std::string_view action,
     save_league_setup();
   } else if (action == "league.generate_schedule") {
     generate_league_schedule();
-  } else if (action == "league.round_previous") {
-    change_round(false, -1);
-  } else if (action == "league.round_next") {
-    change_round(false, 1);
   } else if (action == "league.add_rack") {
     add_rack(false, id, flag);
   } else if (action == "tournament.player_add") {
@@ -233,10 +221,6 @@ void BilliardsApplication::execute_action(std::string_view action,
     save_tournament_setup();
   } else if (action == "tournament.generate_bracket") {
     generate_tournament_bracket();
-  } else if (action == "tournament.round_previous") {
-    change_round(true, -1);
-  } else if (action == "tournament.round_next") {
-    change_round(true, 1);
   } else if (action == "tournament.add_rack") {
     add_rack(true, id, flag);
   }
