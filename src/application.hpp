@@ -24,7 +24,8 @@ class BilliardsApplication final {
  public:
   BilliardsApplication(Store* league_store, TournamentStore* tournament_store,
                        std::filesystem::path ui_directory,
-                       std::string font_path, std::string language_tag);
+                       std::string font_path, std::string language_tag,
+                       std::filesystem::path shortcut_config_path = {});
   ~BilliardsApplication();
   BilliardsApplication(const BilliardsApplication&) = delete;
   BilliardsApplication& operator=(const BilliardsApplication&) = delete;
@@ -70,6 +71,12 @@ class BilliardsApplication final {
 
   struct PendingAction;
   struct PendingRefresh;
+  struct ShortcutSettings {
+    std::string help = "F1";
+    std::string about = "Ctrl+Shift+A";
+    std::string reload = "Ctrl+Shift+R";
+    std::string quit = "Ctrl+Q";
+  };
   struct AppBarActionBinding {
     BilliardsApplication* application = nullptr;
     std::string action_id;
@@ -81,6 +88,12 @@ class BilliardsApplication final {
   bool load_saved_data(std::string* error);
   bool create_views(std::string* error);
   bool create_window(std::string* error);
+  bool initialize_shortcuts(std::string* error);
+  bool reload_shortcuts(std::string* error);
+  bool load_shortcut_settings(ShortcutSettings* settings,
+                              std::string* error) const;
+  bool apply_shortcut_settings(const ShortcutSettings& settings,
+                               std::string* error);
   bool load_application_manifest(std::string* error);
   bool create_view(View view, const char* resource_id,
                    plainroot_ui_widget* parent,
@@ -107,6 +120,18 @@ class BilliardsApplication final {
                              uint32_t value_length);
   static void number_changed(void* user_data, const char* binding_id,
                              uint32_t binding_id_length, double value);
+  static void help_shortcut_activated(
+      void* user_data, plainroot_toolkit_application* application,
+      plainroot_toolkit_window* window, const char* action_id);
+  static void about_shortcut_activated(
+      void* user_data, plainroot_toolkit_application* application,
+      plainroot_toolkit_window* window, const char* action_id);
+  static void reload_shortcuts_activated(
+      void* user_data, plainroot_toolkit_application* application,
+      plainroot_toolkit_window* window, const char* action_id);
+  static void quit_shortcut_activated(
+      void* user_data, plainroot_toolkit_application* application,
+      plainroot_toolkit_window* window, const char* action_id);
 
   void execute_action(std::string_view action, uint64_t id, bool flag);
   void on_string_changed(std::string_view binding_id,
@@ -159,10 +184,12 @@ class BilliardsApplication final {
   void set_storage_error(StateKey key, const std::string& detail);
   void activate_view(uint32_t destination);
   void show_about_dialog();
+  void show_help_dialog(plainroot_toolkit_window* window);
 
   Store* league_store_ = nullptr;
   TournamentStore* tournament_store_ = nullptr;
   std::filesystem::path ui_directory_;
+  std::filesystem::path shortcut_config_path_;
   std::string font_path_;
   std::string language_tag_;
   plainroot_toolkit_lua_application_manifest* manifest_ = nullptr;
@@ -188,6 +215,7 @@ class BilliardsApplication final {
   std::vector<std::pair<std::string, uint32_t>> route_destination_ids_;
   std::vector<AppBarActionBinding> app_bar_action_bindings_;
   plainroot_ui_widget* about_dialog_ = nullptr;
+  ShortcutSettings active_shortcuts_;
 
   std::vector<std::string> league_players_;
   std::vector<std::string> tournament_players_;

@@ -17,8 +17,76 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/main.cpp:47 src/translation_strings.cpp:130
-msgid "Usage: plainroot-billiards [--data-dir PATH] [--font FONT_PATH]"
+#: src/main.cpp:53 src/translation_strings.cpp:130
+msgid "Usage: plainroot-billiards [--data-dir PATH] [--font FONT_PATH] [--shortcut-config PATH]"
+msgstr ""
+
+#: src/application_shortcuts.cpp:210
+msgid "Show help"
+msgstr ""
+
+#: src/application_shortcuts.cpp:210
+msgid "Show About information"
+msgstr ""
+
+#: src/application_shortcuts.cpp:211
+msgid "Reload keyboard shortcuts"
+msgstr ""
+
+#: src/application_shortcuts.cpp:211 src/application_shortcuts.cpp:258
+msgid "Quit Billiards Manager"
+msgstr ""
+
+#: src/application_shortcuts.cpp:73
+msgid "Invalid shortcut chord."
+msgstr ""
+
+#: src/application_shortcuts.cpp:146
+msgid "Unable to inspect shortcut configuration."
+msgstr ""
+
+#: src/application_shortcuts.cpp:150
+msgid "Shortcut configuration is not a regular file."
+msgstr ""
+
+#: src/application_shortcuts.cpp:163
+msgid "Unable to load shortcut configuration."
+msgstr ""
+
+#: src/application_shortcuts.cpp:172
+msgid "Shortcut configuration validation failed."
+msgstr ""
+
+#: src/application_shortcuts.cpp:194
+msgid "Shortcut chords must be unique within the application."
+msgstr ""
+
+#: src/application_shortcuts.cpp:233
+msgid "Unable to apply keyboard shortcuts."
+msgstr ""
+
+#: src/application_shortcuts.cpp:253
+msgid "Help"
+msgstr ""
+
+#: src/application_shortcuts.cpp:256
+msgid "Reload shortcuts"
+msgstr ""
+
+#: src/application_shortcuts.cpp:260
+msgid "Edit shortcuts.lua, then press the reload shortcut to apply changes."
+msgstr ""
+
+#: src/application_shortcuts.cpp:261
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#: src/application_shortcuts.cpp:282
+msgid "Unable to show the Help dialog."
+msgstr ""
+
+#: src/application_shortcuts.cpp:122
+msgid "Unable to complete the keyboard shortcut action."
 msgstr ""
 
 #: src/main.cpp:80 src/translation_strings.cpp:131

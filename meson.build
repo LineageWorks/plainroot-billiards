@@ -12,13 +12,14 @@ project(
   ],
 )
 
-toolkit_dep = dependency('plainroot-toolkit', version: '>= 0.17.0')
+toolkit_dep = dependency('plainroot-toolkit', version: '>= 0.19.0')
 toolkit_lua_dep = dependency('plainroot-toolkit-lua', version: '>= 0.7.0')
 ui_dep = dependency('plainroot-ui', version: '>= 0.24.0')
 state_dep = dependency('plainroot-state', version: '>= 0.1.0')
 validation_dep = dependency('plainroot-validation', version: '>= 0.1.0')
 core_dep = dependency('plainroot-core', version: '>= 0.3.0')
 i18n_dep = dependency('plainroot-i18n', version: '>= 0.1.0')
+config_dep = dependency('plainroot-config', version: '>= 0.2.0')
 sqlite_dep = dependency('sqlite3')
 
 subdir('po')
@@ -54,6 +55,9 @@ install_data(ui_documents,
 install_data('ui/application.css',
   install_dir: join_paths(get_option('datadir'), 'plainroot-billiards', 'views'),
 )
+install_data('examples/shortcuts.lua',
+  install_dir: join_paths(get_option('datadir'), 'plainroot-billiards', 'examples'),
+)
 
 billiards_manifest_test = executable(
   'plainroot-billiards-manifest-test',
@@ -84,6 +88,7 @@ executable(
     'src/application_league.cpp',
     'src/application_tournament.cpp',
     'src/application_scoring.cpp',
+    'src/application_shortcuts.cpp',
     'src/translation_strings.cpp',
     'src/store.cpp',
     'src/schedule.cpp',
@@ -100,6 +105,7 @@ executable(
     validation_dep,
     core_dep,
     i18n_dep,
+    config_dep,
     sqlite_dep,
   ],
   install: true,

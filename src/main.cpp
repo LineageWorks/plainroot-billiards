@@ -50,7 +50,8 @@ std::filesystem::path ui_directory() {
 }
 
 void usage() {
-  std::puts(_("Usage: plainroot-billiards [--data-dir PATH] [--font FONT_PATH]"));
+  std::puts(_("Usage: plainroot-billiards [--data-dir PATH] [--font FONT_PATH] "
+              "[--shortcut-config PATH]"));
 }
 
 }  // namespace
@@ -80,6 +81,7 @@ int main(int argc, char** argv) {
   }
 
   std::string font_path;
+  std::filesystem::path shortcut_config_path;
   auto data_directory = default_data_directory();
   if (data_directory.empty()) {
     std::fprintf(stderr, "%s\n",
@@ -92,13 +94,16 @@ int main(int argc, char** argv) {
       usage();
       return 0;
     }
-    if ((argument == "--font" || argument == "--data-dir") &&
+    if ((argument == "--font" || argument == "--data-dir" ||
+         argument == "--shortcut-config") &&
         index + 1 < argc) {
       const std::filesystem::path value(argv[++index]);
       if (argument == "--font")
         font_path = value.string();
-      else
+      else if (argument == "--data-dir")
         data_directory = value;
+      else
+        shortcut_config_path = value;
       continue;
     }
     usage();
@@ -134,7 +139,7 @@ int main(int argc, char** argv) {
 
   plainroot::billiards::BilliardsApplication application(
       &league_store, &tournament_store, ui_directory(), std::move(font_path),
-      plainroot_i18n_language_tag_v1());
+      plainroot_i18n_language_tag_v1(), std::move(shortcut_config_path));
   if (!application.initialize(&error)) {
     log(PLAINROOT_LOG_LEVEL_ERROR, "startup", error);
     return 1;

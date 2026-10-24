@@ -127,7 +127,7 @@ namespace {
     N_("application", "Storage error: %s"),
     N_("application", "Unable to create the application state."),
     N_("application", "Unable to create a window."),
-    N_("application", "Usage: plainroot-billiards [--data-dir PATH] [--font FONT_PATH]"),
+    N_("application", "Usage: plainroot-billiards [--data-dir PATH] [--font FONT_PATH] [--shortcut-config PATH]"),
     N_("application", "No home directory is available for billiards data."),
     N_("navigation", "Setup"),
     N_("navigation", "About"),

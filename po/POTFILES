@@ -9,6 +9,7 @@ src/application_players.cpp
 src/application_league.cpp
 src/application_tournament.cpp
 src/application_scoring.cpp
+src/application_shortcuts.cpp
 src/translation_strings.cpp
 src/tournament_store.cpp
 src/store.cpp

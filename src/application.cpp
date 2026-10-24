@@ -41,10 +41,12 @@ void assign_error(std::string* error, std::string_view message) {
 BilliardsApplication::BilliardsApplication(
     Store* league_store, TournamentStore* tournament_store,
     std::filesystem::path ui_directory, std::string font_path,
-    std::string language_tag)
+    std::string language_tag,
+    std::filesystem::path shortcut_config_path)
     : league_store_(league_store),
       tournament_store_(tournament_store),
       ui_directory_(std::move(ui_directory)),
+      shortcut_config_path_(std::move(shortcut_config_path)),
       font_path_(std::move(font_path)),
       language_tag_(std::move(language_tag)) {}
 
@@ -102,7 +104,8 @@ bool BilliardsApplication::initialize(std::string* error) {
   }
   return create_ui_context(error) && create_application(error) &&
          create_state(error) && load_saved_data(error) && create_views(error) &&
-         create_window(error) && (update_all_views(), true);
+         create_window(error) && initialize_shortcuts(error) &&
+         (update_all_views(), true);
 }
 
 int BilliardsApplication::run(std::string* error) {

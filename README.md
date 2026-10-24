@@ -61,6 +61,20 @@ The workspace builds and tests Billiards with the other projects. The default
 desktop stage excludes it; a later install strategy will let users choose
 whether to install it.
 
+## Keyboard shortcuts
+
+The application provides F1 for Help, Ctrl+Shift+A for About, Ctrl+Shift+R to
+reload shortcuts, and Ctrl+Q to quit. Override them in
+`$XDG_CONFIG_HOME/plainroot/billiards/shortcuts.lua` (or
+`~/.config/plainroot/billiards/shortcuts.lua`). Pass `--shortcut-config PATH` to
+load a different file. The file accepts optional `help`, `about`, `reload`, and
+`quit` chords; each chord must be valid and unique. Failed reloads leave the
+current shortcuts in place. A sample is installed at
+`share/plainroot-billiards/examples/shortcuts.lua`.
+
+After editing the file, press the configured reload shortcut to apply it. F1
+lists the active shortcuts.
+
 By default, league data is stored in
 `$XDG_DATA_HOME/plainroot/billiards/league.sqlite3` and tournament data in
 `$XDG_DATA_HOME/plainroot/billiards/tournament.sqlite3`. When `XDG_DATA_HOME`
