@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-billiards 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-24 09:47+0300\n"
+"POT-Creation-Date: 2026-10-24 10:29+0300\n"
 "PO-Revision-Date: 2026-10-12 22:07+0300\n"
 "Last-Translator: PlainrootDE contributors\n"
 "Language-Team: Arabic\n"
@@ -507,6 +507,10 @@ msgstr "تعذّر إنشاء حالة التطبيق."
 msgid "Unable to create a window."
 msgstr "تعذّر إنشاء نافذة."
 
+#: src/translation_strings.cpp:132
+msgid "Setup"
+msgstr "الإعداد"
+
 #: src/tournament_store.cpp:97
 msgid "Tournament storage operation failed"
 msgstr "تعذر تنفيذ عملية حفظ بيانات البطولة"
@@ -627,9 +631,6 @@ msgstr "حفظ نتيجة الشوط"
 
 #~ msgid "Choose a game mode"
 #~ msgstr "اختر نمط اللعب"
-
-#~ msgid "Setup"
-#~ msgstr "الإعداد"
 
 #~ msgid "Ready"
 #~ msgstr "جاهز"

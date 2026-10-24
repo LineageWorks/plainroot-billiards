@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-billiards 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-24 09:47+0300\n"
+"POT-Creation-Date: 2026-10-24 10:29+0300\n"
 "PO-Revision-Date: 2026-10-12 22:07+0300\n"
 "Last-Translator: PlainrootDE contributors\n"
 "Language-Team: Russian\n"
@@ -510,6 +510,10 @@ msgstr "Не удалось создать состояние приложени
 msgid "Unable to create a window."
 msgstr "Не удалось создать окно."
 
+#: src/translation_strings.cpp:132
+msgid "Setup"
+msgstr "Настройка"
+
 #: src/tournament_store.cpp:97
 msgid "Tournament storage operation failed"
 msgstr "Не удалось выполнить операцию сохранения турнира"
@@ -630,9 +634,6 @@ msgstr "Сохранить результат партии"
 
 #~ msgid "Choose a game mode"
 #~ msgstr "Выберите режим"
-
-#~ msgid "Setup"
-#~ msgstr "Настройка"
 
 #~ msgid "Ready"
 #~ msgstr "Готово"

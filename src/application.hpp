@@ -75,9 +75,7 @@ class BilliardsApplication final {
                    plainroot_ui_widget* parent,
                    const plainroot_toolkit_lua_model_collection_v1* models,
                    uint32_t model_count, std::string* error);
-  bool create_page(View view, uint32_t destination_id,
-                   const char* destination_label, const char* file_name,
-                   std::string* error);
+  bool create_page(View view, const char* file_name, std::string* error);
 
   static const char* translate_lua_message(
       void* user_data, const char* message, uint32_t message_length,

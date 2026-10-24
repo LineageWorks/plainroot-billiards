@@ -55,20 +55,65 @@ bool BilliardsApplication::create_views(std::string* error) {
     return false;
   }
 
-  if (!create_page(View::home, 1, "Home", "home.ui.lua", error) ||
-      !create_page(View::league_setup, 2, "League setup",
-                   "league_setup.ui.lua", error) ||
-      !create_page(View::league_matches, 3, "Matches",
-                   "league_matches.ui.lua", error) ||
-      !create_page(View::league_standings, 4, "Standings",
-                   "league_standings.ui.lua", error) ||
-      !create_page(View::tournament_setup, 5, "Tournament setup",
-                   "tournament_setup.ui.lua", error) ||
-      !create_page(View::tournament_bracket, 6, "Bracket",
-                   "tournament_bracket.ui.lua", error) ||
-      !create_page(View::open_match, 7, "Open match",
-                   "open_match.ui.lua", error))
+  if (!create_page(View::home, "home.ui.lua", error) ||
+      !create_page(View::league_setup, "league_setup.ui.lua", error) ||
+      !create_page(View::league_matches, "league_matches.ui.lua", error) ||
+      !create_page(View::league_standings, "league_standings.ui.lua", error) ||
+      !create_page(View::tournament_setup, "tournament_setup.ui.lua", error) ||
+      !create_page(View::tournament_bracket, "tournament_bracket.ui.lua",
+                   error) ||
+      !create_page(View::open_match, "open_match.ui.lua", error))
     return false;
+
+  auto* league_tabs = plainroot_ui_tabs_create_v1(context_, 1.0F);
+  auto* tournament_tabs = plainroot_ui_tabs_create_v1(context_, 1.0F);
+  if (league_tabs == nullptr || tournament_tabs == nullptr) {
+    if (error != nullptr)
+      *error = translated("Unable to assemble the billiards interface.");
+    return false;
+  }
+
+  const auto add_tab = [&](plainroot_ui_widget* tabs, View view,
+                           const char* title) {
+    const auto label = translated(title);
+    auto* tab = plainroot_ui_tab_create_v1(
+        context_, label.data(), static_cast<uint32_t>(label.size()));
+    return tab != nullptr &&
+           plainroot_ui_widget_add_child_v1(
+               tab, page_widgets_[static_cast<std::size_t>(view)]) ==
+               PLAINROOT_UI_RESULT_OK &&
+           plainroot_ui_widget_add_child_v1(tabs, tab) ==
+               PLAINROOT_UI_RESULT_OK;
+  };
+  if (!add_tab(league_tabs, View::league_setup, "Setup") ||
+      !add_tab(league_tabs, View::league_matches, "Matches") ||
+      !add_tab(league_tabs, View::league_standings, "Standings") ||
+      !add_tab(tournament_tabs, View::tournament_setup, "Setup") ||
+      !add_tab(tournament_tabs, View::tournament_bracket, "Bracket")) {
+    if (error != nullptr)
+      *error = translated("Unable to assemble the billiards interface.");
+    return false;
+  }
+
+  const auto add_destination = [&](uint32_t id, const char* title,
+                                   plainroot_ui_widget* page) {
+    const auto label = translated(title);
+    return plainroot_toolkit_navigation_host_add_destination_v1(
+               navigation_host_, id, label.data(),
+               static_cast<uint32_t>(label.size()), page) ==
+           PLAINROOT_TOOLKIT_RESULT_OK;
+  };
+  if (!add_destination(1, "Home",
+                       page_widgets_[static_cast<std::size_t>(View::home)]) ||
+      !add_destination(2, "League", league_tabs) ||
+      !add_destination(3, "Tournament", tournament_tabs) ||
+      !add_destination(
+          4, "Open match",
+          page_widgets_[static_cast<std::size_t>(View::open_match)])) {
+    if (error != nullptr)
+      *error = translated("Unable to add a billiards navigation destination.");
+    return false;
+  }
 
   if (plainroot_ui_context_set_root_v1(
           context_, plainroot_toolkit_navigation_host_get_widget_v1(
@@ -87,9 +132,7 @@ bool BilliardsApplication::create_views(std::string* error) {
   return true;
 }
 
-bool BilliardsApplication::create_page(View view, uint32_t destination_id,
-                                       const char* destination_label,
-                                       const char* file_name,
+bool BilliardsApplication::create_page(View view, const char* file_name,
                                        std::string* error) {
   auto* page = plainroot_ui_box_create_v1(
       context_, PLAINROOT_UI_AXIS_VERTICAL, 0.0F, 0.0F);
@@ -163,15 +206,6 @@ bool BilliardsApplication::create_page(View view, uint32_t destination_id,
     return false;
   page_widgets_[static_cast<std::size_t>(view)] = page;
 
-  const auto label = translated(destination_label);
-  if (plainroot_toolkit_navigation_host_add_destination_v1(
-          navigation_host_, destination_id, label.data(),
-          static_cast<uint32_t>(label.size()), page) !=
-      PLAINROOT_TOOLKIT_RESULT_OK) {
-    if (error != nullptr)
-      *error = translated("Unable to add a billiards navigation destination.");
-    return false;
-  }
   return true;
 }
 

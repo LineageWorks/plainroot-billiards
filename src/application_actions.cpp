@@ -190,9 +190,9 @@ void BilliardsApplication::execute_action(std::string_view action,
   if (action == "home.open_league") {
     activate_view(2);
   } else if (action == "home.open_tournament") {
-    activate_view(5);
+    activate_view(3);
   } else if (action == "home.open_match") {
-    activate_view(7);
+    activate_view(4);
   } else if (action == "open_match.add_rack_a") {
     add_open_match_rack(true);
   } else if (action == "open_match.add_rack_b") {
