@@ -9,7 +9,7 @@
 namespace plainroot::billiards {
 namespace {
 
-constexpr std::array<const char*, 13> kStateNames{{"league.racks",
+constexpr std::array<const char*, 16> kStateNames{{"league.racks",
                  "league.round",
                  "league.setup_status",
                  "league.matches_status",
@@ -21,7 +21,10 @@ constexpr std::array<const char*, 13> kStateNames{{"league.racks",
                  "tournament.setup_status",
                  "tournament.bracket_status",
                  "tournament.players_status",
-                 "tournament.champion"}};
+                 "tournament.champion",
+                 "open_match.score_a",
+                 "open_match.score_b",
+                 "open_match.status"}};
 
 std::string_view translated(const char* message) {
   if (message == nullptr || message[0] == '\0') return {};
@@ -94,7 +97,10 @@ bool BilliardsApplication::create_state(std::string* error) {
                  "Save tournament settings, then generate a bracket.") &&
          initial(StateKey::tournament_players_status,
                  "Add at least two tournament players.") &&
-         initial(StateKey::tournament_champion, "");
+         initial(StateKey::tournament_champion, "") &&
+         initial(StateKey::open_match_score_a, "0") &&
+         initial(StateKey::open_match_score_b, "0") &&
+         initial(StateKey::open_match_status, "");
   if (!initialized && error != nullptr)
     *error = translated("Unable to initialize application state.");
   return initialized;

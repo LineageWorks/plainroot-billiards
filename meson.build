@@ -45,6 +45,7 @@ ui_documents = files(
   'ui/league_standings.ui.lua',
   'ui/tournament_setup.ui.lua',
   'ui/tournament_bracket.ui.lua',
+  'ui/open_match.ui.lua',
 )
 install_data(ui_documents,
   install_dir: join_paths(get_option('datadir'), 'plainroot-billiards', 'views'),

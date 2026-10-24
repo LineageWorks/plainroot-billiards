@@ -65,7 +65,9 @@ bool BilliardsApplication::create_views(std::string* error) {
       !create_page(View::tournament_setup, 5, "Tournament setup",
                    "tournament_setup.ui.lua", error) ||
       !create_page(View::tournament_bracket, 6, "Bracket",
-                   "tournament_bracket.ui.lua", error))
+                   "tournament_bracket.ui.lua", error) ||
+      !create_page(View::open_match, 7, "Open match",
+                   "open_match.ui.lua", error))
     return false;
 
   if (plainroot_ui_context_set_root_v1(
@@ -142,6 +144,12 @@ bool BilliardsApplication::create_page(View view, uint32_t destination_id,
           "tournament_waiting_matches",
           std::initializer_list<std::string_view>{"player_a", "separator",
                                                    "player_b"});
+      break;
+    case View::open_match:
+      initial_collections.emplace_back(
+          "open_player_a", std::initializer_list<std::string_view>{"name"});
+      initial_collections.emplace_back(
+          "open_player_b", std::initializer_list<std::string_view>{"name"});
       break;
     case View::home:
     case View::count:

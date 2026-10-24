@@ -12,6 +12,7 @@
 #include <new>
 #include <string>
 #include <string_view>
+#include <stdexcept>
 #include <unordered_set>
 #include <utility>
 
@@ -39,6 +40,14 @@ constexpr ActionDefinition kActions[]{
      sizeof("home.open_league") - 1, nullptr, 0},
     {sizeof(ActionDefinition), "home.open_tournament",
      sizeof("home.open_tournament") - 1, nullptr, 0},
+    {sizeof(ActionDefinition), "home.open_match",
+     sizeof("home.open_match") - 1, nullptr, 0},
+    {sizeof(ActionDefinition), "open_match.add_rack_a",
+     sizeof("open_match.add_rack_a") - 1, nullptr, 0},
+    {sizeof(ActionDefinition), "open_match.add_rack_b",
+     sizeof("open_match.add_rack_b") - 1, nullptr, 0},
+    {sizeof(ActionDefinition), "open_match.new",
+     sizeof("open_match.new") - 1, nullptr, 0},
     {sizeof(ActionDefinition), "league.player_add",
      sizeof("league.player_add") - 1, nullptr, 0},
     {sizeof(ActionDefinition), "league.player_remove",
@@ -145,11 +154,21 @@ void BilliardsApplication::action_event(
         destroy_pending_action);
     if (posted == PLAINROOT_TOOLKIT_RESULT_OK)
       (void)pending.release();
-    else
-      self->set_status(StateKey::league_setup_status,
+    else {
+      const auto status = pending->action.starts_with("open_match.")
+                              ? StateKey::open_match_status
+                              : StateKey::league_setup_status;
+      self->set_status(status,
                        translated("Unable to queue the requested action."));
+    }
   } catch (...) {
-    self->set_status(StateKey::league_setup_status,
+    const auto status = event->action_id_utf8 != nullptr &&
+                                std::string_view(event->action_id_utf8,
+                                                 event->action_id_length)
+                                    .starts_with("open_match.")
+                            ? StateKey::open_match_status
+                            : StateKey::league_setup_status;
+    self->set_status(status,
                      translated("Unable to queue the requested action."));
   }
 }
@@ -161,8 +180,11 @@ void BilliardsApplication::run_pending_action(void* user_data) {
     pending->owner->execute_action(pending->action, pending->id,
                                    pending->flag);
   } catch (...) {
+    const auto status = pending->action.starts_with("open_match.")
+                            ? StateKey::open_match_status
+                            : StateKey::league_setup_status;
     pending->owner->set_status(
-        StateKey::league_setup_status,
+        status,
         translated("The requested action could not be completed."));
   }
 }
@@ -177,6 +199,14 @@ void BilliardsApplication::execute_action(std::string_view action,
     activate_view(2);
   } else if (action == "home.open_tournament") {
     activate_view(5);
+  } else if (action == "home.open_match") {
+    activate_view(7);
+  } else if (action == "open_match.add_rack_a") {
+    add_open_match_rack(true);
+  } else if (action == "open_match.add_rack_b") {
+    add_open_match_rack(false);
+  } else if (action == "open_match.new") {
+    reset_open_match();
   } else if (action == "league.player_add") {
     add_league_player();
   } else if (action == "league.player_remove") {
@@ -242,7 +272,38 @@ void BilliardsApplication::number_changed(void* user_data,
 
 void BilliardsApplication::on_string_changed(std::string_view binding_id,
                                              std::string_view) {
-  if (binding_id == "tournament_name") tournament_setup_dirty_ = true;
+  if (binding_id == "tournament_name") {
+    tournament_setup_dirty_ = true;
+  } else if (binding_id == "open_player_a" ||
+             binding_id == "open_player_b") {
+    update_open_match_players();
+  }
+}
+
+void BilliardsApplication::add_open_match_rack(bool player_a) {
+  auto& score = player_a ? open_match_score_a_ : open_match_score_b_;
+  if (score == std::numeric_limits<uint64_t>::max()) {
+    set_status(StateKey::open_match_status,
+               translated("The open match rack counter has reached its limit."));
+    return;
+  }
+  ++score;
+  const auto key = player_a ? StateKey::open_match_score_a
+                            : StateKey::open_match_score_b;
+  if (!set_state_text(key, std::to_string(score))) {
+    --score;
+    throw std::runtime_error("unable to update the open match score");
+  }
+  set_status(StateKey::open_match_status, "");
+}
+
+void BilliardsApplication::reset_open_match() {
+  open_match_score_a_ = 0;
+  open_match_score_b_ = 0;
+  if (!set_state_text(StateKey::open_match_score_a, "0") ||
+      !set_state_text(StateKey::open_match_score_b, "0"))
+    throw std::runtime_error("unable to reset the open match score");
+  set_status(StateKey::open_match_status, "");
 }
 
 void BilliardsApplication::on_number_changed(std::string_view binding_id,

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-billiards 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 22:56+0300\n"
+"POT-Creation-Date: 2026-10-24 00:00+0300\n"
 "PO-Revision-Date: 2026-10-12 22:07+0300\n"
 "Last-Translator: PlainrootDE contributors\n"
 "Language-Team: Hebrew\n"
@@ -12,11 +12,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/main.cpp:47 src/translation_strings.cpp:113
+#: src/main.cpp:47 src/translation_strings.cpp:126
 msgid "Usage: plainroot-billiards [--data-dir PATH] [--font FONT_PATH]"
 msgstr "שימוש: plainroot-billiards [--data-dir נתיב] [--font נתיב_גופן]"
 
-#: src/main.cpp:80 src/translation_strings.cpp:114
+#: src/main.cpp:80 src/translation_strings.cpp:127
 msgid "No home directory is available for billiards data."
 msgstr "לא זמינה תיקיית בית לשמירת נתוני הביליארד."
 
@@ -33,62 +33,108 @@ msgid "Leagues and tournaments, in one place."
 msgstr "ליגות וטורנירים במקום אחד."
 
 #: src/translation_strings.cpp:9
+msgid "Quick matches, leagues and tournaments, in one place."
+msgstr "משחקים מהירים, ליגות וטורנירים במקום אחד."
+
+#: src/translation_strings.cpp:10
 msgid "Schedule and standings."
 msgstr "לוח משחקים ודירוג."
 
-#: src/translation_strings.cpp:10
+#: src/translation_strings.cpp:11
 msgid "Open league"
 msgstr "פתיחת ליגה"
 
-#: src/translation_strings.cpp:11
+#: src/translation_strings.cpp:12
 msgid "Knockout bracket."
 msgstr "טבלת נוקאאוט."
 
-#: src/translation_strings.cpp:12
+#: src/translation_strings.cpp:13
 msgid "Open tournament"
 msgstr "פתיחת טורניר"
 
-#: src/translation_strings.cpp:13
+#: src/translation_strings.cpp:14
+msgid "One-on-one play with no rack limit."
+msgstr "משחק אחד על אחד ללא הגבלה במספר המשחקונים."
+
+#: src/translation_strings.cpp:15
+msgid "Start open match"
+msgstr "התחלת משחק פתוח"
+
+#: src/translation_strings.cpp:16
+msgid "Open match"
+msgstr "משחק פתוח"
+
+#: src/translation_strings.cpp:17
+msgid "Open one-on-one match"
+msgstr "משחק אחד על אחד"
+
+#: src/translation_strings.cpp:18
+msgid ""
+"Enter player names, then tap a player to add one rack. Play as long as you "
+"like."
+msgstr "מזינים את שמות השחקנים ולוחצים על שם כדי להוסיף לו ניצחון במשחקון. אפשר לשחק כמה שרוצים."
+
+#: src/translation_strings.cpp:19
+msgid "Player A name"
+msgstr "שם שחקן א׳"
+
+#: src/translation_strings.cpp:20
+msgid "Player B name"
+msgstr "שם שחקן ב׳"
+
+#: src/translation_strings.cpp:21
+msgid "Player A"
+msgstr "שחקן א׳"
+
+#: src/translation_strings.cpp:22
+msgid "Player B"
+msgstr "שחקן ב׳"
+
+#: src/translation_strings.cpp:23
+msgid "New match"
+msgstr "משחק חדש"
+
+#: src/translation_strings.cpp:24
 msgid "Open navigation"
 msgstr "פתיחת הניווט"
 
-#: src/translation_strings.cpp:14
+#: src/translation_strings.cpp:25
 msgid "Close navigation"
 msgstr "סגירת הניווט"
 
-#: src/translation_strings.cpp:15
+#: src/translation_strings.cpp:26
 msgid "Home"
 msgstr "ראשי"
 
-#: src/translation_strings.cpp:16
+#: src/translation_strings.cpp:27
 msgid "League setup"
 msgstr "הגדרת הליגה"
 
-#: src/translation_strings.cpp:17 src/translation_strings.cpp:40
+#: src/translation_strings.cpp:28 src/translation_strings.cpp:51
 msgid "Matches"
 msgstr "משחקים"
 
-#: src/translation_strings.cpp:18 src/translation_strings.cpp:73
+#: src/translation_strings.cpp:29 src/translation_strings.cpp:84
 msgid "Standings"
 msgstr "דירוג"
 
-#: src/translation_strings.cpp:19
+#: src/translation_strings.cpp:30
 msgid "Tournament setup"
 msgstr "הגדרות טורניר"
 
-#: src/translation_strings.cpp:20
+#: src/translation_strings.cpp:31
 msgid "Bracket"
 msgstr "עץ הטורניר"
 
-#: src/translation_strings.cpp:21
+#: src/translation_strings.cpp:32
 msgid "League"
 msgstr "ליגה"
 
-#: src/translation_strings.cpp:22
+#: src/translation_strings.cpp:33
 msgid "Tournament"
 msgstr "טורניר"
 
-#: src/translation_strings.cpp:23
+#: src/translation_strings.cpp:34
 msgid ""
 "Add players and choose the best-of rack count. Saving the league resets its "
 "schedule and results."
@@ -96,51 +142,51 @@ msgstr ""
 "הוסיפו שחקנים ובחרו את מספר המשחקונים בשיטת הטוב מ־. שמירת הליגה מאפסת את "
 "לוח המשחקים ואת התוצאות."
 
-#: src/translation_strings.cpp:24
+#: src/translation_strings.cpp:35
 msgid "Players"
 msgstr "שחקנים"
 
-#: src/translation_strings.cpp:25
+#: src/translation_strings.cpp:36
 msgid "Player name"
 msgstr "שם השחקן"
 
-#: src/translation_strings.cpp:26
+#: src/translation_strings.cpp:37
 msgid "Enter one player at a time."
 msgstr "יש להזין שם של שחקן אחד בכל פעם."
 
-#: src/translation_strings.cpp:27
+#: src/translation_strings.cpp:38
 msgid "Enter a player name before adding."
 msgstr "יש להזין שם שחקן לפני ההוספה."
 
-#: src/translation_strings.cpp:28
+#: src/translation_strings.cpp:39
 msgid "Player names must be 128 UTF-8 bytes or shorter."
 msgstr "שמות השחקנים צריכים להיות באורך של עד 128 בתים בקידוד UTF-8."
 
-#: src/translation_strings.cpp:29
+#: src/translation_strings.cpp:40
 msgid "Enter a player name"
 msgstr "הזנת שם שחקן"
 
-#: src/translation_strings.cpp:30
+#: src/translation_strings.cpp:41
 msgid "Add player"
 msgstr "הוספת שחקן"
 
-#: src/translation_strings.cpp:31
+#: src/translation_strings.cpp:42
 msgid "Clear list"
 msgstr "ניקוי הרשימה"
 
-#: src/translation_strings.cpp:32
+#: src/translation_strings.cpp:43
 msgid "Remove player"
 msgstr "הסרת שחקן"
 
-#: src/translation_strings.cpp:33
+#: src/translation_strings.cpp:44
 msgid "Racks per match (best of)"
 msgstr "ראקים למשחק (הטוב מ־)"
 
-#: src/translation_strings.cpp:34
+#: src/translation_strings.cpp:45
 msgid "Save league setup"
 msgstr "שמירת הגדרות הליגה"
 
-#: src/translation_strings.cpp:35
+#: src/translation_strings.cpp:46
 msgid ""
 "Wins earn 3 points, draws earn 1, and losses earn 0. Rankings use points, "
 "rack difference, racks won, and player name."
@@ -148,289 +194,297 @@ msgstr ""
 "ניצחון מזכה ב־3 נקודות, תיקו בנקודה אחת והפסד ב־0 נקודות. הדירוג נקבע לפי "
 "נקודות, הפרש המשחקונים, מספר המשחקונים שנוצחו ושם השחקן."
 
-#: src/translation_strings.cpp:36
+#: src/translation_strings.cpp:47
 msgid "Generate bracket"
 msgstr "יצירת עץ טורניר"
 
-#: src/translation_strings.cpp:37
+#: src/translation_strings.cpp:48
 msgid "Round"
 msgstr "סיבוב"
 
-#: src/translation_strings.cpp:38
+#: src/translation_strings.cpp:49
 msgid "Previous"
 msgstr "הקודם"
 
-#: src/translation_strings.cpp:39
+#: src/translation_strings.cpp:50
 msgid "Next"
 msgstr "הבא"
 
-#: src/translation_strings.cpp:41
+#: src/translation_strings.cpp:52
 msgid "Completed matches"
 msgstr "משחקים שהסתיימו"
 
-#: src/translation_strings.cpp:42
+#: src/translation_strings.cpp:53
 msgid "Waiting for previous round"
 msgstr "ממתין לסיבוב הקודם"
 
-#: src/translation_strings.cpp:43
+#: src/translation_strings.cpp:54
 msgid "Champion"
 msgstr "אלוף"
 
-#: src/translation_strings.cpp:44
+#: src/translation_strings.cpp:55
 msgid "Create a randomized round-robin schedule for the saved roster."
 msgstr "יצירת לוח משחקים אקראי של כולם נגד כולם עבור הסגל השמור."
 
-#: src/translation_strings.cpp:45
+#: src/translation_strings.cpp:56
 msgid "Generate round-robin schedule"
 msgstr "יצירת לוח משחקים בשיטת סיבוב יחיד"
 
-#: src/translation_strings.cpp:46
+#: src/translation_strings.cpp:57
 msgid "Tournament settings"
 msgstr "הגדרות טורניר"
 
-#: src/translation_strings.cpp:47
+#: src/translation_strings.cpp:58
 msgid "Tournament name"
 msgstr "שם הטורניר"
 
-#: src/translation_strings.cpp:48 src/tournament_store.cpp:219
+#: src/translation_strings.cpp:59 src/tournament_store.cpp:219
 msgid "Tournament names must be from 1 to 128 UTF-8 bytes."
 msgstr "שם הטורניר צריך להכיל בין 1 ל־128 בתי UTF-8."
 
-#: src/translation_strings.cpp:49
+#: src/translation_strings.cpp:60
 msgid "Enter tournament name"
 msgstr "הזנת שם הטורניר"
 
-#: src/translation_strings.cpp:50
+#: src/translation_strings.cpp:61
 msgid "Choose an odd best-of rack count so every match has a winner."
 msgstr "בחרו מספר אי־זוגי של משחקונים כדי שבכל משחק יהיה מנצח."
 
-#: src/translation_strings.cpp:51
+#: src/translation_strings.cpp:62
 msgid "Save tournament settings"
 msgstr "שמירת הגדרות הטורניר"
 
-#: src/translation_strings.cpp:52
+#: src/translation_strings.cpp:63
 msgid "Unable to initialize the billiards application."
 msgstr "לא ניתן לאתחל את אפליקציית הביליארד."
 
-#: src/translation_strings.cpp:53
+#: src/translation_strings.cpp:64
 msgid "The application is not initialized."
 msgstr "האפליקציה לא אותחלה."
 
-#: src/translation_strings.cpp:54
+#: src/translation_strings.cpp:65
 msgid "Unable to load the default UI theme."
 msgstr "לא ניתן לטעון את ערכת הנושא של הממשק."
 
-#: src/translation_strings.cpp:55
+#: src/translation_strings.cpp:66
 msgid "Unable to resolve system fonts for the active language."
 msgstr "לא ניתן לאתר גופני מערכת עבור השפה הפעילה."
 
-#: src/translation_strings.cpp:56
+#: src/translation_strings.cpp:67
 msgid "Unable to create the billiards manager interface."
 msgstr "לא ניתן ליצור את ממשק ניהול הביליארד."
 
-#: src/translation_strings.cpp:57
+#: src/translation_strings.cpp:68
 msgid "Unable to attach the adaptive navigation host."
 msgstr "לא ניתן לצרף את מארח הניווט המותאם."
 
-#: src/translation_strings.cpp:58
+#: src/translation_strings.cpp:69
 msgid "Unable to create application state."
 msgstr "לא ניתן ליצור את מצב האפליקציה."
 
-#: src/translation_strings.cpp:59
+#: src/translation_strings.cpp:70
 msgid "Unable to attach application state."
 msgstr "לא ניתן לצרף את מצב האפליקציה."
 
-#: src/translation_strings.cpp:60
+#: src/translation_strings.cpp:71
 msgid "Unable to assemble the billiards interface."
 msgstr "לא ניתן להרכיב את ממשק הביליארד."
 
-#: src/translation_strings.cpp:61
+#: src/translation_strings.cpp:72
 msgid "Unable to select the home view."
 msgstr "לא ניתן לבחור בתצוגת הבית."
 
-#: src/translation_strings.cpp:62
+#: src/translation_strings.cpp:73
 msgid "Unable to add a billiards navigation destination."
 msgstr "לא ניתן להוסיף יעד ניווט לביליארד."
 
-#: src/translation_strings.cpp:63
+#: src/translation_strings.cpp:74
 msgid "Unable to create a Lua billiards view."
 msgstr "לא ניתן ליצור תצוגת ביליארד ב־Lua."
 
-#: src/translation_strings.cpp:64
+#: src/translation_strings.cpp:75
 msgid "Unable to observe billiards form changes."
 msgstr "לא ניתן לעקוב אחר שינויים בטופס הביליארד."
 
-#: src/translation_strings.cpp:65 src/translation_strings.cpp:96
+#: src/translation_strings.cpp:76 src/translation_strings.cpp:109
 msgid "Unable to validate the form."
 msgstr "לא ניתן לאמת את הטופס."
 
-#: src/translation_strings.cpp:66 src/translation_strings.cpp:88
-#: src/translation_strings.cpp:89
+#: src/translation_strings.cpp:77 src/translation_strings.cpp:101
+#: src/translation_strings.cpp:102
 msgid "Unable to read the player name."
 msgstr "לא ניתן לקרוא את שם השחקן."
 
-#: src/translation_strings.cpp:67 src/translation_strings.cpp:90
+#: src/translation_strings.cpp:78 src/translation_strings.cpp:103
 msgid "A billiards roster can have at most 256 players."
 msgstr "סגל ביליארד יכול לכלול עד 256 שחקנים."
 
-#: src/translation_strings.cpp:68
+#: src/translation_strings.cpp:79
 msgid "Unable to update the player list."
 msgstr "לא ניתן לעדכן את רשימת השחקנים."
 
-#: src/translation_strings.cpp:69
+#: src/translation_strings.cpp:80
 msgid "Unable to update the match list."
 msgstr "לא ניתן לעדכן את רשימת המשחקים."
 
-#: src/translation_strings.cpp:70
+#: src/translation_strings.cpp:81
 msgid "Unable to update the standings."
 msgstr "לא ניתן לעדכן את הדירוג."
 
-#: src/translation_strings.cpp:71
+#: src/translation_strings.cpp:82
 msgid "Unable to update the tournament bracket."
 msgstr "לא ניתן לעדכן את עץ הטורניר."
 
-#: src/translation_strings.cpp:72
+#: src/translation_strings.cpp:83
 msgid "vs"
 msgstr "נגד"
 
-#: src/translation_strings.cpp:74
+#: src/translation_strings.cpp:85
 msgid "Rank"
 msgstr "דירוג"
 
-#: src/translation_strings.cpp:75
+#: src/translation_strings.cpp:86
 msgid "Player"
 msgstr "שחקן"
 
-#: src/translation_strings.cpp:76
+#: src/translation_strings.cpp:87
 msgid "Played"
 msgstr "משחקים"
 
-#: src/translation_strings.cpp:77
+#: src/translation_strings.cpp:88
 msgid "Wins"
 msgstr "ניצחונות"
 
-#: src/translation_strings.cpp:78
+#: src/translation_strings.cpp:89
 msgid "Draws"
 msgstr "תיקו"
 
-#: src/translation_strings.cpp:79
+#: src/translation_strings.cpp:90
 msgid "Losses"
 msgstr "הפסדים"
 
-#: src/translation_strings.cpp:80
+#: src/translation_strings.cpp:91
 msgid "Rack difference"
 msgstr "הפרש משחקונים"
 
-#: src/translation_strings.cpp:81
+#: src/translation_strings.cpp:92
 msgid "Points"
 msgstr "נקודות"
 
-#: src/translation_strings.cpp:82
+#: src/translation_strings.cpp:93
 msgid "Winner: %1"
 msgstr "המנצח: %1"
 
-#: src/translation_strings.cpp:83
+#: src/translation_strings.cpp:94
 msgid "Bye"
 msgstr "חופשי"
 
-#: src/translation_strings.cpp:84
+#: src/translation_strings.cpp:95
 msgid "TBD"
 msgstr "ממתין"
 
-#: src/translation_strings.cpp:85
+#: src/translation_strings.cpp:96
 msgid "Unable to queue the requested action."
 msgstr "לא ניתן להוסיף את הפעולה המבוקשת לתור."
 
-#: src/translation_strings.cpp:86
+#: src/translation_strings.cpp:97
+msgid "Unable to update the open match players."
+msgstr "לא ניתן לעדכן את שמות השחקנים במשחק הפתוח."
+
+#: src/translation_strings.cpp:98
+msgid "The open match rack counter has reached its limit."
+msgstr "מונה המשחקונים הגיע לערך המרבי."
+
+#: src/translation_strings.cpp:99
 msgid "The requested action could not be completed."
 msgstr "לא ניתן להשלים את הפעולה המבוקשת."
 
-#: src/translation_strings.cpp:87
+#: src/translation_strings.cpp:100
 msgid "Unable to read tournament settings."
 msgstr "לא ניתן לקרוא את הגדרות הטורניר."
 
-#: src/translation_strings.cpp:91
+#: src/translation_strings.cpp:104
 msgid "Player names must be unique."
 msgstr "שמות השחקנים חייבים להיות ייחודיים."
 
-#: src/translation_strings.cpp:92
+#: src/translation_strings.cpp:105
 msgid "Add at least two players before saving the roster."
 msgstr "יש להוסיף לפחות שני שחקנים לפני שמירת הסגל."
 
-#: src/translation_strings.cpp:93 src/tournament_store.cpp:223
+#: src/translation_strings.cpp:106 src/tournament_store.cpp:223
 msgid "Add at least two tournament players."
 msgstr "הוסיפו לפחות שני שחקנים לטורניר."
 
-#: src/translation_strings.cpp:94
+#: src/translation_strings.cpp:107
 msgid "Choose a rack count from 1 to 99."
 msgstr "יש לבחור מספר משחקונים בין 1 ל־99."
 
-#: src/translation_strings.cpp:95 src/tournament_store.cpp:231
+#: src/translation_strings.cpp:108 src/tournament_store.cpp:231
 msgid "Tournament matches require an odd rack count from 1 to 99."
 msgstr "במשחקי הטורניר נדרש מספר אי־זוגי של משחקונים, בין 1 ל־99."
 
-#: src/translation_strings.cpp:97
+#: src/translation_strings.cpp:110
 msgid "Save at least two players first."
 msgstr "יש לשמור תחילה לפחות שני שחקנים."
 
-#: src/translation_strings.cpp:98
+#: src/translation_strings.cpp:111
 msgid "Generate a schedule to see standings."
 msgstr "יש ליצור לוח משחקים כדי לראות את הדירוג."
 
-#: src/translation_strings.cpp:99
+#: src/translation_strings.cpp:112
 msgid "Save the league setup before generating a schedule."
 msgstr "יש לשמור את הגדרות הליגה לפני יצירת לוח משחקים."
 
-#: src/translation_strings.cpp:100
+#: src/translation_strings.cpp:113
 msgid "Save tournament settings, then generate a bracket."
 msgstr "שמרו את הגדרות הטורניר ולאחר מכן צרו עץ טורניר."
 
-#: src/translation_strings.cpp:101
+#: src/translation_strings.cpp:114
 msgid "Save tournament settings before generating the bracket."
 msgstr "שמרו את הגדרות הטורניר לפני יצירת העץ."
 
-#: src/translation_strings.cpp:102 src/tournament_store.cpp:292
+#: src/translation_strings.cpp:115 src/tournament_store.cpp:292
 msgid "Add and save at least two players first."
 msgstr "הוסיפו ושמרו תחילה לפחות שני שחקנים."
 
-#: src/translation_strings.cpp:103
+#: src/translation_strings.cpp:116
 msgid "League saved. The previous schedule and results were cleared."
 msgstr "הגדרות הליגה נשמרו. לוח המשחקים והתוצאות הקודמים נמחקו."
 
-#: src/translation_strings.cpp:104
+#: src/translation_strings.cpp:117
 msgid "Round-robin schedule generated."
 msgstr "לוח המשחקים בשיטת סיבוב יחיד נוצר."
 
-#: src/translation_strings.cpp:105
+#: src/translation_strings.cpp:118
 msgid "Tournament settings saved. The old bracket was cleared."
 msgstr "הגדרות הטורניר נשמרו ועץ הטורניר הקודם נמחק."
 
-#: src/translation_strings.cpp:106
+#: src/translation_strings.cpp:119
 msgid "Tournament bracket generated."
 msgstr "עץ הטורניר נוצר."
 
-#: src/translation_strings.cpp:107
+#: src/translation_strings.cpp:120
 msgid "This match has already ended."
 msgstr "המשחק הזה כבר הסתיים."
 
-#: src/translation_strings.cpp:108
+#: src/translation_strings.cpp:121
 msgid "Rack added to the match."
 msgstr "נוסף משחקון למשחק."
 
-#: src/translation_strings.cpp:109
+#: src/translation_strings.cpp:122
 msgid "Rack added to the tournament match."
 msgstr "נוסף משחקון למשחק בטורניר."
 
-#: src/translation_strings.cpp:110
+#: src/translation_strings.cpp:123
 #, c-format
 msgid "Storage error: %s"
 msgstr "שגיאת אחסון: %s"
 
-#: src/translation_strings.cpp:111
+#: src/translation_strings.cpp:124
 msgid "Unable to create the application state."
 msgstr "לא ניתן ליצור את מצב האפליקציה."
 
-#: src/translation_strings.cpp:112
+#: src/translation_strings.cpp:125
 msgid "Unable to create a window."
 msgstr "לא ניתן ליצור חלון."
 
@@ -578,9 +632,6 @@ msgstr "שמירת תוצאת המשחקון"
 
 #~ msgid "Racks per match (best of). Choose a count from 1 to 99."
 #~ msgstr "מספר המשחקונים במשחק (הטוב מ־). יש לבחור מספר בין 1 ל־99."
-
-#~ msgid "Racks per match"
-#~ msgstr "משחקונים למשחק"
 
 #~ msgid "Schedule"
 #~ msgstr "לוח משחקים"
@@ -776,9 +827,6 @@ msgstr "שמירת תוצאת המשחקון"
 
 #~ msgid "Racks"
 #~ msgstr "משחקונים"
-
-#~ msgid "Player B"
-#~ msgstr "שחקן ב׳"
 
 #~ msgid "Round schedule"
 #~ msgstr "לוח הסיבובים"

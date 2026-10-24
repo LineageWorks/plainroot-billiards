@@ -38,6 +38,7 @@ class BilliardsApplication final {
     league_standings,
     tournament_setup,
     tournament_bracket,
+    open_match,
     count,
   };
 
@@ -55,6 +56,9 @@ class BilliardsApplication final {
     tournament_bracket_status,
     tournament_players_status,
     tournament_champion,
+    open_match_score_a,
+    open_match_score_b,
+    open_match_status,
     count,
   };
 
@@ -100,6 +104,7 @@ class BilliardsApplication final {
 
   void update_all_views();
   void update_player_collections();
+  void update_open_match_players();
   void update_league_players();
   void update_tournament_players();
   void update_league_matches();
@@ -114,6 +119,8 @@ class BilliardsApplication final {
   void save_tournament_setup();
   void add_tournament_player();
   void generate_tournament_bracket();
+  void add_open_match_rack(bool player_a);
+  void reset_open_match();
   void add_rack(bool tournament, uint64_t match_id, bool player_a);
   void remove_player(bool tournament, uint64_t player_id);
   void clear_players(bool tournament);
@@ -168,6 +175,8 @@ class BilliardsApplication final {
   std::vector<TournamentMatch> tournament_matches_;
   uint32_t league_round_count_ = 0;
   uint32_t tournament_round_count_ = 0;
+  uint64_t open_match_score_a_ = 0;
+  uint64_t open_match_score_b_ = 0;
   bool league_setup_dirty_ = false;
   bool tournament_setup_dirty_ = false;
   bool refresh_pending_ = false;
