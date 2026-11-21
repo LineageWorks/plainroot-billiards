@@ -12,7 +12,7 @@ project(
   ],
 )
 
-toolkit_dep = dependency('plainroot-toolkit', version: '>= 0.19.0')
+toolkit_dep = dependency('plainroot-toolkit', version: '>= 0.22.6')
 toolkit_lua_dep = dependency('plainroot-toolkit-lua', version: '>= 0.7.0')
 ui_dep = dependency('plainroot-ui', version: '>= 0.24.0')
 state_dep = dependency('plainroot-state', version: '>= 0.1.0')
@@ -92,6 +92,7 @@ executable(
   [
     'src/main.cpp',
     'src/application.cpp',
+    'src/application_tray.cpp',
     'src/application_state.cpp',
     'src/application_views.cpp',
     'src/application_models.cpp',

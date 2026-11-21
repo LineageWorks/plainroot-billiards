@@ -3,6 +3,18 @@
 A standalone Plainroot Toolkit application for organizing billiards leagues
 and single-elimination tournaments.
 
+Open the application menu and choose **Minimize to tray** to hide the window
+while keeping the current view and match state. Activate the Billiards tray
+icon to restore the window. If the tray host goes away while Billiards is
+minimized, the window reopens automatically.
+
+Run the live tray probe from the PlainrootDE workspace root with a built
+panel, Billiards, and editor virtual pointer client:
+
+    PLAINROOT_DEBUG_EXIT_SESSION_ON_APP_EXIT=1 just debug-session --laptop -- \
+      python3 plainroot-billiards/tests/tray_live_test.py en
+
+
 ## Current features
 
 - Add and remove players in a roster, and choose a best-of rack count from 1

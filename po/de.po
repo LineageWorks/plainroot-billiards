@@ -978,3 +978,11 @@ msgstr "Rack-Ergebnis speichern"
 #~ msgid "%zu. %s — %zu points | %zu wins, %zu losses | %+lld rack difference"
 #~ msgstr ""
 #~ "%zu. %s — %zu Punkte | %zu Siege, %zu Niederlagen | %+lld Partiedifferenz"
+
+#: src/application_tray.cpp
+msgid "Application menu"
+msgstr "Anwendungsmenü"
+
+#: src/application_tray.cpp
+msgid "Minimize to tray"
+msgstr "In den Infobereich minimieren"

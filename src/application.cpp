@@ -51,6 +51,7 @@ BilliardsApplication::BilliardsApplication(
       language_tag_(std::move(language_tag)) {}
 
 BilliardsApplication::~BilliardsApplication() {
+  plainroot_toolkit_tray_item_destroy_v1(tray_item_);
   if (context_ != nullptr) {
     uint8_t modal_open = 0;
     if (plainroot_ui_context_has_modal_v1(context_, &modal_open) ==
@@ -104,8 +105,8 @@ bool BilliardsApplication::initialize(std::string* error) {
   }
   return create_ui_context(error) && create_application(error) &&
          create_state(error) && load_saved_data(error) && create_views(error) &&
-         create_window(error) && initialize_shortcuts(error) &&
-         (update_all_views(), true);
+         create_application_menu(error) && create_window(error) &&
+         initialize_shortcuts(error) && (create_tray_item(), update_all_views(), true);
 }
 
 int BilliardsApplication::run(std::string* error) {
@@ -194,6 +195,7 @@ bool BilliardsApplication::create_ui_context(std::string* error) {
 bool BilliardsApplication::create_application(std::string* error) {
   plainroot_toolkit_application_options_v1 options{};
   options.struct_size = sizeof(options);
+  options.flags = PLAINROOT_TOOLKIT_APPLICATION_KEEP_ALIVE;
   std::array<char, 512> message{};
   application_ = plainroot_toolkit_application_create_v1(
       &options, message.data(), message.size());
@@ -212,8 +214,8 @@ bool BilliardsApplication::create_window(std::string* error) {
   options.struct_size = sizeof(options);
   options.title = window_title_.c_str();
   options.app_id = application_id_.c_str();
-  options.initial_width = kInitialWindowWidth;
-  options.initial_height = kInitialWindowHeight;
+  options.initial_width = restored_width_ == 0 ? kInitialWindowWidth : restored_width_;
+  options.initial_height = restored_height_ == 0 ? kInitialWindowHeight : restored_height_;
   options.minimum_width = kMinimumWindowWidth;
   options.minimum_height = kMinimumWindowHeight;
   options.maximum_width = kMaximumWindowWidth;
@@ -229,8 +231,11 @@ bool BilliardsApplication::create_window(std::string* error) {
   options.clear_color[3] = 1.0F;
   std::array<char, 512> message{};
   if (plainroot_toolkit_window_create_v1(
-          application_, &options, nullptr, nullptr, &window_, message.data(),
-          message.size()) != PLAINROOT_TOOLKIT_RESULT_OK) {
+          application_, &options, [](void* data, plainroot_toolkit_window*) {
+            auto& app = *static_cast<BilliardsApplication*>(data);
+            plainroot_toolkit_application_quit(app.application_);
+            return 1;
+          }, this, &window_, message.data(), message.size()) != PLAINROOT_TOOLKIT_RESULT_OK) {
     if (error != nullptr)
       error->assign(message.data(), std::char_traits<char>::length(message.data()));
     return false;
@@ -238,6 +243,8 @@ bool BilliardsApplication::create_window(std::string* error) {
   if (plainroot_toolkit_navigation_host_attach_window_v1(
           navigation_host_, window_) != PLAINROOT_TOOLKIT_RESULT_OK) {
     assign_error(error, "Unable to attach the adaptive navigation host.");
+    (void)plainroot_toolkit_window_destroy(window_);
+    window_ = nullptr;
     return false;
   }
   return true;

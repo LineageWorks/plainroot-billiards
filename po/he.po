@@ -949,3 +949,11 @@ msgstr "שמירת תוצאת המשחקון"
 #~ msgid "%zu. %s — %zu points | %zu wins, %zu losses | %+lld rack difference"
 #~ msgstr ""
 #~ "%zu. %s — %zu נקודות | %zu ניצחונות, %zu הפסדים | הפרש משחקונים %+lld"
+
+#: src/application_tray.cpp
+msgid "Application menu"
+msgstr "תפריט היישום"
+
+#: src/application_tray.cpp
+msgid "Minimize to tray"
+msgstr "מזעור לאזור ההודעות"

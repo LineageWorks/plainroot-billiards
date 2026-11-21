@@ -20,12 +20,6 @@ return {
         label = { message = "Open match", context = "Navigation action" },
         icon = "add",
       },
-      {
-        action = "application_about",
-        label = { message = "About", context = "Navigation action" },
-        icon = "info",
-        destination = "home",
-      },
     },
     destinations = {
       {

@@ -83,6 +83,10 @@ class BilliardsApplication final {
   bool load_saved_data(std::string* error);
   bool create_views(std::string* error);
   bool create_window(std::string* error);
+  bool create_application_menu(std::string* error);
+  void create_tray_item();
+  void minimize_to_tray();
+  void restore_from_tray();
   bool initialize_shortcuts(std::string* error);
   bool reload_shortcuts(std::string* error);
   bool apply_shortcut_settings(const internal::ShortcutSettings& settings,
@@ -190,6 +194,10 @@ class BilliardsApplication final {
   std::vector<plainroot_toolkit_lua_route_definition_v1> route_definitions_;
   std::string application_id_;
   std::string window_title_;
+  plainroot_toolkit_tray_item* tray_item_ = nullptr;
+  plainroot_ui_widget* minimize_item_ = nullptr;
+  uint32_t restored_width_ = 0;
+  uint32_t restored_height_ = 0;
   std::string initial_route_;
 
   plainroot_toolkit_application* application_ = nullptr;

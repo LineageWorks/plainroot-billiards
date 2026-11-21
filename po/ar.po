@@ -951,3 +951,11 @@ msgstr "حفظ نتيجة الشوط"
 #, c-format
 #~ msgid "%zu. %s — %zu points | %zu wins, %zu losses | %+lld rack difference"
 #~ msgstr "%zu. %s — %zu نقطة | %zu فوز، %zu خسارة | فارق الأشواط %+lld"
+
+#: src/application_tray.cpp
+msgid "Application menu"
+msgstr "قائمة التطبيق"
+
+#: src/application_tray.cpp
+msgid "Minimize to tray"
+msgstr "تصغير إلى منطقة الإشعارات"

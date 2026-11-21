@@ -960,3 +960,11 @@ msgstr "Сохранить результат партии"
 #~ msgid "%zu. %s — %zu points | %zu wins, %zu losses | %+lld rack difference"
 #~ msgstr ""
 #~ "%zu. %s — %zu очков | побед: %zu, поражений: %zu | разница партий: %+lld"
+
+#: src/application_tray.cpp
+msgid "Application menu"
+msgstr "Меню приложения"
+
+#: src/application_tray.cpp
+msgid "Minimize to tray"
+msgstr "Свернуть в область уведомлений"
