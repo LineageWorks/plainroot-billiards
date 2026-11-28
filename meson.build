@@ -67,6 +67,7 @@ billiards_manifest_test = executable(
   dependencies: [toolkit_lua_dep],
   include_directories: include_directories('src'),
   install: false,
+  build_by_default: get_option('build_tests'),
 )
 test(
   'Billiards application manifest',
@@ -80,6 +81,7 @@ billiards_shortcut_config_test = executable(
   dependencies: [toolkit_dep, core_dep, i18n_dep, config_dep],
   include_directories: include_directories('src'),
   install: false,
+  build_by_default: get_option('build_tests'),
 )
 test(
   'Billiards shortcut config transaction',
