@@ -57,21 +57,22 @@ or networking.
 
 ## Build and run
 
-This application is a Git submodule in the `plainroot-desktop` workspace. It
-is the workspace's primary Lua UI consumer and demonstrates using
+This application is a Git submodule in the `plainroot-desktop-consumers-extra`
+workspace. It is the workspace's Lua UI consumer and demonstrates using
 `plainroot-toolkit-lua` in a large application. Build and run it from the
-workspace so Meson resolves the in-tree, uninstalled Plainroot libraries:
+workspace so Meson resolves uninstalled Plainroot libraries from the sibling
+`plainroot-api` root:
 
 ```sh
-just build-billiards
+just build
 just run-billiards
 ```
 
 Select a shipped language with `just --set locale ru run-billiards`; supported
 values are `system`, `en`, `de`, `ru`, `ar`, and `he`.
-The workspace builds and tests Billiards with the other projects. The default
-desktop stage excludes it; a later install strategy will let users choose
-whether to install it.
+The Extra workspace builds and tests Billiards independently. Its `just stage`
+command stages Billiards together with its API dependencies without installing
+files on the host.
 
 ## Keyboard shortcuts
 

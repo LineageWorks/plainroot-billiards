@@ -8,8 +8,15 @@ import sys
 import time
 
 sys.dont_write_bytecode = True
-DESKTOP = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(DESKTOP / "plainroot-panel/tests"))
+EXTRA_ROOT = Path(__file__).resolve().parents[2]
+DESKTOP_ROOT = Path(os.environ.get(
+    "PLAINROOT_DESKTOP_ROOT", EXTRA_ROOT.parent / "plainroot-desktop")).resolve()
+CONSUMERS_BUILD_ROOT = Path(os.environ.get(
+    "PLAINROOT_CONSUMERS_BUILD_ROOT",
+    EXTRA_ROOT.parent / "plainroot-desktop-consumers" / "build")).resolve()
+DESKTOP_BUILD_ROOT = Path(os.environ.get(
+    "PLAINROOT_DESKTOP_BUILD_ROOT", DESKTOP_ROOT / "build")).resolve()
+sys.path.insert(0, str(DESKTOP_ROOT / "plainroot-panel/tests"))
 from hyprland_live_test import hypr, screenshot, wait_for
 
 
@@ -21,8 +28,7 @@ def main():
 
     locale = sys.argv[1] if len(sys.argv) > 1 else "en"
     rtl = locale in ("ar", "he")
-    build = DESKTOP / "build"
-    pointer = build / "plainroot-editor/plainroot-editor-virtual-pointer"
+    pointer = CONSUMERS_BUILD_ROOT / "plainroot-editor/plainroot-editor-virtual-pointer"
     monitor = json.loads(hypr("-j", "monitors"))[0]
     children = []
 
@@ -68,11 +74,11 @@ def main():
         assert billiards.poll() is None
 
     try:
-        panel = start(DESKTOP / "scripts/run-localized.sh", locale,
-                      build / "plainroot-panel/po",
-                      build / "plainroot-panel/plainroot-panel", "--config",
-                      DESKTOP / "plainroot-panel/examples/config.lua")
-        billiards = start(DESKTOP / "plainroot-billiards/scripts/run.sh", locale)
+        panel = start(DESKTOP_ROOT / "scripts/run-localized.sh", locale,
+                      DESKTOP_BUILD_ROOT / "plainroot-panel/po",
+                      DESKTOP_BUILD_ROOT / "plainroot-panel/plainroot-panel", "--config",
+                      DESKTOP_ROOT / "plainroot-panel/examples/config.lua")
+        billiards = start(EXTRA_ROOT / "plainroot-billiards/scripts/run.sh", locale)
         wait_for(icon_position, "Billiards did not publish a visible tray item")
 
         minimize()
