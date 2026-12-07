@@ -19,7 +19,7 @@ state_dep = dependency('plainroot-state', version: '>= 0.1.0')
 validation_dep = dependency('plainroot-validation', version: '>= 0.1.0')
 core_dep = dependency('plainroot-core', version: '>= 0.3.0')
 i18n_dep = dependency('plainroot-i18n', version: '>= 0.1.0')
-config_dep = dependency('plainroot-config', version: '>= 0.2.0')
+shortcut_config_dep = dependency('plainroot-toolkit-shortcut-config', version: '>= 0.1.0')
 sqlite_dep = dependency('sqlite3')
 
 subdir('po')
@@ -78,7 +78,7 @@ test(
 billiards_shortcut_config_test = executable(
   'plainroot-billiards-shortcut-config-test',
   ['tests/shortcut_config_test.cpp', 'src/shortcut_config.cpp'],
-  dependencies: [toolkit_dep, core_dep, i18n_dep, config_dep],
+  dependencies: [toolkit_dep, core_dep, i18n_dep, shortcut_config_dep],
   include_directories: include_directories('src'),
   install: false,
   build_by_default: get_option('build_tests'),
@@ -122,7 +122,7 @@ executable(
     validation_dep,
     core_dep,
     i18n_dep,
-    config_dep,
+    shortcut_config_dep,
     sqlite_dep,
   ],
   install: true,

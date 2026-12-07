@@ -1,15 +1,23 @@
 #pragma once
 
+#include <array>
+#include <cstdint>
 #include <filesystem>
 #include <string>
 
 namespace plainroot::billiards::internal {
+
+struct ShortcutChord {
+  uint32_t key;
+  uint32_t modifiers;
+};
 
 struct ShortcutSettings {
   std::string help = "F1";
   std::string about = "Ctrl+Shift+A";
   std::string reload = "Ctrl+Shift+R";
   std::string quit = "Ctrl+Q";
+  std::array<ShortcutChord, 4> parsed{};
 };
 
 using ShortcutSettingsApplyFn = bool (*)(

@@ -108,7 +108,8 @@ settings before saving them to the local stores.
 
 ## Dependencies
 
-- `plainroot-toolkit`, `plainroot-toolkit-lua`, `plainroot-ui`,
+- `plainroot-toolkit`, `plainroot-toolkit-lua`,
+  `plainroot-toolkit-shortcut-config` 0.1.0 or later, `plainroot-ui`,
   `plainroot-state`, `plainroot-validation`, `plainroot-core`, and
   `plainroot-i18n`
 - SQLite 3

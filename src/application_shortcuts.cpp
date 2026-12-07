@@ -1,10 +1,10 @@
 #include "application.hpp"
 
 #include <plainroot/i18n/i18n.h>
+#include <plainroot/toolkit/shortcut_config.h>
 
 #include <array>
 #include <cstdio>
-#include <cstdlib>
 #include <string_view>
 
 namespace plainroot::billiards {
@@ -17,44 +17,32 @@ constexpr std::string_view kAboutAction = "about";
 constexpr std::string_view kReloadAction = "reload-shortcuts";
 constexpr std::string_view kQuitAction = "quit";
 
-struct ParsedChord {
+std::string chord_label(const std::string& chord) {
   uint32_t key = 0;
   uint32_t modifiers = 0;
-};
-
-bool parse_chord(std::string_view chord, ParsedChord* parsed,
-                 std::string* error) {
-  const std::string owned(chord);
-  if (plainroot_toolkit_shortcut_parse_v1(owned.c_str(), &parsed->key,
-                                          &parsed->modifiers) ==
+  if (plainroot_toolkit_shortcut_parse_v1(chord.c_str(), &key, &modifiers) !=
       PLAINROOT_TOOLKIT_RESULT_OK)
-    return true;
-  if (error != nullptr) *error = _("Invalid shortcut chord.");
-  return false;
-}
-
-std::string chord_label(std::string_view chord) {
-  ParsedChord parsed;
-  if (!parse_chord(chord, &parsed, nullptr)) return std::string(chord);
+    return chord;
   std::array<char, 128> buffer{};
   size_t written = 0;
   if (plainroot_toolkit_shortcut_format_v1(
-          parsed.key, parsed.modifiers, buffer.data(), buffer.size(),
+          key, modifiers, buffer.data(), buffer.size(),
           &written) != PLAINROOT_TOOLKIT_RESULT_OK)
-    return std::string(chord);
+    return chord;
   return std::string(buffer.data(), written);
 }
 
 std::filesystem::path default_shortcut_config_path() {
-  if (const char* xdg = std::getenv("XDG_CONFIG_HOME"); xdg != nullptr &&
-      std::filesystem::path(xdg).is_absolute())
-    return std::filesystem::path(xdg) / "plainroot" / "billiards" /
-           "shortcuts.lua";
-  if (const char* home = std::getenv("HOME"); home != nullptr &&
-      home[0] != '\0')
-    return std::filesystem::path(home) / ".config" / "plainroot" /
-           "billiards" / "shortcuts.lua";
-  return {};
+  constexpr char directory[] = "billiards";
+  const auto size =
+      plainroot_toolkit_shortcut_config_default_path_v1(directory, nullptr, 0);
+  if (size == 0) return {};
+  std::string path(size, '\0');
+  if (plainroot_toolkit_shortcut_config_default_path_v1(
+          directory, path.data(), path.size()) != size)
+    return {};
+  path.pop_back();
+  return path;
 }
 
 bool has_active_modal(plainroot_ui_context* context) {
@@ -83,8 +71,6 @@ bool BilliardsApplication::apply_shortcut_settings(
   std::array<plainroot_toolkit_shortcut_v1, 4> bindings{};
   const std::array<std::string_view, 4> ids = {
       kHelpAction, kAboutAction, kReloadAction, kQuitAction};
-  const std::array<std::string_view, 4> chords = {
-      settings.help, settings.about, settings.reload, settings.quit};
   const std::array<const char*, 4> descriptions = {
       _("Show help"), _("Show About information"),
       _("Reload keyboard shortcuts"), _("Quit Billiards Manager")};
@@ -93,14 +79,12 @@ bool BilliardsApplication::apply_shortcut_settings(
       reload_shortcuts_activated, quit_shortcut_activated};
 
   for (size_t index = 0; index < bindings.size(); ++index) {
-    ParsedChord parsed;
-    if (!parse_chord(chords[index], &parsed, error)) return false;
     auto& binding = bindings[index];
     binding.struct_size = sizeof(binding);
     binding.action_id = ids[index].data();
     binding.description = descriptions[index];
-    binding.key = parsed.key;
-    binding.modifiers = parsed.modifiers;
+    binding.key = settings.parsed[index].key;
+    binding.modifiers = settings.parsed[index].modifiers;
     binding.callback = callbacks[index];
     binding.user_data = this;
   }
