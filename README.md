@@ -72,7 +72,8 @@ Select a shipped language with `just --set locale ru run-billiards`; supported
 values are `system`, `en`, `de`, `ru`, `ar`, and `he`.
 The Extra workspace builds and tests Billiards independently. Its `just stage`
 command stages Billiards together with its API dependencies without installing
-files on the host.
+files on the host. The staged executable loads its packaged Lua views and
+stylesheet from the same installation prefix.
 
 ## Keyboard shortcuts
 

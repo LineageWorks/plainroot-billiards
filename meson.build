@@ -30,6 +30,14 @@ build_config.set_quoted(
   meson.current_source_dir() / 'ui',
 )
 build_config.set_quoted(
+  'PLAINROOT_BILLIARDS_BUILD_DIR',
+  meson.current_build_dir(),
+)
+build_config.set_quoted(
+  'PLAINROOT_BILLIARDS_INSTALL_BIN_DIR',
+  get_option('prefix') / get_option('bindir'),
+)
+build_config.set_quoted(
   'PLAINROOT_BILLIARDS_INSTALL_UI_DIR',
   join_paths(get_option('prefix'), get_option('datadir'),
              'plainroot-billiards', 'views'),

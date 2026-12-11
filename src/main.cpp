@@ -40,13 +40,25 @@ std::filesystem::path default_data_directory() {
 }
 
 std::filesystem::path ui_directory() {
-  const std::filesystem::path source(PLAINROOT_BILLIARDS_SOURCE_UI_DIR);
-  plainroot::core::filesystem::Metadata metadata;
-  if (plainroot::core::filesystem::stat(source.string(), metadata, true) ==
-          PLAINROOT_CORE_FS_OK &&
-      metadata.kind == PLAINROOT_CORE_FS_ENTRY_DIRECTORY)
-    return source;
-  return std::filesystem::path(PLAINROOT_BILLIARDS_INSTALL_UI_DIR);
+  const std::filesystem::path installed(PLAINROOT_BILLIARDS_INSTALL_UI_DIR);
+  std::error_code error;
+  const auto executable = std::filesystem::read_symlink("/proc/self/exe", error);
+  if (error) return installed;
+
+  const auto directory = executable.parent_path();
+  if (std::filesystem::equivalent(directory, PLAINROOT_BILLIARDS_BUILD_DIR,
+                                  error))
+    return PLAINROOT_BILLIARDS_SOURCE_UI_DIR;
+
+  const auto relative =
+      installed.lexically_relative(PLAINROOT_BILLIARDS_INSTALL_BIN_DIR);
+  if (!relative.empty()) {
+    const auto relocated = (directory / relative).lexically_normal();
+    if (std::filesystem::is_regular_file(relocated / "application.lua", error) &&
+        std::filesystem::is_regular_file(relocated / "application.css", error))
+      return relocated;
+  }
+  return installed;
 }
 
 void usage() {
